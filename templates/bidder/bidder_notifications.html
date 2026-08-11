@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BidMaster | Notifications</title>
+
+    <!-- Sidebar CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/bidder/sidebar.css') }}">
+
+    <!-- Notifications CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/bidder/bidder_notifications.css') }}">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    {% include "bidder/sidebar.html" %}
+
+    <main class="main-content">
+
+        <!-- Header -->
+
+        <div class="page-header">
+
+            <div>
+
+                <h1>Notifications</h1>
+
+                <p>Stay updated with your bidding activities.</p>
+
+            </div>
+
+            <div class="header-actions">
+
+                <div class="notification-count">
+
+                    <i class="fa-solid fa-bell"></i>
+
+                    <span>4 Unread</span>
+
+                </div>
+
+                <button class="mark-btn">
+
+                    <i class="fa-solid fa-check-double"></i>
+
+                    Mark All as Read
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Filter Tabs -->
+
+        <div class="notification-tabs">
+
+            <button class="tab-btn active">
+                All
+            </button>
+
+            <button class="tab-btn">
+                Unread
+                <span>4</span>
+            </button>
+
+            <button class="tab-btn">
+                Read
+            </button>
+
+        </div>
+
+        <!-- Notification List -->
+
+        <div class="notification-list">
+
+            <!-- Notification 1 -->
+
+            <div class="notification-card unread">
+
+                <div class="notification-left">
+
+                    <div class="icon trophy">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+
+                    <div class="content">
+
+                        <div class="title-row">
+
+                            <h3>You Won Wireless Earbuds</h3>
+
+                            <span class="time">
+                                2 Hours Ago
+                            </span>
+
+                        </div>
+
+                        <p>
+                            Congratulations! Your winning bid has been confirmed.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="notification-actions">
+
+                    <button class="action-btn">
+                        <i class="fa-solid fa-check"></i>
+                    </button>
+
+                    <button class="action-btn delete">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Notification 2 -->
+
+            <div class="notification-card unread">
+
+                <div class="notification-left">
+
+                    <div class="icon bid">
+                        <i class="fa-solid fa-gavel"></i>
+                    </div>
+
+                    <div class="content">
+
+                        <div class="title-row">
+
+                            <h3>Your Bid Was Outbid</h3>
+
+                            <span class="time">
+                                5 Minutes Ago
+                            </span>
+
+                        </div>
+
+                        <p>
+                            Someone placed a higher bid on Platinum Ring.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="notification-actions">
+
+                    <button class="action-btn">
+                        <i class="fa-solid fa-check"></i>
+                    </button>
+
+                    <button class="action-btn delete">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+
+                </div>
+
+            </div>
+                        <!-- Notification 3 -->
+
+            <div class="notification-card">
+
+                <div class="notification-left">
+
+                    <div class="icon wallet">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+
+                    <div class="content">
+
+                        <div class="title-row">
+
+                            <h3>Wallet Credited ₹5,000</h3>
+
+                            <span class="time">
+                                Today
+                            </span>
+
+                        </div>
+
+                        <p>
+                            Your wallet has been successfully credited.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="notification-actions">
+
+                    <button class="action-btn delete">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Notification 4 -->
+
+            <div class="notification-card">
+
+                <div class="notification-left">
+
+                    <div class="icon success">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+
+                    <div class="content">
+
+                        <div class="title-row">
+
+                            <h3>Payment Successful</h3>
+
+                            <span class="time">
+                                Yesterday
+                            </span>
+
+                        </div>
+
+                        <p>
+                            Your auction payment has been processed.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="notification-actions">
+
+                    <button class="action-btn delete">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Notification 5 -->
+
+            <div class="notification-card">
+
+                <div class="notification-left">
+
+                    <div class="icon info">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+
+                    <div class="content">
+
+                        <div class="title-row">
+
+                            <h3>Auction Ending Soon</h3>
+
+                            <span class="time">
+                                Today
+                            </span>
+
+                        </div>
+
+                        <p>
+                            Vintage Camera auction ends in 2 hours.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="notification-actions">
+
+                    <button class="action-btn delete">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Notification 6 -->
+
+            <div class="notification-card">
+
+                <div class="notification-left">
+
+                    <div class="icon info">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+
+                    <div class="content">
+
+                        <div class="title-row">
+
+                            <h3>New Recommended Auction</h3>
+
+                            <span class="time">
+                                Today
+                            </span>
+
+                        </div>
+
+                        <p>
+                            A Luxury Watch matching your interests is now live.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="notification-actions">
+
+                    <button class="action-btn delete">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+
+                </div>
+
+            </div>
+                        <!-- Notification 7 -->
+
+            <div class="notification-card">
+
+                <div class="notification-left">
+
+                    <div class="icon bid">
+                        <i class="fa-solid fa-hand-holding-dollar"></i>
+                    </div>
+
+                    <div class="content">
+
+                        <div class="title-row">
+
+                            <h3>Bid Accepted</h3>
+
+                            <span class="time">
+                                1 Day Ago
+                            </span>
+
+                        </div>
+
+                        <p>
+                            Your latest bid is currently the highest bidder.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="notification-actions">
+
+                    <button class="action-btn delete">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Notification 8 -->
+
+            <div class="notification-card">
+
+                <div class="notification-left">
+
+                    <div class="icon wallet">
+                        <i class="fa-solid fa-credit-card"></i>
+                    </div>
+
+                    <div class="content">
+
+                        <div class="title-row">
+
+                            <h3>Refund Processed</h3>
+
+                            <span class="time">
+                                2 Days Ago
+                            </span>
+
+                        </div>
+
+                        <p>
+                            ₹2,500 has been refunded to your wallet successfully.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="notification-actions">
+
+                    <button class="action-btn delete">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/bidder/bidder_notifications.js') }}"></script>
+
+</body>
+
+</html>

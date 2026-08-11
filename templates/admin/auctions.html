@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BidMaster | Admin Dashboard</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Main CSS -->
+    <!-- Main CSS -->
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='css/admin/base_admin.css') }}">
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/admin/auctions.css') }}">
+  <link rel="stylesheet"
+      href="{{ url_for('static', filename='css/admin/dashboard.css') }}">
+</head>
+
+<body>
+ <! =============================sidebar==========================>
+   {% include "admin/base_admin.html" %}
+  <!-- ================= PAGE TITLE ================= -->
+<main class="main-content">
+<section class="page-title">
+
+    <h1>Auction Management</h1>
+
+    <p>
+        Monitor, approve and manage all auctions on BidMaster.
+    </p>
+
+</section>
+
+<!-- ================= AUCTION STATISTICS ================= -->
+
+<section class="stats">
+
+    <div class="card auctions">
+        <div class="icon">
+            <i class="fa-solid fa-gavel"></i>
+        </div>
+
+        <div class="details">
+            <p>Total Auctions</p>
+            <h2>1,256</h2>
+
+            <span class="up">
+                <i class="fa-solid fa-arrow-up"></i>
+                12.8% from last month
+            </span>
+        </div>
+    </div>
+
+    <div class="card users">
+        <div class="icon">
+            <i class="fa-solid fa-circle-play"></i>
+        </div>
+
+        <div class="details">
+            <p>Live Auctions</p>
+            <h2>248</h2>
+
+            <span class="up">
+                <i class="fa-solid fa-arrow-up"></i>
+                7.4% increase
+            </span>
+        </div>
+    </div>
+
+    <div class="card revenue">
+        <div class="icon">
+            <i class="fa-solid fa-circle-check"></i>
+        </div>
+
+        <div class="details">
+            <p>Completed Auctions</p>
+            <h2>918</h2>
+
+            <span class="up">
+                <i class="fa-solid fa-arrow-up"></i>
+                15.2% increase
+            </span>
+        </div>
+    </div>
+
+    <div class="card pending">
+        <div class="icon">
+            <i class="fa-solid fa-clock"></i>
+        </div>
+
+        <div class="details">
+            <p>Pending Approval</p>
+            <h2>90</h2>
+
+            <span class="down">
+                <i class="fa-solid fa-clock"></i>
+                Awaiting review
+            </span>
+        </div>
+    </div>
+
+</section>
+        <!-- ================= SEARCH & FILTER ================= -->
+
+<section class="auction-toolbar">
+
+    <div class="search-auction">
+
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+        <input
+            type="text"
+            placeholder="Search auction by Product, Seller or Auction ID..."
+        >
+
+    </div>
+
+    <select>
+        <option>All Categories</option>
+        <option>Sculptures</option>
+        <option>Vehicles</option>
+        <option>Fashion</option>
+        <option>Furniture</option>
+        <option>Books</option>
+    </select>
+
+    <select>
+        <option>All Status</option>
+        <option>Live</option>
+        <option>Pending</option>
+        <option>Completed</option>
+        <option>Cancelled</option>
+    </select>
+
+    <select>
+        <option>Sort By</option>
+        <option>Newest</option>
+        <option>Oldest</option>
+        <option>Highest Bid</option>
+        <option>Ending Soon</option>
+    </select>
+
+</section>
+<!-- ================= ACTIVE AUCTIONS ================= -->
+
+<section class="auction-table-section">
+
+    <div class="table-header">
+        <h2>Active Auctions</h2>
+    </div>
+
+    <table class="auction-table">
+
+        <thead>
+
+            <tr>
+                <th>Auction ID</th>
+                <th>Product</th>
+                <th>Seller</th>
+                <th>Current Bid</th>
+                <th>End Date</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            <tr>
+                <td>#AUC101</td>
+                <td>Victorian Dinning Table</td>
+                <td>Rahul Sharma</td>
+                <td>₹78,500</td>
+                <td>25 Jul 2026</td>
+                <td><span class="status live">Live</span></td>
+                <td><button class="view-btn">View</button></td>
+            </tr>
+
+            <tr>
+                <td>#AUC102</td>
+                <td>Marble sculpture</td>
+                <td>Priya Patel</td>
+                <td>₹92,000</td>
+                <td>28 Jul 2026</td>
+                <td><span class="status pending">Pending</span></td>
+                <td><button class="view-btn">View</button></td>
+            </tr>
+
+            <tr>
+                <td>#AUC103</td>
+                <td>Vintage lamp</td>
+                <td>Aman Verma</td>
+                <td>₹65,300</td>
+                <td>30 Jul 2026</td>
+                <td><span class="status live">Live</span></td>
+                <td><button class="view-btn">View</button></td>
+            </tr>
+
+            <tr>
+                <td>#AUC104</td>
+                <td>Royal Enfield</td>
+                <td>Rohit Singh</td>
+                <td>₹1,45,000</td>
+                <td>02 Aug 2026</td>
+                <td><span class="status completed">Completed</span></td>
+                <td><button class="view-btn">View</button></td>
+            </tr>
+
+        </tbody>
+
+    </table>
+
+</section>
+  <!-- ================= AUCTION BOTTOM ================= -->
+
+<section class="auction-bottom">
+
+    <!-- Completed Auctions -->
+
+    <div class="completed-auctions">
+
+        <div class="table-header">
+            <h2>Completed Auctions</h2>
+        </div>
+
+        <table class="auction-table">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Product</th>
+                    <th>Winner</th>
+                    <th>Final Bid</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>#AUC085</td>
+                    <td>Brass compass</td>
+                    <td>Rohan Patil</td>
+                    <td>₹85,000</td>
+                    <td><span class="status completed">Completed</span></td>
+                </tr>
+
+                <tr>
+                    <td>#AUC086</td>
+                    <td>Victorain wall mirror</td>
+                    <td>Priya Sharma</td>
+                    <td>₹69,000</td>
+                    <td><span class="status completed">Completed</span></td>
+                </tr>
+
+                <tr>
+                    <td>#AUC087</td>
+                    <td>Cannon Camera</td>
+                    <td>Amit Verma</td>
+                    <td>₹58,500</td>
+                    <td><span class="status completed">Completed</span></td>
+                </tr>
+<tr>
+    <td>#AUC088</td>
+    <td>Statue</td>
+    <td>Neha Patil</td>
+    <td>₹42,000</td>
+    <td><span class="status completed">Completed</span></td>
+</tr>
+
+<tr>
+    <td>#AUC089</td>
+    <td>Vintage Camera</td>
+    <td>Amit Shah</td>
+    <td>₹56,500</td>
+    <td><span class="status completed">Completed</span></td>
+</tr>
+
+<tr>
+    <td>#AUC090</td>
+    <td>PlayStation 5</td>
+    <td>Rohan Kale</td>
+    <td>₹61,000</td>
+    <td><span class="status completed">Completed</span></td>
+</tr>
+
+<tr>
+    <td>#AUC091</td>
+    <td>Vintage TypeWritter</td>
+    <td>Priya Sharma</td>
+    <td>₹74,000</td>
+    <td><span class="status completed">Completed</span></td>
+</tr>
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- Right Panel -->
+
+    <div class="auction-right-panel">
+
+        <!-- Top Categories -->
+
+        <div class="side-card">
+
+            <h3>Top Categories</h3>
+
+            <div class="category-item">
+                <span>Rare coins</span>
+                <strong>482</strong>
+            </div>
+
+            <div class="category-item">
+                <span>Antique Jewellery</span>
+                <strong>274</strong>
+            </div>
+
+            <div class="category-item">
+                <span> Vintage Watches</span>
+                <strong>198</strong>
+            </div>
+
+            <div class="category-item">
+                <span>Antique Furniture</span>
+                <strong>143</strong>
+            </div>
+
+        </div>
+
+        <!-- Recent Activity -->
+
+        <div class="side-card">
+
+            <h3>Recent Auction Activity</h3>
+
+            <div class="activity-item">
+                <span class="dot green"></span>
+                <div>
+                    <h4>New Auction Created</h4>
+                    <p>Brass telescope</p>
+                    <small>10 mins ago</small>
+                </div>
+            </div>
+
+            <div class="activity-item">
+                <span class="dot blue"></span>
+                <div>
+                    <h4>Highest Bid Placed</h4>
+                    <p>Vintage pocket watch</p>
+                    <small>30 mins ago</small>
+                </div>
+            </div>
+
+            <div class="activity-item">
+                <span class="dot orange"></span>
+                <div>
+                    <h4>Auction Ended</h4>
+                    <p>Antique Wooden clock</p>
+                    <small>1 hour ago</small>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+</main>
+<script src="{{ url_for('static', filename='js/auctions.js') }}"></script>
+</body>
+</html>
+

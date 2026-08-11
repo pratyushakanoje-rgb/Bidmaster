@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Website Title -->
+    <title>BidMaster</title>
+
+    <!-- Link CSS File -->
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+{% include "navbar.html" %}
+
+    <!-- ========== HERO SECTION ========== -->
+    <main>
+        <section class="hero">
+
+            <!-- Left Side Content -->
+            <div class="hero-content">
+
+                <p class="tagline">BUY . SELL . BID . WIN</p>
+
+                <h1>
+                    Smart Bidding,<br>
+                    <span>Better Deals.</span>
+                </h1>
+
+                <p class="description">
+                    Connecting buyers, sellers, and administrators
+                    on one secure platform.
+                </p>
+
+                <!-- Login and Register Buttons -->
+                <div class="hero-buttons">
+                    <a href="../login" class="btn login-btn">Login</a>
+                    <a href="../register" class="btn hero-register-btn">
+                        Register
+                    </a>
+                </div>
+
+            </div>
+
+
+            <!-- Right Side Image -->
+            <div class="hero-image">
+                <img src="../static/image/auction-image1.png"
+                     alt="Online Auction">
+            </div>
+
+        </section>
+    </main>
+    <!-- ========== HOW IT WORKS SECTION ========== -->
+
+<section class="process">
+
+    <div class="process-heading">
+        <h2>How It Works</h2>
+        <p>Start your auction journey in four simple steps.</p>
+    </div>
+
+    <div class="process-container">
+
+        <div class="process-card">
+            <div class="process-icon">📝</div>
+            <h3>Register</h3>
+            <p>Create your free BidMaster account to get started.</p>
+        </div>
+
+        <div class="process-card">
+            <div class="process-icon">🔍</div>
+            <h3>Browse Auctions</h3>
+            <p>Explore a variety of products listed by verified sellers.</p>
+        </div>
+
+        <div class="process-card">
+            <div class="process-icon">💰</div>
+            <h3>Place Your Bid</h3>
+            <p>Bid in real time and compete with other buyers.</p>
+        </div>
+
+        <div class="process-card">
+            <div class="process-icon">🏆</div>
+            <h3> Purchase & Own</h3>
+            <p>If your bid is the highest when the auction ends, the item is yours.</p>
+        </div>
+
+    </div>
+
+</section>
+    <!-- ================= KEY FEATURES ================= -->
+
+<section class="features">
+
+    <div class="section-title">
+        <h2>Key Features</h2>
+        <p>Everything you need for a seamless online auction experience.</p>
+    </div>
+
+    <div class="features-grid">
+
+        <div class="feature-card">
+            <i class="fas fa-gavel"></i>
+            <h3>Live Bidding</h3>
+            <p>Participate in real-time auctions with instant bid updates.</p>
+        </div>
+
+        <div class="feature-card">
+            <i class="fas fa-user-check"></i>
+            <h3>Verified Users</h3>
+            <p>Only authenticated buyers and sellers can access auctions.</p>
+        </div>
+
+        <div class="feature-card">
+            <i class="fas fa-shield-alt"></i>
+            <h3>Secure Platform</h3>
+            <p>Your account and auction data are fully protected.</p>
+        </div>
+
+        <div class="feature-card">
+            <i class="fas fa-clock"></i>
+            <h3>Live Countdown</h3>
+            <p>Every auction includes a real-time countdown timer.</p>
+        </div>
+
+        <div class="feature-card">
+            <i class="fas fa-chart-line"></i>
+            <h3>Bid History</h3>
+            <p>Track all your previous bids and auction activities.</p>
+        </div>
+
+        <div class="feature-card">
+            <i class="fas fa-bell"></i>
+            <h3>Notifications</h3>
+            <p>Receive instant updates when someone outbids you.</p>
+        </div>
+
+        <div class="feature-card">
+            <i class="fas fa-wallet"></i>
+            <h3>Secure Payment</h3>
+            <p>Fast and secure payment process after winning an auction.</p>
+        </div>
+
+        <div class="feature-card">
+            <i class="fas fa-user-cog"></i>
+            <h3>Admin Control</h3>
+            <p>Complete management of users, products and auctions.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= FEATURED AUCTIONS ================= -->
+
+<section class="featured">
+
+    <div class="section-title">
+        <h2>Featured Auctions</h2>
+        <p>Bid on our most popular products.</p>
+    </div>
+
+    <div class="auction-container">
+
+        <div class="auction-card">
+            <img src="../static/image/watch-index.jpg" alt="">
+            <h3>Watch</h3>
+            <p>Current Bid</p>
+            <h4>₹58,000</h4>
+            <span>Ends in 02:15:30</span>
+            <a href="#" class="bid-btn">Bid Now</a>
+        </div>
+
+        <div class="auction-card">
+            <img src="../static/image/telephone-index.jpg" alt="">
+            <h3>Telephone</h3>
+            <p>Current Bid</p>
+            <h4>₹69,000</h4>
+            <span>Ends in 04:18:20</span>
+            <a href="#" class="bid-btn">Bid Now</a>
+        </div>
+
+        <div class="auction-card">
+            <img src="../static/image/hourse-index.jpg" alt="">
+            <h3>Hourse</h3>
+            <p>Current Bid</p>
+            <h4>₹90,000</h4>
+            <span>Ends in 01:45:55</span>
+            <a href="#" class="bid-btn">Bid Now</a>
+        </div>
+
+    </div>
+
+</section>
+<!-- ================= WHY CHOOSE BIDMASTER ================= -->
+
+<section class="why-us">
+
+    <div class="section-title">
+        <h2>Why Choose BidMaster?</h2>
+        <p>Experience secure, transparent, and hassle-free online auctions.</p>
+    </div>
+
+    <div class="why-container">
+
+        <div class="why-card">
+            <i class="fas fa-lock"></i>
+            <h3>Secure Platform</h3>
+            <p>Your personal information and transactions are protected with advanced security.</p>
+        </div>
+
+        <div class="why-card">
+            <i class="fas fa-bolt"></i>
+            <h3>Real-Time Bidding</h3>
+            <p>Place bids instantly and watch live updates during every auction.</p>
+        </div>
+
+        <div class="why-card">
+            <i class="fas fa-handshake"></i>
+            <h3>Trusted Sellers</h3>
+            <p>Every seller is verified to provide genuine products and fair auctions.</p>
+        </div>
+
+        <div class="why-card">
+            <i class="fas fa-headset"></i>
+            <h3>24×7 Support</h3>
+            <p>Our support team is always ready to help buyers and sellers.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+
+<section class="testimonials">
+
+    <div class="section-title">
+        <h2>What Our Users Say</h2>
+        <p>Thousands of users trust BidMaster every day.</p>
+    </div>
+
+    <div class="testimonial-container">
+
+        <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p>"The bidding process is smooth and transparent. I won my first auction easily!"</p>
+            <h4>Pratyusha </h4>
+            <span>Buyer</span>
+        </div>
+
+        <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p>"Selling products on BidMaster is easy and secure. Highly recommended."</p>
+            <h4>Shruti</h4>
+            <span>Seller</span>
+        </div>
+
+        <div class="testimonial-card">
+            <div class="stars">★★★★</div>
+            <p>"A professional platform with excellent security and a modern interface."</p>
+            <h4>Renuka</h4>
+            <span>Customer</span>
+        </div>
+          <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p>"The bidding process is smooth and transparent. I won my first auction easily!"</p>
+            <h4>Pratyusha </h4>
+            <span>Buyer</span>
+        </div>
+
+        <div class="testimonial-card">
+            <div class="stars">★★★★</div>
+            <p>"Selling products on BidMaster is easy and secure. Highly recommended."</p>
+            <h4>Shruti</h4>
+            <span>Seller</span>
+        </div>
+
+        <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p>"A professional platform with excellent security and a modern interface."</p>
+            <h4>Renuka</h4>
+            <span>Customer</span>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CALL TO ACTION ================= -->
+
+<section class="cta">
+
+    <h2>Ready to Start Your Bidding Journey?</h2>
+
+    <p>
+        Join thousands of buyers and sellers on BidMaster today.
+    </p>
+
+    <div class="cta-buttons">
+
+        <a href="/register" class="btn login-btn">
+            Register Now
+        </a>
+
+        <a href="/login" class="btn register-btn">
+            Login
+        </a>
+
+    </div>
+
+</section>
+<!-- ================= FOOTER SECTION ================= -->
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <!-- Logo & About -->
+        <div class="footer-box">
+            <img src="../static/image/logo.png" alt="BidMaster Logo" class="footer-logo">
+
+            <h2>
+                <span class="bid">Bid</span><span class="master">Master</span>
+            </h2>
+
+            <p>
+                Smart Bidding. Better Deals.<br>
+                A secure and modern online bidding platform for buyers and sellers.
+            </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-box">
+            <h3>Quick Links</h3>
+
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="register.html">Register</a></li>
+            </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="footer-box">
+            <h3>Contact</h3>
+
+            <p>✉️ Email: support@bidmaster.com</p>
+            <p>📞 Phone: +91 XXXXX XXXXX</p>
+            <p>📍 Address: India</p>
+        </div>
+
+        <!-- Social -->
+        <div class="footer-box">
+            <h3>Follow Us</h3>
+
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 BidMaster | All Rights Reserved.
+    </div>
+
+</footer>
+
+</body>
+</html>

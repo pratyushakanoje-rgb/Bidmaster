@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BidMaster | Admin Dashboard</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='css/admin/base_admin.css') }}">
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/admin/dashboard.css') }}">
+</head>
+
+<body>
+
+    <!-- ================= Sidebar ================= -->
+ {% include "admin/base_admin.html" %}
+
+    <!-- ================= Main ================= -->
+
+    <main class="main-content">
+
+
+        <!-- Top Navigation -->
+
+        <header class="topbar">
+
+
+
+    <div class="welcome-box">
+        <h3>Welcome Back, Admin 👋</h3>
+        <p>Manage auctions with ease.</p>
+    </div>
+
+<div class="top-right">
+   <a href="{{ url_for('notifications') }}" class="notifications">
+    <i class="fa-solid fa-bell"></i>
+
+</a>
+
+            <div class="avatar">               <!----Admin Avtar----->
+                A
+            </div>
+                    <div>
+                        <h4>Admin</h4>
+
+                        <p>Administrator</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- Page Title -->
+
+        <section class="page-title">
+
+            <h1>Dashboard</h1>
+
+            <p>
+                Welcome back! Here's an overview of your auction platform.
+            </p>
+
+        </section>
+
+
+<!-- ================= Statistics Cards ================= -->
+
+<section class="stats">
+
+    <div class="card users">
+        <div class="icon">
+            <i class="fa-solid fa-users"></i>
+        </div>
+        <div class="details">
+            <p>Total Users</p>
+            <h2>2,568</h2>
+            <span class="up">
+                <i class="fa-solid fa-arrow-up"></i>
+                12.5% from last month
+            </span>
+        </div>
+    </div>
+
+    <div class="card sellers">
+        <div class="icon">
+            <i class="fa-solid fa-store"></i>
+        </div>
+        <div class="details">
+            <p>Total Sellers</p>
+            <h2>325</h2>
+            <span class="up">
+                <i class="fa-solid fa-arrow-up"></i>
+                8.3% from last month
+            </span>
+        </div>
+    </div>
+
+    <div class="card auctions">
+        <div class="icon">
+            <i class="fa-solid fa-gavel"></i>
+        </div>
+        <div class="details">
+            <p>Active Auctions</p>
+            <h2>156</h2>
+            <span class="up">
+                <i class="fa-solid fa-arrow-up"></i>
+                15.7% from last month
+            </span>
+        </div>
+    </div>
+
+    <div class="card products">
+        <div class="icon">
+            <i class="fa-solid fa-box-open"></i>
+        </div>
+        <div class="details">
+            <p>Total Products</p>
+            <h2>1,250</h2>
+            <span class="up">
+                <i class="fa-solid fa-arrow-up"></i>
+                10.2% from last month
+            </span>
+        </div>
+    </div>
+
+    <div class="card revenue">
+        <div class="icon">
+            <i class="fa-solid fa-wallet"></i>
+        </div>
+        <div class="details">
+            <p>Total Revenue</p>
+            <h2>₹12,45,800</h2>
+            <span class="up">
+                <i class="fa-solid fa-arrow-up"></i>
+                18.6% from last month
+            </span>
+        </div>
+    </div>
+
+    <div class="card bids">
+        <div class="icon">
+            <i class="fa-solid fa-chart-line"></i>
+        </div>
+        <div class="details">
+            <p>Total Bids Today</p>
+            <h2>3,245</h2>
+            <span class="up">
+                <i class="fa-solid fa-arrow-up"></i>
+                20.4% from yesterday
+            </span>
+        </div>
+    </div>
+
+<div class="card">
+    <div class="icon">
+        <i class="fa-solid fa-trophy"></i>
+    </div>
+    <div class="details">
+        <p>Auctions Ended</p>
+        <h2>89</h2>
+        <span class="up">
+            <i class="fa-solid fa-arrow-up"></i>
+            11.3% from last month
+        </span>
+    </div>
+</div>
+
+    <div class="card pending">
+        <div class="icon">
+            <i class="fa-solid fa-clock"></i>
+        </div>
+        <div class="details">
+            <p>Pending Approvals</p>
+            <h2>23</h2>
+            <span class="up">
+                <i class="fa-solid fa-arrow-down"></i>
+                4.2% from yesterday
+            </span>
+        </div>
+    </div>
+
+</section>
+
+      <!-- ================= Charts Section ================= -->
+
+<section class="charts-container">
+
+
+    <!-- Auction Overview -->
+
+    <div class="chart-card">
+
+        <div class="chart-header">
+
+            <h3>Auction Overview</h3>
+
+            <select>
+                <option>This Month</option>
+                <option>Last Month</option>
+                <option>This Year</option>
+            </select>
+
+        </div>
+
+
+        <div class="graph auction-graph">
+
+            <div class="line line1"></div>
+            <div class="line line2"></div>
+
+            <div class="points">
+
+                <span style="height:40%"></span>
+                <span style="height:50%"></span>
+                <span style="height:65%"></span>
+                <span style="height:55%"></span>
+                <span style="height:75%"></span>
+                <span style="height:90%"></span>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="months">
+
+            <span>1 May</span>
+            <span>5 May</span>
+            <span>10 May</span>
+            <span>15 May</span>
+            <span>20 May</span>
+            <span>30 May</span>
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- Revenue Overview -->
+
+
+    <div class="chart-card">
+
+
+        <div class="chart-header">
+
+            <h3>Revenue Overview</h3>
+
+
+            <select>
+
+                <option>This Month</option>
+                <option>Last Month</option>
+
+            </select>
+
+
+        </div>
+
+
+
+        <div class="graph revenue-graph">
+
+
+            <div class="revenue-bar"></div>
+
+
+        </div>
+
+
+        <div class="months">
+
+            <span>1 May</span>
+            <span>5 May</span>
+            <span>10 May</span>
+            <span>15 May</span>
+            <span>20 May</span>
+            <span>30 May</span>
+
+        </div>
+
+
+    </div>
+
+
+
+
+
+    <!-- User Registration -->
+
+
+    <div class="chart-card">
+
+
+        <div class="chart-header">
+
+
+            <h3>User Registrations</h3>
+
+
+            <select>
+
+                <option>This Month</option>
+
+            </select>
+
+
+        </div>
+
+
+
+        <div class="graph user-graph">
+
+
+            <div class="user-line"></div>
+
+
+        </div>
+
+
+
+        <div class="months">
+
+            <span>1 May</span>
+            <span>5 May</span>
+            <span>10 May</span>
+            <span>15 May</span>
+            <span>20 May</span>
+            <span>30 May</span>
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+        <!-- Tables -->
+
+        <section class="dashboard-tables">
+
+            <!-- Recent Auctions -->
+
+            <!-- Recent Bids -->
+
+            <!-- Recent Activities -->
+
+        </section>
+
+<!-- ================= Dashboard Bottom Section ================= -->
+
+<section class="dashboard-bottom">
+
+
+    <!-- Recent Auctions -->
+
+    <div class="panel">
+
+        <div class="panel-header">
+            <h3>Recent Auctions</h3>
+            <a href="#">View All</a>
+        </div>
+
+
+        <div class="auction-item">
+
+            <img src="{{ url_for('static', filename='images/product1.jpg') }}">
+
+            <div class="auction-info">
+
+                <h4>Vintage Rolex Watch</h4>
+
+                <p>Auction ID: #AUC1025</p>
+
+                <span>Current Bid: ₹45,000</span>
+
+            </div>
+
+
+            <div class="status live">
+                Live
+            </div>
+
+        </div>
+
+
+
+        <div class="auction-item">
+
+            <img src="{{ url_for('static', filename='images/product2.jpg') }}">
+
+            <div class="auction-info">
+
+                <h4>Bronze Sclupture</h4>
+
+                <p>Auction ID: #AUC1026</p>
+
+                <span>Current Bid: ₹78,500</span>
+
+            </div>
+
+
+            <div class="status live">
+                Live
+            </div>
+
+        </div>
+
+
+
+        <div class="auction-item">
+
+            <img src="{{ url_for('static', filename='images/product3.jpg') }}">
+
+            <div class="auction-info">
+
+                <h4>Antique Painting</h4>
+
+                <p>Auction ID: #AUC1027</p>
+
+                <span>Current Bid: ₹25,000</span>
+
+            </div>
+
+
+            <div class="status status-ended">
+                Ended
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+
+
+
+    <!-- Recent Bids -->
+
+
+    <div class="panel">
+
+
+        <div class="panel-header">
+
+            <h3>Recent Bids</h3>
+
+            <a href="#">View All</a>
+
+        </div>
+
+
+
+        <div class="bid-item">
+
+            <div class="avatar">
+                PS
+            </div>
+
+
+            <div>
+
+                <h4>Priya Sharma</h4>
+
+                <p>Statue</p>
+
+            </div>
+
+
+            <strong>
+                ₹78,500
+            </strong>
+
+
+        </div>
+
+
+
+        <div class="bid-item">
+
+            <div class="avatar">
+                RV
+            </div>
+
+
+            <div>
+
+                <h4>Rahul Verma</h4>
+
+                <p>Vintage Rolex</p>
+
+            </div>
+
+
+            <strong>
+                ₹45,000
+            </strong>
+
+
+        </div>
+
+
+
+        <div class="bid-item">
+
+            <div class="avatar">
+                AV
+            </div>
+
+
+            <div>
+
+                <h4>Abhi verma</h4>
+
+                <p>Antique Painting</p>
+
+            </div>
+
+
+            <strong>
+                ₹25,000
+            </strong>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+
+    <!-- Activities -->
+
+
+    <div class="panel">
+
+
+        <div class="panel-header">
+
+            <h3>Recent Activities</h3>
+
+            <a href="#">View All</a>
+
+        </div>
+
+
+
+        <div class="activity">
+
+            <div class="circle blue"></div>
+
+            <div>
+
+                <h4>New User Registered</h4>
+
+                <p>Rohit joined BidMaster</p>
+
+                <small>2 minutes ago</small>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="activity">
+
+            <div class="circle green"></div>
+
+            <div>
+
+                <h4>Auction Created</h4>
+
+                <p>New product listed</p>
+
+                <small>15 minutes ago</small>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="activity">
+
+            <div class="circle yellow"></div>
+
+            <div>
+
+                <h4>Payment Received</h4>
+
+                <p>Order payment completed</p>
+
+                <small>1 hour ago</small>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+    </main>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

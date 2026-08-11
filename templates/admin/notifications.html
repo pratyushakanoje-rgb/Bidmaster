@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BidMaster | Admin Dashboard</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="../../static/css/admin/dashboard.css">
+<link rel="stylesheet" href="../../static/css/admin/notification.css">
+</head>
+
+<body>
+
+    <!-- ================= Sidebar ================= -->
+
+ {% include "admin/base_admin.html" %}
+
+
+
+<!-- ==============================
+     Notifications Page
+=============================== -->
+<main class="main-content">
+<div class="notification-page">
+
+    <!-- Page Header -->
+    <div class="page-header">
+
+        <div class="header-text">
+            <h1>Notifications</h1>
+            <p>Stay updated with all important activities on the platform.</p>
+        </div>
+
+        <button class="mark-read-btn">
+            <i class="fas fa-check-circle"></i>
+            Mark All as Read
+        </button>
+
+    </div>
+
+    <!-- Search & Filter -->
+    <div class="notification-toolbar">
+
+        <!-- Search -->
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input
+                type="text"
+                id="searchNotification"
+                placeholder="Search notifications...">
+        </div>
+
+        <!-- Filter -->
+        <div class="filter-box">
+
+            <select id="notificationFilter">
+
+                <option value="all">All Notifications</option>
+
+                <option value="unread">Unread</option>
+
+                <option value="bid">Bids</option>
+
+                <option value="auction">Auctions</option>
+
+                <option value="seller">Sellers</option>
+
+                <option value="payment">Payments</option>
+
+                <option value="report">Reports</option>
+
+                <option value="system">System</option>
+
+            </select>
+
+        </div>
+
+    </div>
+
+    <!-- Notification List -->
+    <div class="notification-container">
+
+        <!-- Notification cards will be added here -->
+<!-- ===========================
+     Notification Card 1
+=========================== -->
+
+<div class="notification-card unread bid">
+
+    <div class="notification-icon bid-icon">
+        <i class="fas fa-gavel"></i>
+    </div>
+
+    <div class="notification-content">
+
+        <h3>New Bid Received</h3>
+
+        <p>
+            Rahul Sharma placed a bid on
+            <strong>Vintage clock</strong>
+            (Auction ID: #AUC-1045)
+        </p>
+
+    </div>
+
+    <div class="notification-right">
+
+        <span class="notification-time">
+            2 minutes ago
+        </span>
+
+        <span class="status-dot unread-dot"></span>
+
+        <button class="view-btn">
+            View
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ===========================
+     Notification Card 2
+=========================== -->
+
+<div class="notification-card auction">
+
+    <div class="notification-icon auction-icon">
+        <i class="fas fa-trophy"></i>
+    </div>
+
+    <div class="notification-content">
+
+        <h3>Auction Ended</h3>
+
+        <p>
+            Auction for
+            <strong>Rare coins</strong>
+            has ended.
+
+            Winner:
+            <strong>Priya Patil</strong>
+        </p>
+
+    </div>
+
+    <div class="notification-right">
+
+        <span class="notification-time">
+            15 minutes ago
+        </span>
+
+        <span class="status-dot green-dot"></span>
+
+        <button class="view-btn green-btn">
+            View
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ===========================
+     Notification Card 3
+=========================== -->
+
+<div class="notification-card seller">
+
+    <div class="notification-icon seller-icon">
+        <i class="fas fa-user-plus"></i>
+    </div>
+
+    <div class="notification-content">
+
+        <h3>New Seller Registered</h3>
+
+        <p>
+
+            <strong>Vintage camera</strong>
+
+            has submitted a seller registration.
+
+        </p>
+
+    </div>
+
+    <div class="notification-right">
+
+        <span class="notification-time">
+            1 hour ago
+        </span>
+
+        <span class="status-dot yellow-dot"></span>
+
+        <button class="approve-btn">
+            Approve
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ===========================
+     Notification Card 4
+=========================== -->
+
+<div class="notification-card payment">
+
+    <div class="notification-icon payment-icon">
+        <i class="fas fa-credit-card"></i>
+    </div>
+
+    <div class="notification-content">
+
+        <h3>Payment Successful</h3>
+
+        <p>
+
+            ₹45,000 received from
+
+            <strong>Aman Gupta</strong>
+
+            for Auction ID #AUC-1043.
+
+        </p>
+
+    </div>
+
+    <div class="notification-right">
+
+        <span class="notification-time">
+            Today, 10:45 AM
+        </span>
+
+        <span class="status-dot blue-dot"></span>
+
+        <button class="details-btn">
+            Details
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ===========================
+     Notification Card 5
+=========================== -->
+
+<div class="notification-card report">
+
+    <div class="notification-icon report-icon">
+        <i class="fas fa-flag"></i>
+    </div>
+
+    <div class="notification-content">
+
+        <h3>Report Submitted</h3>
+
+        <p>
+
+            Fake Product complaint received.
+
+            Auction ID:
+            <strong>#AUC-1032</strong>
+
+        </p>
+
+    </div>
+
+    <div class="notification-right">
+
+        <span class="notification-time">
+            Yesterday
+        </span>
+
+        <span class="status-dot orange-dot"></span>
+
+        <button class="review-btn">
+            Review
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ===========================
+     Notification Card 6
+=========================== -->
+
+<div class="notification-card product">
+
+    <div class="notification-icon product-icon">
+        <i class="fas fa-box-open"></i>
+    </div>
+
+    <div class="notification-content">
+
+        <h3>Product Approved</h3>
+
+        <p>
+
+            Sony Camera submitted by
+
+            <strong>Gadget World</strong>
+
+            has been approved.
+
+        </p>
+
+    </div>
+
+    <div class="notification-right">
+
+        <span class="notification-time">
+            Yesterday
+        </span>
+
+        <span class="status-dot purple-dot"></span>
+
+        <button class="view-btn purple-btn">
+            View
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ===========================
+     Pagination
+=========================== -->
+
+<div class="pagination">
+
+    <button class="page-btn">
+        <i class="fas fa-angle-left"></i>
+        Previous
+    </button>
+
+    <button class="page-number active">
+        1
+    </button>
+
+    <button class="page-number">
+        2
+    </button>
+
+    <button class="page-number">
+        3
+    </button>
+
+    <button class="page-btn">
+        Next
+        <i class="fas fa-angle-right"></i>
+    </button>
+
+</div>
+    </div>
+
+</div>
+
+
+
+    </main>
+<script src ="../../static/js/notification.js"></script>
+</body>
+</html>

@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BidMaster | Bidder Dashboard</title>
+
+    <!-- Common Sidebar CSS -->
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/bidder/sidebar.css') }}">
+
+    <!-- Dashboard CSS -->
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/bidder/bidder_dash.css') }}">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    {% include "bidder/sidebar.html" %}
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- ================= TOPBAR ================= -->
+
+        <header class="topbar">
+
+            <button id="menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="search-box">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="text"
+                    placeholder="Search auctions, categories...">
+
+            </div>
+
+            <div class="top-icons">
+
+<a href="{{ url_for('bidder_notifications') }}" class="top-icon">
+    <i class="fa-regular fa-bell"></i>
+</a>
+
+               <a href="{{ url_for('bidder_profile') }}" class="profile-link">
+
+    <div class="profile">
+
+        <img src="{{ url_for('static', filename='image/user.png') }}">
+
+        <div>
+            <h4>Rashi Patil</h4>
+            <p>Bidder</p>
+        </div>
+
+              </div>
+
+                 </a>
+
+            </div>
+
+        </header>
+
+        <!-- ================= HERO ================= -->
+
+        <section class="welcome">
+
+            <div class="welcome-text">
+
+                <h2>Welcome Back 👋</h2>
+
+                <p>
+                    Ready to discover exciting auctions and win amazing deals?
+                </p>
+
+                <a href="{{ url_for('browse_auction') }}" class="browse-btn">
+                    Browse Auctions
+                </a>
+
+            </div>
+
+            <div class="welcome-image">
+
+
+            </div>
+
+        </section>
+
+        <!-- ================= STATS ================= -->
+
+        <section class="stats">
+
+            <div class="stat-card">
+
+                <div>
+
+                    <h3>Active Bids</h3>
+
+                    <h1>07</h1>
+
+                    <p>Currently participating</p>
+
+                </div>
+
+
+
+            </div>
+
+            <div class="stat-card">
+
+                <div>
+
+                    <h3>Won Auctions</h3>
+
+                    <h1>03</h1>
+
+                    <p>Total wins</p>
+
+                </div>
+
+
+            </div>
+
+            <div class="stat-card">
+
+                <div>
+
+                    <h3>Total Bids</h3>
+
+                    <h1>24</h1>
+
+                    <p>Bids placed</p>
+
+                </div>
+
+
+            </div>
+
+            <div class="stat-card">
+
+                <div>
+
+                    <h3>Wallet</h3>
+
+                    <h1>₹12,450</h1>
+
+                    <p>Available Balance</p>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+        <!-- ================= ACTIVE BIDS ================= -->
+
+        <section class="dashboard-grid">
+
+            <div class="active-bids">
+
+                <div class="section-header">
+
+                    <h2>Active Bids</h2>
+
+<a href="#" class="view-all">View All</a>
+                </div>
+
+                <table>
+
+                    <tr>
+
+                        <th>Item</th>
+
+                        <th>Current Bid</th>
+
+                        <th>Your Bid</th>
+
+                        <th>Time Left</th>
+
+                        <th></th>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Vintage Camera</td>
+
+                        <td>₹1,89,000</td>
+
+                        <td>₹1,45,000</td>
+
+                        <td class="danger">2h 15m</td>
+
+                        <td><button>Bid Now</button></td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Platinum Ring</td>
+
+                        <td>₹82,000</td>
+
+                        <td>₹81,000</td>
+
+                        <td>5h 30m</td>
+
+                        <td><button>Bid Now</button></td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Vintage Painting</td>
+
+                        <td>₹2,00,000</td>
+
+                        <td>₹1,24,000</td>
+
+                        <td>1 Day</td>
+
+                        <td><button>Bid Now</button></td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>The Statue of Bridge</td>
+
+                        <td>₹92,000</td>
+
+                        <td>₹91,500</td>
+
+                        <td>6h</td>
+
+                        <td><button>Bid Now</button></td>
+
+                    </tr>
+
+                </table>
+
+            </div>
+
+            <!-- Recent Activity -->
+
+            <div class="activity">
+
+                <div class="section-header">
+
+                    <h2>Recent Activity</h2>
+
+                </div>
+
+                <div class="activity-card">
+
+                    <i class="fa-solid fa-trophy"></i>
+
+                    <div>
+
+                        <h4>You won Wireless Earbuds</h4>
+
+                        <span>2 Hours Ago</span>
+
+                    </div>
+
+                </div>
+
+                <div class="activity-card">
+
+                    <i class="fa-solid fa-gavel"></i>
+
+                    <div>
+
+                        <h4>Your bid was outbid</h4>
+
+                        <span>5 Minutes Ago</span>
+
+                    </div>
+
+                </div>
+
+                <div class="activity-card">
+
+                    <i class="fa-solid fa-wallet"></i>
+
+                    <div>
+
+                        <h4>Wallet credited ₹5000</h4>
+
+                        <span>Today</span>
+
+                    </div>
+
+                </div>
+
+                <div class="activity-card">
+
+                    <i class="fa-solid fa-check"></i>
+
+                    <div>
+
+                        <h4>Payment Successful</h4>
+
+                        <span>Yesterday</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ================= RECOMMENDED ================= -->
+
+        <section class="recommended">
+
+            <div class="section-header">
+
+                <h2>Recommended Auctions</h2>
+
+<a href="#" class="view-all">View All</a>
+
+            </div>
+
+            <div class="recommend-grid">
+
+                <div class="recommend-card">
+
+                    <img src="{{ url_for('static', filename='image/luxurywatch.png') }}">
+
+                    <h3>Luxury Watch</h3>
+
+                    <h4>₹1,21,000</h4>
+
+                    <button>Bid Now</button>
+
+                </div>
+
+                <div class="recommend-card">
+
+                    <img src="{{ url_for('static', filename='image/vintage_clock.png') }}">
+
+                    <h3>Vintage Clock</h3>
+
+                    <h4>₹1,20,000</h4>
+
+                    <button>Bid Now</button>
+
+                </div>
+
+                <div class="recommend-card">
+
+                    <img src="{{ url_for('static', filename='image/vintage_painting.png') }}">
+
+                    <h3>Vintage Painting</h3>
+
+                    <h4>₹13,23,000</h4>
+
+                    <button>Bid Now</button>
+
+                </div>
+
+                <div class="recommend-card">
+
+                    <img src="{{ url_for('static', filename='image/bmwimage.png') }}">
+
+                    <h3>BMW M4</h3>
+
+                    <h4>₹48,00,000</h4>
+
+                    <button>Bid Now</button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/bidder/bidder_dash.js') }}"></script>
+
+</body>
+</html>

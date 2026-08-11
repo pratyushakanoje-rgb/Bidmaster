@@ -1,0 +1,94 @@
+<aside class="sidebar">
+
+    <!-- 🔷 LOGO -->
+    <div class="logo">
+        <div class="fas fa-gavel"></div>
+        <span>BidMaster</span>
+    </div>
+
+    <!-- 🔷 MENU -->
+    <ul class="menu">
+
+        <!-- Dashboard -->
+        <li class="{{ 'active' if request.path == '/seller_dashboard' else '' }}">
+            <a href="{{ url_for('seller_dashboard') }}">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+            </a>
+        </li>
+
+        <!-- My Auctions -->
+        <li class="{{ 'active' if request.path == '/seller_my_auctions' else '' }}">
+            <a href="{{ url_for('seller_my_auctions') }}">
+                <i class="fas fa-gavel"></i>
+                <span>My Auctions</span>
+            </a>
+        </li>
+
+        <!-- Add Auctions -->
+        <li class="{{ 'active' if request.path == '/seller_add_auctions' else '' }}">
+            <a href="{{ url_for('seller_add_auctions') }}">
+                <i class="fas fa-plus"></i>
+                <span>Add Auctions</span>
+            </a>
+        </li>
+
+        <!-- Bids -->
+        <li class="{{ 'active' if request.path == '/seller_bids' else '' }}">
+            <a href="{{ url_for('seller_bids') }}">
+                <i class="fas fa-chart-line"></i>
+                <span>Bids</span>
+            </a>
+        </li>
+
+        <!-- Reviews -->
+        <li class="{{ 'active' if request.path == '/seller_reviews' else '' }}">
+            <a href="{{ url_for('seller_reviews') }}">
+                <i class="fas fa-star"></i>
+                <span>Reviews</span>
+            </a>
+        </li>
+
+        <!-- Earnings -->
+        <li class="{{ 'active' if request.path == '/seller_earnings' else '' }}">
+            <a href="{{ url_for('seller_earnings') }}">
+                <i class="fas fa-wallet"></i>
+                <span>Earnings</span>
+            </a>
+        </li>
+
+        <!-- Settings -->
+        <li class="{{ 'active' if request.path == '/seller_settings' else '' }}">
+            <a href="{{ url_for('seller_settings') }}">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+        </li>
+
+        <!-- Profile -->
+        <li class="{{ 'active' if request.path == '/seller_profile' else '' }}">
+            <a href="{{ url_for('seller_profile') }}">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </a>
+        </li>
+
+        <!-- Notifications -->
+        <li class="{{ 'active' if request.path == '/seller_notifications' else '' }}">
+            <a href="{{ url_for('seller_notifications') }}">
+                <i class="fas fa-bell"></i>
+                <span>Notifications</span>
+            </a>
+        </li>
+
+    </ul>
+
+    <!-- Logout -->
+    <div class="logout">
+        <a href="/logout" class="logout-btn">
+            <i class="fas fa-right-from-bracket"></i>
+            <span>Logout</span>
+        </a>
+    </div>
+
+</aside>

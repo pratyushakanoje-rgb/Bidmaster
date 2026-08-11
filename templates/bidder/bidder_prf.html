@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BidMaster | My Profile</title>
+
+    <!-- Sidebar CSS -->
+    <link rel="stylesheet" href="../../static/css/bidder/sidebar.css">
+
+    <!-- Profile CSS -->
+    <link rel="stylesheet" href="../../static/css/bidder/bidder_prf.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    {% include "bidder/sidebar.html" %}
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main-content">
+
+        <!-- ================= TOPBAR ================= -->
+
+        <header class="topbar">
+
+            <h2>My Profile</h2>
+
+            <div class="top-icons">
+
+                <a href="{{ url_for('notifications') }}" class="top-icon">
+                    <i class="fa-regular fa-bell"></i>
+                </a>
+
+
+
+            </div>
+
+        </header>
+
+        <!-- ================= PROFILE ================= -->
+
+        <section class="profile-container">
+
+            <!-- ================= PROFILE CARD ================= -->
+
+            <div class="profile-card">
+
+                <!-- Cover Banner -->
+
+                <div class="profile-banner">
+
+                    <button class="change-cover">
+
+                        <i class="fa-solid fa-camera"></i>
+
+                    </button>
+
+                </div>
+
+                <!-- Profile Image -->
+
+                <div class="profile-image">
+
+                    <img src="../../static/image/user.png">
+
+                    <button class="change-photo">
+
+                        <i class="fa-solid fa-camera"></i>
+
+                    </button>
+
+                </div>
+
+                <h1 id="profileName">Rashi Patil</h1>
+
+                <p class="role">
+                    Premium Bidder
+                </p>
+
+                <!-- Badges -->
+
+                <div class="profile-badges">
+
+                    <span class="badge verified">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                        Verified
+
+                    </span>
+
+                    <span class="badge premium">
+
+                        <i class="fa-solid fa-crown"></i>
+
+                        Premium
+
+                    </span>
+
+                </div>
+
+                <!-- Buttons -->
+
+                <div class="profile-actions">
+
+                    <button class="edit-btn" id="editProfileBtn">
+
+                        <i class="fa-solid fa-pen"></i>
+
+                        Edit Profile
+
+                    </button>
+
+                    <a href="{{ url_for('logout') }}" class="logout-btn">
+
+                        <i class="fa-solid fa-right-from-bracket"></i>
+
+                        Logout
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- ================= ABOUT ================= -->
+
+            <div class="about-card">
+
+                <h2>
+
+                    <i class="fa-solid fa-address-card"></i>
+
+                    About Me
+
+                </h2>
+
+                <p id="profileBio">
+
+                    Passionate online bidder interested in electronics,
+                    luxury products and premium collectibles. Always looking
+                    for the best auctions and exciting deals.
+
+                </p>
+
+            </div>
+
+            <!-- ================= PERSONAL INFORMATION ================= -->
+
+            <div class="information-card">
+
+                <h2>
+
+                    <i class="fa-solid fa-user"></i>
+
+                    Personal Information
+
+                </h2>
+
+                <div class="info-grid">
+
+                    <div class="info-box">
+
+                        <i class="fa-solid fa-envelope"></i>
+
+                        <div>
+
+                            <h4>Email</h4>
+
+                            <p id="emailText">
+
+                                rashi@gmail.com
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="info-box">
+
+                        <i class="fa-solid fa-phone"></i>
+
+                        <div>
+
+                            <h4>Phone</h4>
+
+                            <p id="phoneText">
+
+                                +91 11111 22222
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="info-box">
+
+                        <i class="fa-solid fa-location-dot"></i>
+
+                        <div>
+
+                            <h4>Location</h4>
+
+                            <p id="locationText">
+
+                                Mumbai, India
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="info-box">
+
+                        <i class="fa-solid fa-house"></i>
+
+                        <div>
+
+                            <h4>Address</h4>
+
+                            <p id="addressText">
+
+                                Andheri West, Mumbai
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="info-box">
+
+                        <i class="fa-solid fa-briefcase"></i>
+
+                        <div>
+
+                            <h4>Occupation</h4>
+
+                            <p id="occupationText">
+
+                                Software Engineer
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="info-box">
+
+                        <i class="fa-solid fa-calendar"></i>
+
+                        <div>
+
+                            <h4>Member Since</h4>
+
+                            <p>
+
+                                January 2026
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+
+
+
+
+
+<!-- ================= USER STATISTICS ================= -->
+
+            <!-- ================= USER STATISTICS ================= -->
+
+            <div class="profile-stats">
+
+                <div class="profile-stat-card">
+
+                    <i class="fa-solid fa-gavel"></i>
+
+                    <h2 id="totalBids">24</h2>
+
+                    <p>Total Bids</p>
+
+                    <span class="stat-extra">
+                        +5 This Month
+                    </span>
+
+                </div>
+
+                <div class="profile-stat-card">
+
+                    <i class="fa-solid fa-trophy"></i>
+
+                    <h2>8</h2>
+
+                    <p>Won Auctions</p>
+
+                    <span class="stat-extra">
+                        33% Success Rate
+                    </span>
+
+                </div>
+
+                <div class="profile-stat-card">
+
+                    <i class="fa-solid fa-wallet"></i>
+
+                    <h2>₹12,450</h2>
+
+                    <p>Wallet Balance</p>
+
+                    <span class="stat-extra">
+                        Active Wallet
+                    </span>
+
+                </div>
+
+                <div class="profile-stat-card">
+
+                    <i class="fa-solid fa-star"></i>
+
+                    <h2>Premium</h2>
+
+                    <p>Account Type</p>
+
+                    <span class="stat-extra">
+                        Verified Member
+                    </span>
+
+                </div>
+
+            </div>
+
+            <!-- ================= ACCOUNT SECURITY ================= -->
+
+            <section class="security-section">
+
+                <div class="security-card">
+
+                    <h2>
+
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                        Account Security
+
+                    </h2>
+
+                    <div class="security-item">
+
+                        <div class="security-info">
+
+                            <i class="fa-solid fa-key"></i>
+
+                            <div>
+
+                                <h4>Password</h4>
+
+                                <p>Last updated 30 days ago</p>
+
+                            </div>
+
+                        </div>
+
+                        <a href="{{ url_for('bidder_settings') }}#change-password"
+                           class="security-btn">
+
+                            Change
+
+                        </a>
+
+                    </div>
+
+                    <div class="security-item">
+
+                        <div class="security-info">
+
+                            <i class="fa-solid fa-mobile-screen"></i>
+
+                            <div>
+
+                                <h4>Two-Factor Authentication</h4>
+
+                                <p>Protect your account using OTP verification</p>
+
+                            </div>
+
+                        </div>
+
+                        <button class="security-btn">
+
+                            Enable
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- =====================================================
+        EDIT PROFILE PANEL
+====================================================== -->
+
+<div class="edit-overlay" id="editOverlay">
+
+    <div class="edit-panel">
+
+        <div class="panel-header">
+
+            <h2>
+
+                <i class="fa-solid fa-user-pen"></i>
+
+                Edit Profile
+
+            </h2>
+
+            <button class="close-panel" id="closePanel">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+        <form class="edit-form">
+
+            <div class="form-group">
+
+                <label>Full Name</label>
+
+                <input
+                    type="text"
+                    id="editName"
+                    value="Rashi Patil">
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Email</label>
+
+                <input
+                    type="email"
+                    id="editEmail"
+                    value="rashi@gmail.com">
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Phone</label>
+
+                <input
+                    type="text"
+                    id="editPhone"
+                    value="+91 11111 22222">
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Location</label>
+
+                <input
+                    type="text"
+                    id="editLocation"
+                    value="Mumbai, India">
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Address</label>
+
+                <textarea
+                    rows="3"
+                    id="editAddress">Andheri West, Mumbai</textarea>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Occupation</label>
+
+                <input
+                    type="text"
+                    id="editOccupation"
+                    value="Software Engineer">
+
+            </div>
+
+            <div class="form-group">
+
+                <label>About Me</label>
+
+                <textarea
+                    rows="5"
+                    id="editBio">Passionate online bidder interested in electronics, luxury products and premium collectibles.</textarea>
+
+            </div>
+
+            <div class="profile-actions">
+
+                <button
+                    type="button"
+                    class="save-btn"
+                    id="saveProfile">
+
+                    <i class="fa-solid fa-floppy-disk"></i>
+
+                    Save Changes
+
+                </button>
+
+                <button
+                    type="button"
+                    class="logout-btn"
+                    id="cancelEdit">
+
+                    Cancel
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- =========================
+        PROFILE JS
+========================= -->
+
+<script src="../../static/js/bidder/bidder_prf.js"></script>
+
+</body>
+</html>

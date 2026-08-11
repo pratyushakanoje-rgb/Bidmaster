@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BidMaster | OTP Verification</title>
+
+    <link rel="stylesheet" href="../static/css/pass_otp.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OTP Verification | BidMaster</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../static/css/pass_otp.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Left Side -->
+    <div class="left-panel">
+        <img src="../static/image/otp-hero.jpeg" alt="OTP Verification">
+    </div>
+
+    <!-- Right Side -->
+    <div class="right-panel">
+
+        <div class="logo">
+            <i class="fa-solid fa-envelope-circle-check"></i>
+        </div>
+
+        <h1>OTP Verification</h1>
+
+        <p>
+            Enter the 6-digit verification code sent to your registered email.
+        </p>
+
+        <form>
+
+            <label>Verification Code</label>
+
+            <div class="otp-boxes">
+                <input type="text" maxlength="1">
+                <input type="text" maxlength="1">
+                <input type="text" maxlength="1">
+                <input type="text" maxlength="1">
+                <input type="text" maxlength="1">
+                <input type="text" maxlength="1">
+            </div>
+
+            <div class="timer">
+                Didn't receive the code?
+                <a href="#">Resend OTP</a>
+            </div>
+
+            <button type="submit">
+                Verify OTP
+            </button>
+
+            <div class="back">
+                <a href="/login">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Back to Login
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+const inputs = document.querySelectorAll(".otp-boxes input");
+
+inputs.forEach((input, index) => {
+
+    input.addEventListener("input", () => {
+        if (input.value.length === 1 && index < inputs.length - 1) {
+            inputs[index + 1].focus();
+        }
+    });
+
+    input.addEventListener("keydown", (e) => {
+        if (e.key === "Backspace" && input.value === "" && index > 0) {
+            inputs[index - 1].focus();
+        }
+    });
+
+});
+</script>
+
+</body>
+</html>

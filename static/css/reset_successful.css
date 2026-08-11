@@ -1,0 +1,112 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#08142b,#0b1f4b,#25105c);
+}
+
+/* Card */
+
+.success-card{
+    width:520px;
+    padding:55px 45px;
+    text-align:center;
+    border-radius:25px;
+    background:rgba(18,29,73,.92);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,.12);
+    box-shadow:0 20px 45px rgba(0,0,0,.45);
+}
+
+/* Success Icon */
+
+.success-icon{
+    width:120px;
+    height:120px;
+    margin:0 auto 30px;
+    border-radius:50%;
+    background:#1fd67d;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    box-shadow:0 0 35px rgba(31,214,125,.45);
+}
+
+.success-icon i{
+    font-size:60px;
+    color:#fff;
+}
+
+h1{
+    color:#fff;
+    font-size:46px;
+    font-weight:700;
+}
+
+h2{
+    color:#25df89;
+    font-size:48px;
+    margin-bottom:18px;
+}
+
+.line{
+    width:90px;
+    height:4px;
+    margin:0 auto 30px;
+    border-radius:30px;
+    background:linear-gradient(90deg,#00b4ff,#8b2cff);
+}
+
+p{
+    color:#d7d7d7;
+    font-size:18px;
+    line-height:1.8;
+    margin-bottom:12px;
+}
+
+.login-btn{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:15px;
+    width:100%;
+    margin-top:35px;
+    padding:17px;
+    text-decoration:none;
+    border-radius:12px;
+    color:#fff;
+    font-size:22px;
+    font-weight:600;
+    background:linear-gradient(90deg,#0b8cff,#9333ff);
+    transition:.3s;
+}
+
+.login-btn:hover{
+    transform:translateY(-3px);
+}
+
+.home-btn{
+    display:block;
+    margin-top:25px;
+    padding:15px;
+    border:2px solid #0b8cff;
+    border-radius:12px;
+    text-decoration:none;
+    color:#49b5ff;
+    font-size:18px;
+}
+
+.home-btn:hover{
+    background:#0b8cff;
+    color:#fff;
+}

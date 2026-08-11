@@ -1,0 +1,249 @@
+/* =========================================
+   PAGE
+========================================= */
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0f172a, #020617);
+    color: white;
+}
+
+
+/* =========================================
+   MAIN CONTAINER
+   THIS IS IMPORTANT
+========================================= */
+
+.container {
+    height: 100vh;
+    box-sizing: border-box;
+
+    padding: 10px 40px 30px;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+}
+
+
+/* =========================================
+   FIXED TOP SECTION
+========================================= */
+
+.fixed-top {
+    flex-shrink: 0;
+}
+
+h1 {
+    margin-top: 5px;
+    margin-bottom: 20px;
+    font-size: 28px;
+}
+
+
+/* =========================================
+   HIGHEST BID
+========================================= */
+
+.top-bid {
+    background: linear-gradient(45deg, gold, orange);
+
+    padding: 20px;
+    border-radius: 12px;
+
+    margin-bottom: 25px;
+
+    color: black;
+    font-weight: bold;
+
+    flex-shrink: 0;
+}
+
+.top-bid h2 {
+    margin-top: 0;
+}
+
+
+/* =========================================
+   SCROLLABLE BIDS AREA
+========================================= */
+
+.scrollable-bids {
+    flex: 1;
+
+    min-height: 0;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding-right: 5px;
+}
+
+
+/* =========================================
+   BID LIST
+========================================= */
+
+.bids-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+
+/* =========================================
+   BID CARD
+========================================= */
+
+.bid-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: #1e293b;
+
+    padding: 18px;
+
+    border-radius: 12px;
+
+    transition: 0.3s;
+
+    position: relative;
+
+    flex-shrink: 0;
+}
+
+
+/* =========================================
+   HOVER
+========================================= */
+
+.bid-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 15px rgba(124, 58, 237, 0.5);
+}
+
+
+/* =========================================
+   HIGHEST BID CARD
+========================================= */
+
+.bid-card.top {
+    border: 2px solid gold;
+    box-shadow: 0 0 20px gold;
+}
+
+
+/* =========================================
+   RANK
+========================================= */
+
+.rank {
+    font-size: 20px;
+    font-weight: bold;
+
+    margin-right: 15px;
+
+    color: #a78bfa;
+}
+
+
+/* =========================================
+   DETAILS
+========================================= */
+
+.details h3 {
+    margin: 0;
+}
+
+.details p {
+    margin: 5px 0 0;
+
+    color: #cbd5f5;
+}
+
+
+/* =========================================
+   BUTTON
+========================================= */
+
+.action-btn {
+    background: linear-gradient(45deg, #7c3aed, #6366f1);
+
+    border: none;
+
+    padding: 10px 18px;
+
+    color: white;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.action-btn:hover {
+    transform: scale(1.1);
+}
+
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+.scrollable-bids::-webkit-scrollbar {
+    width: 8px;
+}
+
+.scrollable-bids::-webkit-scrollbar-track {
+    background: #0f172a;
+    border-radius: 10px;
+}
+
+.scrollable-bids::-webkit-scrollbar-thumb {
+    background: #7c3aed;
+    border-radius: 10px;
+}
+
+.scrollable-bids::-webkit-scrollbar-thumb:hover {
+    background: #8b5cf6;
+}
+
+
+/* =========================================
+   TOP BAR
+========================================= */
+
+.top-bar {
+    display: flex;
+    justify-content: flex-end;
+}
+
+
+/* =========================================
+   CLOSE BUTTON
+========================================= */
+
+.close-btn {
+    font-size: 18px;
+    text-decoration: none;
+    color: white;
+    background: #1e293b;
+    padding: 3px 8px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.close-btn:hover {
+    background: crimson;
+    transform: scale(1.1);
+}

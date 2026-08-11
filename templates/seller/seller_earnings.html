@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Earnings - Seller Dashboard</title>
+
+<link rel="stylesheet" href="../../static/css/seller/seller_earnings.css">
+    <link rel="stylesheet" href="../../static/css/seller/sidebar.css">
+
+<!-- ICONS -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="main-content">
+     {% include "seller/seller_sidebar.html" %}
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+        <input type="text"id="earningsSearch" placeholder="Search transactions...">
+
+
+    </div>
+
+    <!-- TITLE -->
+    <h1>Total Earnings 💰</h1>
+
+    <!-- STATS -->
+    <div class="stats">
+
+        <div class="card">
+            <i class="fas fa-rupee-sign"></i>
+            <h2>₹12,450</h2>
+            <p>Total Revenue</p>
+        </div>
+
+        <div class="card">
+            <i class="fas fa-chart-line"></i>
+            <h2>₹3,200</h2>
+            <p>This Month</p>
+        </div>
+
+        <div class="card">
+            <i class="fas fa-wallet"></i>
+            <h2>₹2850</h2>
+            <p>Pending Payout</p>
+        </div>
+
+    </div>
+
+    <!-- TRANSACTIONS -->
+    <div class="transactions">
+
+        <div class="transaction-card">
+            <div class="left">
+                <h3>Vintage Watch Sold</h3>
+                <span>Buyer: Rahul Sharma</span>
+            </div>
+            <div class="right profit">+₹250</div>
+        </div>
+
+        <div class="transaction-card">
+            <div class="left">
+                <h3>Camera Auction</h3>
+                <span>Buyer: Aman Verma</span>
+            </div>
+            <div class="right profit">+₹180</div>
+        </div>
+
+        <div class="transaction-card">
+            <div class="left">
+                <h3>Painting Sold</h3>
+                <span>Buyer: Priya Mehta</span>
+            </div>
+            <div class="right profit">₹£320</div>
+        </div>
+
+        <div class="transaction-card">
+            <div class="left">
+                <h3>Platform Fee</h3>
+                <span>Service Charge</span>
+            </div>
+            <div class="right loss">-₹40</div>
+        </div>
+
+        <div class="transaction-card">
+            <div class="left">
+                <h3>Jewelry Sold</h3>
+                <span>Buyer: Neha Gupta</span>
+            </div>
+            <div class="right profit">+₹210</div>
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const searchBar = document.getElementById("earningsSearch");
+    const transactions = document.querySelectorAll(".transaction-card");
+
+    searchBar.addEventListener("input", function () {
+
+        const searchText = searchBar.value.toLowerCase().trim();
+
+        transactions.forEach(function (transaction) {
+
+            const transactionText =
+                transaction.textContent.toLowerCase();
+
+            if (transactionText.includes(searchText)) {
+
+                transaction.style.display = "";
+
+            } else {
+
+                transaction.style.display = "none";
+
+            }
+
+        });
+
+    });
+
+});
+</script>
+</body>
+</html>

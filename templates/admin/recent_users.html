@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BidMaster | Recently Registered Users</title>
+
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/admin/base_admin.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/admin/user_management.css') }}">
+</head>
+
+<body>
+
+    {% include "admin/base_admin.html" %}
+
+    <main class="main-content">
+
+        <section class="page-title">
+
+            <h1>Recently Registered Users</h1>
+
+            <p>
+                View all recently registered sellers and bidders.
+            </p>
+
+        </section>
+
+
+        <section class="panel recent-users">
+
+            <div class="panel-header">
+
+                <h3>All Registered Users</h3>
+
+                <a href="{{ url_for('user_management') }}"
+                   class="add-btn">
+                    Back
+                </a>
+
+            </div>
+
+
+            <table class="user-table">
+
+                <tr>
+                    <th>Name</th>
+                    <th>Role</th>
+                    <th>Email</th>
+                    <th>Status</th>
+                </tr>
+
+                {% for user in users %}
+
+                <tr>
+
+                    <td>{{ user[0] }}</td>
+
+                    <td>{{ user[1] }}</td>
+
+                    <td>{{ user[2] }}</td>
+
+                    
+                    <td>
+
+                        {% if user[3] == 'Verified' %}
+
+                            <span class="active-status">
+                                Verified
+                            </span>
+
+                        {% elif user[3] == 'Pending' %}
+
+                            <span class="pending-status">
+                                Pending
+                            </span>
+
+                        {% elif user[3] == 'Rejected' %}
+
+                            <span class="blocked-status">
+                                Rejected
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

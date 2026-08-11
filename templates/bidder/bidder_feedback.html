@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BidMaster | Community Feedback</title>
+
+    <!-- Main Sidebar CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bidder/sidebar.css') }}">
+
+    <!-- Feedback CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bidder/bidder_feedback.css') }}">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- Include Sidebar -->
+    {% include 'bidder/sidebar.html' %}
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <div class="topbar">
+
+            <div class="page-title">
+                <h1>Community Feedback</h1>
+                <p>Discover reviews from bidders across BidMaster.</p>
+            </div>
+
+            <button class="write-btn">
+                <i class="fa-solid fa-star"></i>
+                Write Review
+            </button>
+
+        </div>
+
+        <!-- Rating Summary -->
+        <section class="summary-section">
+
+            <div class="summary-card big">
+
+                <h2>4.8</h2>
+
+                <div class="stars">
+                    ★★★★★
+                </div>
+
+                <p>Based on 1,284 Reviews</p>
+
+            </div>
+
+            <div class="summary-card">
+
+                <span>Average Rating</span>
+
+                <h3>4.8 / 5</h3>
+
+            </div>
+
+            <div class="summary-card">
+
+                <span>Total Reviews</span>
+
+                <h3>1,284</h3>
+
+            </div>
+
+            <div class="summary-card">
+
+                <span>Seller Satisfaction</span>
+
+                <h3>96%</h3>
+
+            </div>
+
+        </section>
+
+        <!-- Review Form -->
+        <section class="review-form">
+
+            <div class="section-header">
+                <h2>Write Your Review</h2>
+            </div>
+
+            <form>
+
+                <!-- Rating -->
+                <div class="form-group">
+
+                    <label>Your Rating</label>
+
+                    <div class="rating-stars">
+
+                        <i class="fa-solid fa-star" data-rate="1"></i>
+                        <i class="fa-solid fa-star" data-rate="2"></i>
+                        <i class="fa-solid fa-star" data-rate="3"></i>
+                        <i class="fa-solid fa-star" data-rate="4"></i>
+                        <i class="fa-solid fa-star" data-rate="5"></i>
+
+                    </div>
+
+                </div>
+
+                <!-- Review Type -->
+
+                <div class="form-row">
+
+
+
+                    <div class="form-group">
+
+                        <label id="targetLabel">Select Item</label>
+
+                        <select>
+
+                            <option>Select...</option>
+
+                            <option>Platinum Ring</option>
+
+                            <option>Vintage Painting</option>
+
+                            <option>The Statue of Bridge</option>
+
+                            <option>Vintage Camera</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Your Review</label>
+
+                    <textarea
+                        maxlength="500"
+                        placeholder="Share your experience with the community..."></textarea>
+
+                    <span class="char-count">
+                        0 / 500
+                    </span>
+
+                </div>
+
+                <button type="submit" class="submit-review">
+
+                    <i class="fa-solid fa-paper-plane"></i>
+
+                    Submit Review
+
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Rating Breakdown -->
+
+        <section class="breakdown">
+
+            <div class="section-header">
+                <h2>Rating Breakdown</h2>
+            </div>
+
+            <div class="progress-item">
+
+                <span>★★★★★</span>
+
+                <div class="progress-bar">
+
+                    <div class="progress-fill fill-90"></div>
+
+                </div>
+
+                <span>78%</span>
+
+            </div>
+
+            <div class="progress-item">
+
+                <span>★★★★☆</span>
+
+                <div class="progress-bar">
+
+                    <div class="progress-fill fill-65"></div>
+
+                </div>
+
+                <span>14%</span>
+
+            </div>
+
+            <div class="progress-item">
+
+                <span>★★★☆☆</span>
+
+                <div class="progress-bar">
+
+                    <div class="progress-fill fill-40"></div>
+
+                </div>
+
+                <span>5%</span>
+
+            </div>
+
+            <div class="progress-item">
+
+                <span>★★☆☆☆</span>
+
+                <div class="progress-bar">
+
+                    <div class="progress-fill fill-20"></div>
+
+                </div>
+
+                <span>2%</span>
+
+            </div>
+
+            <div class="progress-item">
+
+                <span>★☆☆☆☆</span>
+
+                <div class="progress-bar">
+
+                    <div class="progress-fill fill-10"></div>
+
+                </div>
+
+                <span>1%</span>
+
+            </div>
+
+        </section>
+
+        <!-- Filters -->
+
+        <section class="review-filters">
+
+            <button class="active">All</button>
+
+            <button>Products</button>
+
+            <button>Sellers</button>
+
+            <button>Platform</button>
+
+            <button>★★★★★</button>
+
+            <button>★★★★☆</button>
+
+        </section>
+
+        <!-- Reviews -->
+
+        <section class="reviews-section">
+
+            <div class="section-header">
+
+                <h2>Community Reviews</h2>
+
+            </div>
+
+            <!-- Review Card -->
+
+            <div class="review-card">
+
+                <div class="review-top">
+
+                    <div class="review-user">
+
+                        <img src="{{ url_for('static', filename='images/default-profile.png') }}" alt="">
+
+                        <div>
+
+                            <h3>Rashi Patil</h3>
+
+                            <span>Verified Bidder</span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="review-rating">
+
+                        ★★★★★
+
+                    </div>
+
+                </div>
+
+                <p class="review-text">
+
+                    Amazing experience. The seller was genuine and the
+                    product quality exceeded my expectations.
+
+                </p>
+
+                <div class="review-footer">
+
+                    <span>Product : Wireless Earbuds</span>
+
+                    <button>
+
+                        Helpful (12)
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Review Card -->
+
+            <div class="review-card">
+
+                <div class="review-top">
+
+                    <div class="review-user">
+
+                        <img src="{{ url_for('static', filename='images/default-profile.png') }}" alt="">
+
+                        <div>
+
+                            <h3>Rahul Sharma</h3>
+
+                            <span>Verified Bidder</span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="review-rating">
+
+                        ★★★★☆
+
+                    </div>
+
+                </div>
+
+                <p class="review-text">
+
+                    Smooth bidding experience and secure payment process.
+                    Highly recommended.
+
+                </p>
+
+                <div class="review-footer">
+
+                    <span>Seller : TechZone</span>
+
+                    <button>
+
+                        Helpful (8)
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- JS -->
+<script src="{{ url_for('static', filename='js/bidder/bidder_feedback.js') }}"></script>
+
+</body>
+</html>

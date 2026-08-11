@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Registration Successful | BidMaster</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bidder_successful.css') }}">
+</head>
+<body>
+
+<div class="success-card">
+
+    <div class="success-icon">
+        <i class="fa-solid fa-check"></i>
+    </div>
+
+    <h1>Registration Successful!</h1>
+
+    <h2>
+        Welcome to BidMaster,
+        <span>Seller!</span>
+    </h2>
+
+    <p class="desc">
+        Your seller account has been created successfully.<br>
+        You can now list your products, create auctions, and reach thousands of bidders on BidMaster.
+    </p>
+
+    <div class="account-box">
+
+        <div class="user-icon">
+            <i class="fa-solid fa-store"></i>
+        </div>
+
+        <div>
+            <small>Account Type</small>
+            <h3>Seller</h3>
+            <p>Start listing your products and manage your auctions with ease.</p>
+        </div>
+
+    </div>
+
+    <a href="{{ url_for('login') }}" class="start-btn">
+        <i class="fa-solid fa-store"></i>
+        Start Selling
+    </a>
+
+</div>
+
+</body>
+</html>

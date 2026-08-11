@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Notifications</title>
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+      <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- CSS -->
+    <link rel="stylesheet" href="../../static/css/seller/seller_notification.css">
+    <link rel="stylesheet" href="../../static/css/seller/sidebar.css">
+</head>
+
+<body>
+
+<div class="main-content">
+   {% include "seller/seller_sidebar.html" %}
+
+    <!-- TOP BAR -->
+    <div class="topbar">
+       <input type="text" id="searchBar" placeholder="Search notifications...">
+    </div>
+
+    <!-- TITLE -->
+    <div class="page-title">
+
+        <h1>Notifications</h1>
+
+    </div>
+
+    <!-- GRID -->
+    <div class="content-grid">
+
+        <!-- LEFT -->
+        <div class="card">
+
+            <!-- TABS -->
+            <div class="tabs">
+                <span class="active">All</span>
+
+
+               <button type="button" class="mark-read" id="markAllRead">Mark all as read</button>
+            </div>
+
+            <!-- NOTIFICATION LIST -->
+            <div class="notification unread" data-type="bids">
+
+                <div class="icon blue"><i class="fas fa-gavel"></i></div>
+                <div class="text">
+                    <h4>New bid placed on "Vintage Royal Clock"</h4>
+                    <p>A new bid of ₹12,500 has been placed.</p>
+                </div>
+                <span class="time">2m ago</span>
+
+            </div>
+
+            <div class="notification unread" data-type="auctions">
+                <div class="icon green"><i class="fas fa-arrow-trend-up"></i></div>
+                <div class="text">
+                    <h4>Your auction "Classic Motorcycle" is trending!</h4>
+                    <p>Your auction is getting more views and bids.</p>
+                </div>
+                <span class="time">15m ago</span>
+            </div>
+
+            <div class="notification unread" data-type="orders">
+                <div class="icon orange"><i class="fas fa-cart-shopping"></i></div>
+                <div class="text">
+                    <h4>Item sold successfully!</h4>
+                    <p>Your item "Antique Vase" has been sold.</p>
+                </div>
+                <span class="time">1h ago</span>
+            </div>
+
+          <div class="notification unread" data-type="messages">
+                <div class="icon purple"><i class="fas fa-message"></i></div>
+                <div class="text">
+                    <h4>New message from buyer</h4>
+                    <p>You received a new message.</p>
+                </div>
+                <span class="time">2h ago</span>
+            </div>
+
+            <div class="notification unread" data-type="system">
+                <div class="icon green"><i class="fas fa-shield"></i></div>
+                <div class="text">
+                    <h4>Payment received</h4>
+                    <p>You received a payment.</p>
+                </div>
+                <span class="time">3h ago</span>
+            </div>
+
+            <!-- NEW NOTIFICATIONS -->
+
+<div class="notification unread" data-type="bids">
+    <div class="icon blue"><i class="fas fa-gavel"></i></div>
+    <div class="text">
+        <h4>New bid on "Antique Watch"</h4>
+        <p>₹9,000 bid placed by Rahul.</p>
+    </div>
+    <span class="time">5m ago</span>
+</div>
+
+<div class="notification unread" data-type="orders">
+    <div class="icon orange"><i class="fas fa-box"></i></div>
+    <div class="text">
+        <h4>Order packed</h4>
+        <p>Your item is ready for shipping.</p>
+    </div>
+    <span class="time">20m ago</span>
+</div>
+
+<div class="notification unread" data-type="system">
+    <div class="icon green"><i class="fas fa-shield"></i></div>
+    <div class="text">
+        <h4>Password updated</h4>
+        <p>Your account password was changed successfully.</p>
+    </div>
+    <span class="time">1h ago</span>
+</div>
+
+<div class="notification unread" data-type="messages">
+    <div class="icon purple"><i class="fas fa-envelope"></i></div>
+    <div class="text">
+        <h4>New buyer message</h4>
+        <p>You received a question about your product.</p>
+    </div>
+    <span class="time">3h ago</span>
+</div>
+
+<div class="notification unread" data-type="auctions">
+    <div class="icon blue"><i class="fas fa-chart-line"></i></div>
+    <div class="text">
+        <h4>Auction ending soon</h4>
+        <p>Your auction "Vintage Vase" ends in 2 hours.</p>
+    </div>
+    <span class="time">Just now</span>
+</div>
+
+            <div class="notification unread" data-type="orders">
+    <div class="icon orange"><i class="fas fa-truck"></i></div>
+    <div class="text">
+        <h4>Order shipped</h4>
+        <p>Your order has been dispatched successfully.</p>
+    </div>
+    <span class="time">10m ago</span>
+</div>
+
+<div class="notification unread" data-type="bids">
+    <div class="icon blue"><i class="fas fa-gavel"></i></div>
+    <div class="text">
+        <h4>You’ve been outbid</h4>
+        <p>Someone placed a higher bid on your item.</p>
+    </div>
+    <span class="time">25m ago</span>
+</div>
+
+<div class="notification unread" data-type="messages">
+    <div class="icon purple"><i class="fas fa-comments"></i></div>
+    <div class="text">
+        <h4>New chat message</h4>
+        <p>You received a new message from a buyer.</p>
+    </div>
+    <span class="time">45m ago</span>
+</div>
+
+<div class="notification unread" data-type="system">
+    <div class="icon green"><i class="fas fa-bell"></i></div>
+    <div class="text">
+        <h4>System update</h4>
+        <p>New features have been added to your dashboard.</p>
+    </div>
+    <span class="time">2h ago</span>
+</div>
+
+<div class="notification unread" data-type="auctions">
+    <div class="icon blue"><i class="fas fa-hourglass-end"></i></div>
+    <div class="text">
+        <h4>Auction closed</h4>
+        <p>Your auction has successfully ended.</p>
+    </div>
+    <span class="time">Today</span>
+</div>
+
+        </div>
+
+        <!-- RIGHT -->
+        <div class="right-side">
+
+            <!-- FILTER -->
+            <div class="card">
+                <h3>Filters</h3>
+                <ul class="filters">
+    <li class="active" data-filter="all">All Notifications <span>32</span></li>
+    <li data-filter="unread">Unread <span>12</span></li>
+    <li data-filter="bids">Bids <span>8</span></li>
+    <li data-filter="auctions">Auctions <span>7</span></li>
+    <li data-filter="orders">Orders <span>4</span></li>
+    <li data-filter="messages">Messages <span>1</span></li>
+    <li data-filter="system">System <span>0</span></li>
+</ul>
+            </div>
+
+            <!-- SUMMARY -->
+            <div class="card">
+                <h3>Notification Summary</h3>
+               <div class="summary-chart">
+    <canvas id="notifChart"></canvas>
+
+    <div class="center-text">
+        <h2>32</h2>
+        <p>Total</p>
+    </div>
+</div>
+
+<div class="legend">
+    <p><span class="dot purple"></span> Bids 8</p>
+    <p><span class="dot blue"></span> Auctions 7</p>
+    <p><span class="dot green"></span> Orders 4</p>
+    <p><span class="dot orange"></span> Messages 1</p>
+    <p><span class="dot gray"></span> System 12</p>
+</div>
+            </div>
+
+            <!-- PREFERENCES -->
+            <div class="card">
+                <h3>Preferences</h3>
+                <p>Manage what notifications you want to receive.</p>
+                <a href="{{ url_for('settings') }}" class="manage-preferences-btn">Manage Preferences</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+const ctx = document.getElementById('notifChart');
+
+new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+        labels: ['Bids', 'Auctions', 'Orders', 'Messages', 'System'],
+        datasets: [{
+            data: [8, 7, 4, 1, 12],
+            backgroundColor: [
+                '#7c3aed',  // purple
+                '#2563eb',  // blue
+                '#16a34a',  // green
+                '#ea580c',  // orange
+                '#64748b'   // gray
+            ],
+            borderWidth: 0
+        }]
+    },
+    options: {
+        cutout: '70%',
+        plugins: {
+            legend: {
+                display: false
+            }
+        }
+    }
+});
+</script>
+
+<script>
+document.querySelectorAll('.notification').forEach(item => {
+    item.addEventListener('click', () => {
+        item.classList.remove('unread');
+    });
+});
+</script>
+
+<script>
+const filters = document.querySelectorAll('.filters li');
+const notifications = document.querySelectorAll('.notification');
+
+filters.forEach(filter => {
+    filter.addEventListener('click', () => {
+
+        // active UI
+        filters.forEach(f => f.classList.remove('active'));
+        filter.classList.add('active');
+
+        const type = filter.getAttribute('data-filter');
+
+        notifications.forEach(n => {
+            const nType = n.getAttribute('data-type');
+
+            if (type === 'all') {
+                n.style.display = 'flex';
+            }
+            else if (type === 'unread') {
+                n.style.display = n.classList.contains('unread') ? 'flex' : 'none';
+            }
+            else {
+                n.style.display = (nType === type) ? 'flex' : 'none';
+            }
+        });
+    });
+});
+</script>
+
+
+<script>
+const searchBar = document.getElementById('searchBar');
+
+searchBar.addEventListener('keyup', function () {
+
+    const searchText = this.value.toLowerCase();
+
+    document.querySelectorAll('.notification').forEach(function (notif) {
+
+        const text = notif.innerText.toLowerCase();
+
+        if (text.includes(searchText)) {
+            notif.style.display = 'flex';
+        } else {
+            notif.style.display = 'none';
+        }
+
+    });
+
+});
+</script>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const markAllReadBtn = document.getElementById("markAllRead");
+
+    markAllReadBtn.addEventListener("click", function () {
+
+        const unreadNotifications =
+            document.querySelectorAll(".notification.unread");
+
+        unreadNotifications.forEach(function (notification) {
+
+            notification.classList.remove("unread");
+
+        });
+
+        // Change button text after clicking
+        markAllReadBtn.textContent = "All notifications read";
+
+        // Disable button
+        markAllReadBtn.disabled = true;
+
+    });
+
+});
+</script>
+</body>
+</html>

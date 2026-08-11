@@ -1,0 +1,390 @@
+/* ===========================
+   WELCOME SECTION
+=========================== */
+
+.welcome{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:linear-gradient(135deg,#121d42,#1c2f66,#4f46e5);
+    border-radius:25px;
+    padding:45px;
+    margin-bottom:40px;
+    overflow:hidden;
+    position:relative;
+    box-shadow:0 20px 40px rgba(0,0,0,.35);
+}
+
+.welcome::before{
+    content:"";
+    position:absolute;
+    width:350px;
+    height:350px;
+    background:rgba(56,189,248,.15);
+    border-radius:50%;
+    right:-120px;
+    top:-120px;
+    filter:blur(50px);
+}
+
+.welcome-text{
+    width:55%;
+    z-index:2;
+}
+
+.welcome-text h2{
+    font-size:40px;
+    margin-bottom:18px;
+}
+
+.welcome-text p{
+    font-size:18px;
+    color:#dbeafe;
+    line-height:1.8;
+    margin-bottom:30px;
+}
+
+.browse-btn{
+    display:inline-block;
+    padding:14px 30px;
+    background:#2563eb;
+    color:#fff;
+    text-decoration:none;
+    border-radius:10px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.browse-btn:hover{
+    background:#1d4ed8;
+     transition:.35s;
+}
+
+.welcome-image{
+    width:40%;
+    display:flex;
+    justify-content:center;
+}
+
+.welcome-image img{
+    width:100%;
+    max-width:320px;
+}
+/* ===========================
+   STATS
+=========================== */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+    margin:40px 0;
+}
+
+.stat-card{
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:20px;
+    padding:30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    transition:.3s;
+}
+
+.stat-card:hover{
+    transform:translateY(-8px);
+    border-color:#38bdf8;
+}
+
+.stat-card h3{
+    color:#b8c1d9;
+}
+
+.stat-card h1{
+    font-size:38px;
+    margin:10px 0;
+}
+
+.stat-card p{
+    color:#94a3b8;
+}
+
+.stat-card i{
+    width:70px;
+    height:70px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border-radius:18px;
+    background:#2563eb;
+    color:#fff;
+    font-size:28px;
+}
+
+/* ===========================
+   DASHBOARD GRID
+=========================== */
+
+.dashboard-grid{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:30px;
+    margin-bottom:40px;
+}
+
+.active-bids,
+.activity{
+    background:rgba(255,255,255,.05);
+    border-radius:20px;
+    padding:30px;
+    border:1px solid rgba(255,255,255,.08);
+}
+.view-all{
+    color:#60a5fa;
+    text-decoration:none;
+    font-weight:500;
+    transition:.3s;
+
+}
+
+.view-all:hover{
+    color:#93c5fd;
+    text-decoration:underline;
+}
+
+.view-all:visited{
+    color:#60a5fa;
+}
+/* TABLE */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+table th{
+    text-align:left;
+    padding:18px;
+    color:#38bdf8;
+}
+
+table td{
+    padding:18px;
+    border-bottom:1px solid rgba(255,255,255,.05);
+}
+
+table button{
+    padding:10px 20px;
+    border:none;
+    background:#2563eb;
+    color:#fff;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.danger{
+    color:#ef4444;
+}
+/* ACTIVITY */
+
+.activity-card{
+    display:flex;
+    gap:18px;
+    align-items:center;
+    margin-bottom:18px;
+    background:rgba(255,255,255,.04);
+    padding:18px;
+    border-radius:15px;
+}
+
+.activity-card i{
+    width:50px;
+    height:50px;
+    background:#2563eb;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border-radius:12px;
+}
+
+.activity-card span{
+    color:#94a3b8;
+}
+/* RECOMMENDED */
+
+.recommend-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+}
+
+.recommend-card{
+    background:#111827;
+    border-radius:20px;
+    overflow:hidden;
+    text-align:center;
+    transition:.3s;
+}
+
+.recommend-card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.recommend-card h3{
+    margin-top:20px;
+}
+
+.recommend-card h4{
+    color:#38bdf8;
+    margin:12px 0;
+}
+
+.recommend-card button{
+    margin:20px;
+    padding:12px 25px;
+    border:none;
+    background:#2563eb;
+    color:white;
+    border-radius:10px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1200px){
+
+.stats{
+grid-template-columns:repeat(2,1fr);
+}
+
+.recommend-grid{
+grid-template-columns:repeat(2,1fr);
+}
+
+.category-grid{
+grid-template-columns:repeat(2,1fr);
+}
+
+}
+
+@media(max-width:768px){
+
+.stats,
+.recommend-grid,
+.category-grid{
+grid-template-columns:1fr;
+}
+
+.dashboard-grid{
+grid-template-columns:1fr;
+}
+
+table{
+display:block;
+overflow-x:auto;
+}
+
+.welcome{
+flex-direction:column;
+text-align:center;
+}
+
+.welcome-text,
+.welcome-image{
+width:100%;
+}
+
+}
+/* Activity Card Hover Effect */
+.activity-card{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    background: #1b1d2b;
+    padding: 22px;
+    border-radius: 18px;
+    margin-bottom: 20px;
+
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.activity-card:hover{
+    transform: translateX(12px);
+    background: #22263a;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+}
+.activity-card i{
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #4f6df5;
+    color: white;
+    border-radius: 18px;
+    font-size: 24px;
+
+    transition: all 0.3s ease;
+}
+
+.activity-card:hover i{
+    transform: rotate(-10deg) scale(1.08);
+}
+.activity-card h4{
+    transition: color 0.3s ease;
+}
+
+.activity-card:hover h4{
+    color: #6ea8ff;
+}
+.top-icon{
+    width:48px;
+    height:48px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:50%;
+    background:#111827;
+    color:#60a5fa;
+    text-decoration:none;
+    transition:.3s;
+}
+
+.top-icon:hover{
+    background:#2563eb;
+    color:#fff;
+}
+
+/* for profile button in topbar*/
+.profile-link{
+    text-decoration:none;
+    color:inherit;
+    display:block;
+}
+
+.profile{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    cursor:pointer;
+    transition:.3s;
+    padding:8px 12px;
+    border-radius:12px;
+}
+
+.profile:hover{
+    background:rgba(37,99,235,.12);
+}
+
+.profile:hover img{
+    transform:scale(1.05);
+}
+
+.profile img{
+    transition:.3s;
+}

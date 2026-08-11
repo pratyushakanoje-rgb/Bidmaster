@@ -1,0 +1,378 @@
+/* ==========================================
+   STATISTICS
+========================================== */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:22px;
+    margin-bottom:35px;
+}
+
+.stat-card{
+    background:#111827;
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:18px;
+    padding:25px;
+    transition:.35s;
+}
+
+.stat-card:hover{
+    transform:translateY(-8px);
+    border-color:#2563eb;
+    box-shadow:0 15px 30px rgba(37,99,235,.20);
+}
+
+.stat-card h3{
+    color:#94a3b8;
+    font-size:16px;
+    margin-bottom:10px;
+}
+
+.stat-card h1{
+    font-size:36px;
+    color:white;
+}
+
+/* ==========================================
+   BROWSE LAYOUT
+========================================== */
+
+.browse-layout{
+    display:grid;
+    grid-template-columns:290px 1fr;
+    gap:30px;
+    align-items:start;
+}
+
+/* ==========================================
+   FILTER PANEL
+========================================== */
+
+.filter-panel{
+    background:#111827;
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:20px;
+    padding:25px;
+    position:sticky;
+    top:25px;
+}
+
+.filter-panel h2{
+    font-size:24px;
+    margin-bottom:25px;
+}
+
+.filter-group{
+    margin-bottom:30px;
+}
+
+.filter-group h3{
+    color:#60a5fa;
+    margin-bottom:15px;
+}
+
+.filter-group label{
+    display:block;
+    margin-bottom:12px;
+    color:#cbd5e1;
+    cursor:pointer;
+}
+
+.filter-group label:hover{
+    color:#60a5fa;
+}
+
+.filter-group input[type="checkbox"],
+.filter-group input[type="radio"]{
+    margin-right:10px;
+    accent-color:#2563eb;
+}
+
+.filter-group select{
+    width:100%;
+    padding:12px;
+    background:#0f172a;
+    color:white;
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:10px;
+    outline:none;
+}
+
+.filter-group input[type="range"]{
+    width:100%;
+}
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+.apply-btn,
+.reset-btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    color:white;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.apply-btn{
+    background:#2563eb;
+    margin-bottom:12px;
+}
+
+.apply-btn:hover{
+    background:#1d4ed8;
+}
+
+.reset-btn{
+    background:#334155;
+}
+
+.reset-btn:hover{
+    background:#475569;
+}
+
+/* ==========================================
+   AUCTION GRID
+========================================== */
+
+.auction-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(270px,1fr));
+    gap:28px;
+}
+
+.auction-card{
+    background:#111827;
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:20px;
+    overflow:hidden;
+    text-align:center;
+    transition:.35s;
+}
+
+.auction-card:hover{
+    transform:translateY(-10px);
+    border-color:#2563eb;
+    box-shadow:0 20px 35px rgba(37,99,235,.25);
+}
+
+.auction-card img{
+    width:100%;
+    height:220px;
+    object-fit:contain;
+    transition:.4s;
+}
+
+.auction-card:hover img{
+    transform:scale(1.05);
+}
+
+.auction-card h3{
+    margin-top:18px;
+    font-size:22px;
+}
+
+.category{
+    color:#60a5fa;
+    margin-top:8px;
+}
+
+.auction-card h4{
+    color:#22c55e;
+    margin:15px 0;
+    font-size:28px;
+}
+
+.auction-card p{
+    color:#cbd5e1;
+    margin:8px 0;
+}
+
+.auction-card p i{
+    color:#60a5fa;
+}
+
+.auction-card button{
+    margin:22px 0 25px;
+    padding:12px 30px;
+    border:none;
+    border-radius:12px;
+    background:#2563eb;
+    color:white;
+    cursor:pointer;
+}
+
+.auction-card button:hover{
+    background:#1d4ed8;
+}
+
+.card-image{
+    position:relative;
+}
+
+.heart-btn{
+
+    position:absolute;
+
+    top:14px;
+
+    right:14px;
+
+    width:42px;
+
+    height:42px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:rgba(0,0,0,.45);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.heart-btn i{
+
+    color:#d1d5db;
+
+    font-size:18px;
+
+    transition:.3s;
+}
+
+.heart-btn.active{
+
+    background:#ef4444;
+}
+
+.heart-btn.active i{
+
+    color:white;
+}
+
+.heart-btn:hover{
+
+    transform:scale(1.08);
+}
+
+/* ==========================================
+   BADGE
+========================================== */
+
+.badge{
+    position:absolute;
+    top:15px;
+    left:15px;
+    background:#dc2626;
+    color:white;
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:12px;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media(max-width:1200px){
+
+.stats{
+grid-template-columns:repeat(2,1fr);
+}
+
+.auction-grid{
+grid-template-columns:repeat(2,1fr);
+}
+
+}
+
+@media(max-width:992px){
+
+.browse-layout{
+grid-template-columns:1fr;
+}
+
+.filter-panel{
+position:relative;
+top:0;
+}
+
+}
+
+@media(max-width:768px){
+
+.stats{
+grid-template-columns:1fr;
+}
+
+.auction-grid{
+grid-template-columns:1fr;
+}
+
+}
+
+@media(max-width:500px){
+
+.auction-card button{
+width:85%;
+}
+
+}
+.top-icon{
+    width:48px;
+    height:48px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:50%;
+    background:#111827;
+    color:#60a5fa;
+    text-decoration:none;
+    transition:.3s;
+}
+
+.top-icon:hover{
+    background:#2563eb;
+    color:#fff;
+}
+
+/* for profile button in topbar*/
+.profile-link{
+    text-decoration:none;
+    color:inherit;
+    display:block;
+}
+
+.profile{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    cursor:pointer;
+    transition:.3s;
+    padding:8px 12px;
+    border-radius:12px;
+}
+
+.profile:hover{
+    background:rgba(37,99,235,.12);
+}
+
+.profile:hover img{
+    transform:scale(1.05);
+}
+
+.profile img {
+    transition: .3s;
+}

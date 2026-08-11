@@ -1,0 +1,270 @@
+/* ===========================
+   GOOGLE FONT
+=========================== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html,
+body{
+    width:100%;
+    height:100%;
+    overflow:hidden;   /* Prevent scrolling */
+}
+
+body{
+    background:#0b1120;
+    color:#fff;
+}
+
+
+/* ================= HERO ================= */
+
+.login-hero{
+    text-align:center;
+    padding:20px 20px 10px;
+}
+
+.small-title{
+    color:#38bdf8;
+    letter-spacing:2px;
+    font-size:13px;
+    font-weight:600;
+}
+
+.hero-text h1{
+    font-size:40px;
+    margin:10px 0;
+}
+
+.hero-text h1 span{
+    color:#38bdf8;
+}
+
+.hero-text p{
+    max-width:600px;
+    margin:auto;
+    color:#cbd5e1;
+    font-size:15px;
+    line-height:24px;
+}
+
+/* ================= PORTALS ================= */
+
+.portal-section{
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    gap:20px;
+    padding:10px 5% 20px;
+    flex-wrap:nowrap;
+}
+
+/* ================= CARD ================= */
+
+.portal-card{
+    width:330px;
+    height: 455px;
+    background:#111827;
+    border-radius:18px;
+    padding:22px;
+    border:1px solid rgba(255,255,255,.08);
+    box-shadow:0 15px 30px rgba(0,0,0,.35);
+    transition:.35s;
+}
+
+.portal-card:hover{
+    transform:translateY(-6px);
+    border-color:#38bdf8;
+}
+
+.portal-icon{
+    width:70px;
+    height:70px;
+    margin:auto;
+    border-radius:50%;
+    background:linear-gradient(135deg,#38bdf8,#8b5cf6);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:30px;
+    color:#fff;
+    margin-bottom:15px;
+}
+
+.portal-card h2{
+    text-align:center;
+    margin-bottom:8px;
+    font-size:22px;
+}
+
+.portal-card p{
+    text-align:center;
+    color:#cbd5e1;
+    margin-bottom:18px;
+    line-height:22px;
+    font-size:14px;
+}
+
+/* ================= FORM ================= */
+
+form{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+form input[type="text"],
+form input[type="password"]{
+    width:100%;
+    padding:12px 15px;
+    border:none;
+    outline:none;
+    border-radius:10px;
+    background:#1f2937;
+    color:#fff;
+    font-size:14px;
+}
+
+form input::placeholder{
+    color:#94a3b8;
+}
+
+/* ================= OPTIONS ================= */
+
+.options{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:13px;
+}
+
+.options label{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    color:#cbd5e1;
+}
+
+.options a{
+    color:#38bdf8;
+    text-decoration:none;
+}
+
+.options a:hover{
+    text-decoration:underline;
+}
+
+/* ================= BUTTON ================= */
+
+button{
+    width:100%;
+    border:none;
+    padding:13px;
+    border-radius:10px;
+    color:#fff;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+/* Admin */
+.admin-btn{
+    background:linear-gradient(135deg, rgb(30 30 113 / 0.67), rgb(56 56 179 / 0.67));
+}
+
+/* Seller */
+.seller-btn{
+    background:linear-gradient(135deg, rgb(98 98 227 / 0.67), #2e87c3);
+}
+
+/* Bidder */
+.bidder-btn{
+    background:linear-gradient(135deg,#3b82f6,#1d4ed8);
+}
+
+.admin-btn:hover,
+.seller-btn:hover,
+.bidder-btn:hover{
+    transform:translateY(-2px);
+    opacity:0.9;
+}
+button:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 20px rgba(56,189,248,.35);
+}
+
+button i{
+    margin-left:8px;
+}
+
+.portal-footer{
+    margin-top:5px;
+    text-align:center;
+    font-size:13px;
+    color:#cbd5e1;
+}
+
+.portal-footer a{
+    color:#8b5cf6;
+    text-decoration:none;
+}
+
+.portal-footer a:hover{
+    text-decoration:underline;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:1100px){
+
+    html,
+    body{
+        overflow:auto;
+    }
+
+    .portal-section{
+        flex-wrap:wrap;
+    }
+
+    .portal-card{
+        width:100%;
+        max-width:400px;
+    }
+
+}
+
+@media(max-width:768px){
+
+    .navbar{
+        flex-direction:column;
+        height:auto;
+        padding:20px;
+    }
+
+    nav{
+        margin-top:15px;
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .hero-text h1{
+        font-size:32px;
+    }
+
+    .portal-section{
+        flex-wrap:wrap;
+    }
+
+    html,
+    body{
+        overflow:auto;
+    }
+
+}

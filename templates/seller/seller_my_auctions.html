@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Auctions</title>
+
+
+    <link rel="stylesheet" href="../../static/css/seller/seller_my_auctions.css">
+ <link rel="stylesheet" href="../../static/css/seller/sidebar.css">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- YOU WILL INCLUDE SIDEBAR HERE -->
+        qaszdc{% include "seller/seller_sidebar.html" %}
+  <main class="main-content">
+
+
+        <!-- 🔝 TOP BAR -->
+        <header class="topbar">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search auctions...">
+            </div>
+<div class="top-actions">
+    <!-- 3 DOT MENU -->
+    <div class="menu-container"></div>
+</div>
+        </header>
+
+
+        <!-- 🏷 PAGE TITLE -->
+        <div class="page-header">
+            <h1>My Auctions</h1>
+
+        </div>
+
+     <div class="tabs">
+    <button class="active" onclick="filterAuctions(event, 'all')">All</button>
+    <button onclick="filterAuctions(event, 'active')">Active</button>
+    <button onclick="filterAuctions(event, 'ended')">Ended</button>
+    <button onclick="filterAuctions(event, 'draft')">Draft</button>
+</div>
+
+        <!-- 🧾 AUCTION GRID -->
+        <div class="auction-grid">
+
+            <!-- CARD 1 -->
+            <div class="card" data-status="active">
+                <img src="../../static/image/vintage_watch.png" alt="watch">
+
+                <div class="card-content">
+                    <h3>Vintage Watch</h3>
+                    <p>Electronics</p>
+
+                    <div class="info">
+                        <span>₹78,000</span>
+                        <span class="time">01:45:22</span>
+                    </div>
+
+                    <span class="status live">Live</span>
+
+                    <div class="actions">
+                      <a href="{{ url_for('seller_view_details', source='my_auctions') }}" class="view-details-btn">View Details</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 2 -->
+           <div class="card" data-status="active">
+                <img src="../../static/image/vintage_camera.png" alt="camera">
+
+                <div class="card-content">
+                    <h3>Vintage Camera</h3>
+                    <p>Collectibles</p>
+
+                    <div class="info">
+                        <span>₹28,500</span>
+                        <span class="time">03:30:10</span>
+                    </div>
+
+                    <span class="status live">Live</span>
+
+                    <div class="actions">
+                         <a href="{{ url_for('seller_view_details', source='my_auctions') }}" class="view-details-btn">View Details</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 3 -->
+            <div class="card" data-status="ended">
+                <img src="../../static/image/oil_painting.png" alt="painting">
+
+                <div class="card-content">
+                    <h3>Oil Painting</h3>
+                    <p>Art</p>
+
+                    <div class="info">
+                        <span>₹15,250</span>
+                        <span class="time">Ended</span>
+                    </div>
+
+                    <span class="status ended">Ended</span>
+
+                    <div class="actions">
+                        <a href="{{ url_for('seller_view_details', source='my_auctions') }}" class="view-details-btn">View Details</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 4 (Beside Oil Painting) -->
+<div class="card" data-status="active">
+    <img src="../../static/image/antique_vase.png" alt="vase">
+
+    <div class="card-content">
+        <h3>Antique Vase</h3>
+        <p>Decor</p>
+
+        <div class="info">
+            <span>₹12,000</span>
+            <span class="time">02:10:45</span>
+        </div>
+
+        <span class="status live">Live</span>
+
+        <div class="actions">
+            <a href="{{ url_for('seller_view_details', source='my_auctions') }}" class="view-details-btn">View Details</a>
+        </div>
+    </div>
+</div>
+
+<!-- NEXT ROW (4 CARDS) -->
+
+<!-- CARD 5 -->
+<div class="card" data-status="active">
+    <img src="../../static/image/sclupture.png" alt="sclupture">
+
+    <div class="card-content">
+        <h3>Antique slupture</h3>
+        <p>Electronics</p>
+
+        <div class="info">
+            <span>₹95,000</span>
+            <span class="time">04:00:00</span>
+        </div>
+
+        <span class="status live">Live</span>
+
+        <div class="actions">
+            <a href="{{ url_for('seller_view_details', source='my_auctions') }}" class="view-details-btn">View Details</a>
+        </div>
+    </div>
+</div>
+
+<!-- CARD 6 -->
+<div class="card" data-status="active">
+    <img src="../../static/image/chair.png" alt="chair">
+
+    <div class="card-content">
+        <h3>Victorian wooden chair</h3>
+        <p>Accessories</p>
+
+        <div class="info">
+            <span>₹5,500</span>
+            <span class="time">01:20:15</span>
+        </div>
+
+        <span class="status live">Live</span>
+
+        <div class="actions">
+          <a href="{{ url_for('seller_view_details', source='my_auctions') }}" class="view-details-btn">View Details</a>
+        </div>
+    </div>
+</div>
+
+<!-- CARD 7 -->
+<div class="card" data-status="ended">
+    <img src="../../static/image/lantern.png" alt="lantern">
+
+    <div class="card-content">
+        <h3>Handcrafted lantern</h3>
+        <p>Fashion</p>
+
+        <div class="info">
+            <span>₹3,200</span>
+            <span class="time">Ended</span>
+        </div>
+
+        <span class="status ended">Ended</span>
+
+        <div class="actions">
+           <a href="{{ url_for('seller_view_details', source='my_auctions') }}" class="view-details-btn">View Details</a>
+        </div>
+    </div>
+</div>
+
+<!-- CARD 8 -->
+<div class="card" data-status="active">
+    <img src="../../static/image/book_shelf.png" alt="phone">
+
+    <div class="card-content">
+        <h3>Antique Book Shelf</h3>
+        <p>Electronics</p>
+
+        <div class="info">
+            <span>₹45,000</span>
+            <span class="time">02:55:30</span>
+        </div>
+
+        <span class="status live">Live</span>
+
+        <div class="actions">
+            <a href="{{ url_for('seller_view_details', source='my_auctions') }}" class="view-details-btn">View Details</a>
+        </div>
+    </div>
+</div>
+        </div>
+</main>
+    </div>
+
+
+
+
+
+
+<!-- 🔥 POPUP MODAL -->
+<div id="auctionModal" class="modal">
+  <div class="modal-content">
+
+    <span class="close-btn">&times;</span>
+
+    <img id="modalImg" src="" alt="product">
+
+    <h2 id="modalTitle"></h2>
+    <p id="modalCategory"></p>
+
+    <div class="modal-info">
+      <span id="modalPrice"></span>
+      <span id="modalTime"></span>
+    </div>
+
+  </div>
+</div>
+
+
+
+
+<script>
+// ✅ FILTER FUNCTION
+function filterAuctions(e, status) {
+    const cards = document.querySelectorAll('.card');
+    const buttons = document.querySelectorAll('.tabs button');
+
+    buttons.forEach(btn => btn.classList.remove('active'));
+    e.target.classList.add('active');
+
+    cards.forEach(card => {
+        const cardStatus = card.getAttribute('data-status');
+
+        if (status === 'all' || cardStatus === status) {
+            card.style.display = "block";
+        } else {
+            card.style.display = "none";
+        }
+    });
+}
+
+<script>
+// ☰ MENU FUNCTION
+document.querySelector(".menu-btn")?.addEventListener("click", function(e) {
+    e.stopPropagation();
+    document.querySelector(".menu-container").classList.toggle("active");
+});
+
+document.addEventListener("click", function() {
+    document.querySelector(".menu-container").classList.remove("active");
+});
+</script>
+
+
+
+
+
+
+<script id="filterjs">
+function filterAuctions(event, status) {
+
+    // highlight active tab
+    let buttons = document.querySelectorAll(".tabs button");
+    buttons.forEach(btn => btn.classList.remove("active"));
+    event.target.classList.add("active");
+
+    // get all cards
+    let cards = document.querySelectorAll(".card");
+
+    cards.forEach(card => {
+        let cardStatus = card.getAttribute("data-status");
+
+        if (status === "all") {
+            card.style.display = "block";
+        }
+        else if (cardStatus === status) {
+            card.style.display = "block";
+        }
+        else {
+            card.style.display = "none";
+        }
+    });
+}
+</script>
+
+
+<script>
+const searchInput = document.getElementById("searchInput");
+
+searchInput.addEventListener("keyup", function () {
+
+    let searchValue = this.value.toLowerCase();
+    let cards = document.querySelectorAll(".card");
+
+    cards.forEach(card => {
+        let title = card.querySelector("h3").innerText.toLowerCase();
+        let category = card.querySelector("p").innerText.toLowerCase();
+
+        if (title.includes(searchValue) || category.includes(searchValue)) {
+            card.style.display = "block";
+        } else {
+            card.style.display = "none";
+        }
+    });
+
+});
+</script>
+</body>
+</html>

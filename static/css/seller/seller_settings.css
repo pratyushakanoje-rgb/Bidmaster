@@ -1,0 +1,634 @@
+/* =====================================================
+   SETTINGS PAGE
+===================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+
+    font-family: "Segoe UI", sans-serif;
+
+    background:
+        radial-gradient(
+            circle at top,
+            #0f172a 0%,
+            #020617 65%
+        );
+
+    color: #ffffff;
+}
+
+
+/* =====================================================
+   MAIN SETTINGS AREA
+===================================================== */
+
+/*
+   IMPORTANT:
+
+   Do NOT create another sidebar here.
+
+   The margin-left below assumes your existing sidebar
+   is approximately 250px wide.
+
+   If your sidebar has a different width, change 250px.
+*/
+
+.settings-page {
+    min-height: 100vh;
+
+    margin-left: 250px;
+
+    width: calc(100% - 250px);
+
+    padding: 35px;
+
+    overflow-x: hidden;
+}
+
+
+/* =====================================================
+   CONTENT CONTAINER
+===================================================== */
+
+.settings-container {
+    width: 100%;
+
+    max-width: 1200px;
+
+    margin: 0 auto;
+}
+
+
+/* =====================================================
+   PAGE HEADER
+===================================================== */
+
+.settings-header {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 28px;
+}
+
+.settings-header h1 {
+    margin: 0;
+
+    font-size: 32px;
+
+    font-weight: 700;
+
+    color: #ffffff;
+}
+
+.settings-header p {
+    margin: 7px 0 0;
+
+    color: #94a3b8;
+
+    font-size: 15px;
+}
+
+
+/* =====================================================
+   SETTINGS CARD
+===================================================== */
+
+.settings-card {
+    width: 100%;
+
+    margin-bottom: 22px;
+
+    padding: 28px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(30, 41, 59, 0.78),
+            rgba(15, 23, 42, 0.92)
+        );
+
+    border: 1px solid rgba(255, 255, 255, 0.035);
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.15);
+}
+
+
+/* =====================================================
+   CARD TITLE
+===================================================== */
+
+.card-title {
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    margin-bottom: 28px;
+}
+
+.card-title h2 {
+    margin: 0;
+
+    font-size: 20px;
+
+    font-weight: 700;
+}
+
+.card-title p {
+    margin: 5px 0 0;
+
+    color: #94a3b8;
+
+    font-size: 14px;
+}
+
+
+/* =====================================================
+   TITLE ICON
+===================================================== */
+
+.title-icon {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    flex-shrink: 0;
+
+    border-radius: 12px;
+}
+
+.title-icon.purple {
+    background: rgba(139, 92, 246, 0.15);
+
+    color: #8b5cf6;
+}
+
+.title-icon i {
+    font-size: 18px;
+}
+
+
+/* =====================================================
+   PROFILE
+===================================================== */
+
+.profile-layout {
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr) 200px;
+
+    gap: 35px;
+
+    align-items: center;
+}
+
+
+/* =====================================================
+   PROFILE INFORMATION
+===================================================== */
+
+.profile-information {
+    width: 100%;
+}
+
+.setting-row {
+    display: grid;
+
+    grid-template-columns: 110px minmax(0, 1fr) auto;
+
+    align-items: center;
+
+    gap: 20px;
+
+    min-height: 55px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.setting-row:last-child {
+    border-bottom: none;
+}
+
+.setting-label {
+    color: #f8fafc;
+
+    font-weight: 500;
+}
+
+.setting-value {
+    color: #e2e8f0;
+
+    text-align: center;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+
+/* =====================================================
+   PROFILE PHOTO
+===================================================== */
+
+.profile-photo {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 14px;
+}
+
+.avatar {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 110px;
+    height: 110px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            #6366f1,
+            #312e81
+        );
+
+    box-shadow:
+        0 8px 25px rgba(79, 70, 229, 0.25);
+}
+
+.avatar i {
+    font-size: 38px;
+
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.photo-label {
+    color: #f8fafc;
+
+    font-size: 14px;
+
+    font-weight: 500;
+}
+
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+
+.change-btn,
+.enable-btn,
+.upload-btn,
+.save-btn,
+.reset-btn {
+    border: none;
+
+    border-radius: 9px;
+
+    padding: 9px 15px;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.change-btn {
+    background: rgba(139, 92, 246, 0.18);
+
+    color: #a78bfa;
+}
+
+.change-btn:hover {
+    background: rgba(139, 92, 246, 0.3);
+
+    transform: translateY(-1px);
+}
+
+.enable-btn {
+    background: rgba(59, 130, 246, 0.18);
+
+    color: #60a5fa;
+}
+
+.enable-btn:hover {
+    background: rgba(59, 130, 246, 0.3);
+}
+
+.upload-btn {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #3b82f6,
+            #9333ea
+        );
+
+    color: white;
+}
+
+.upload-btn:hover {
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 6px 18px rgba(99, 102, 241, 0.25);
+}
+
+
+/* =====================================================
+   NOTIFICATIONS / PRIVACY
+===================================================== */
+
+.preferences,
+.privacy-list,
+.security-list {
+    width: 100%;
+}
+
+.preference-row {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 25px;
+
+    min-height: 68px;
+
+    padding: 10px 0;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+
+    cursor: pointer;
+}
+
+.preference-row:last-child {
+    border-bottom: none;
+}
+
+.preference-row strong {
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: #f8fafc;
+
+    font-size: 15px;
+}
+
+.preference-row span {
+    display: block;
+
+    color: #64748b;
+
+    font-size: 13px;
+}
+
+
+/* =====================================================
+   CHECKBOX
+===================================================== */
+
+.preference-row input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+
+    flex-shrink: 0;
+
+    accent-color: #6366f1;
+
+    cursor: pointer;
+}
+
+
+/* =====================================================
+   SECURITY
+===================================================== */
+
+.security-row {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 25px;
+
+    min-height: 70px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.security-row:last-child {
+    border-bottom: none;
+}
+
+.security-info {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    align-items: center;
+
+    gap: 40px;
+
+    flex: 1;
+}
+
+.security-info strong {
+    color: #f8fafc;
+
+    font-size: 15px;
+}
+
+.security-info span {
+    color: #94a3b8;
+
+    font-size: 14px;
+}
+
+
+/* =====================================================
+   SAVE ACTIONS
+===================================================== */
+
+.settings-actions {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    gap: 12px;
+
+    padding: 5px 0 30px;
+}
+
+.reset-btn {
+    background: rgba(255, 255, 255, 0.06);
+
+    color: #cbd5e1;
+}
+
+.reset-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.save-btn {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #3b82f6,
+            #9333ea
+        );
+
+    color: white;
+
+    padding: 10px 18px;
+}
+
+.save-btn:hover {
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 7px 20px rgba(99, 102, 241, 0.25);
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 1000px) {
+
+    .settings-page {
+        margin-left: 250px;
+
+        width: calc(100% - 250px);
+
+        padding: 25px;
+    }
+
+    .profile-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-photo {
+        flex-direction: row;
+
+        justify-content: flex-start;
+    }
+
+    .avatar {
+        width: 80px;
+        height: 80px;
+    }
+
+    .security-info {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+}
+
+
+@media (max-width: 700px) {
+
+    .settings-page {
+        margin-left: 0;
+
+        width: 100%;
+
+        padding: 18px;
+    }
+
+    .settings-card {
+        padding: 20px;
+    }
+
+    .setting-row {
+        grid-template-columns: 1fr auto;
+
+        gap: 10px;
+
+        padding: 12px 0;
+    }
+
+    .setting-value {
+        grid-column: 1 / -1;
+
+        text-align: left;
+    }
+
+    .setting-row .change-btn {
+        grid-column: 2;
+
+        grid-row: 1;
+    }
+
+    .profile-photo {
+        justify-content: center;
+
+        flex-direction: column;
+    }
+
+    .security-row {
+        align-items: flex-start;
+
+        flex-direction: column;
+
+        padding: 15px 0;
+    }
+
+    .security-info {
+        width: 100%;
+    }
+
+    .settings-header h1 {
+        font-size: 27px;
+    }
+}

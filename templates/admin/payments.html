@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BidMaster | Admin Dashboard</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Main CSS -->
+    <!-- Main CSS -->
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='css/admin/base_admin.css') }}">
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/admin/payments.css') }}">
+</head>
+
+<body>
+
+    <!-- ================= Sidebar ================= -->
+
+ {% include "admin/base_admin.html" %}
+<!-- ===========================
+     Payments Main Content
+=========================== -->
+<main class="main-content">
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div>
+            <h1>Payments</h1>
+            <p>Manage all payment transactions and monitor revenue.</p>
+        </div>
+
+        <button class="export-btn">
+            <i class="fas fa-download"></i>
+            Export Report
+        </button>
+    </div>
+
+    <!-- ===========================
+         Filters
+    ============================ -->
+    <section class="payment-filters">
+
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input
+                type="text"
+                placeholder="Search payments..."
+            >
+        </div>
+
+        <select>
+            <option>All Status</option>
+            <option>Paid</option>
+            <option>Pending</option>
+            <option>Failed</option>
+            <option>Refunded</option>
+        </select>
+
+        <select>
+            <option>All Methods</option>
+            <option>UPI</option>
+            <option>Credit Card</option>
+            <option>Debit Card</option>
+            <option>Net Banking</option>
+            <option>Wallet</option>
+        </select>
+
+        <input
+            type="date"
+            class="date-filter"
+        >
+
+    </section>
+
+    <!-- ===========================
+         Payment Statistics
+    ============================ -->
+
+    <section class="payment-cards">
+
+        <!-- Revenue -->
+        <div class="payment-card revenue">
+
+            <div class="card-icon">
+                <i class="fas fa-wallet"></i>
+            </div>
+
+            <div class="card-info">
+                <h5>Total Revenue</h5>
+                <h2>₹8,42,350</h2>
+                <span class="positive">
+                    +12.5% from last month
+                </span>
+            </div>
+
+        </div>
+
+        <!-- Successful -->
+        <div class="payment-card success">
+
+            <div class="card-icon">
+                <i class="fas fa-circle-check"></i>
+            </div>
+
+            <div class="card-info">
+                <h5>Successful Payments</h5>
+                <h2>1,248</h2>
+                <span class="positive">
+                    +8.3% from last month
+                </span>
+            </div>
+
+        </div>
+
+        <!-- Pending -->
+        <div class="payment-card pending">
+
+            <div class="card-icon">
+                <i class="fas fa-clock"></i>
+            </div>
+
+            <div class="card-info">
+                <h5>Pending Payments</h5>
+                <h2>38</h2>
+                <span class="negative">
+                    -2.1% from last month
+                </span>
+            </div>
+
+        </div>
+
+        <!-- Refunded -->
+        <div class="payment-card refunded">
+
+            <div class="card-icon">
+                <i class="fas fa-rotate-left"></i>
+            </div>
+
+            <div class="card-info">
+                <h5>Refunded Payments</h5>
+                <h2>12</h2>
+                <span class="positive">
+                    +1.2% from last month
+                </span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ===========================
+         Transactions Table
+    ============================ -->
+
+    <section class="payment-table-container">
+
+        <div class="table-header">
+
+            <h2>Recent Transactions</h2>
+
+        </div>
+
+        <table class="payment-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Transaction ID</th>
+
+                    <th>User</th>
+
+                    <th>Auction Item</th>
+
+                    <th>Amount</th>
+
+                    <th>Method</th>
+
+                    <th>Status</th>
+
+                    <th>Date & Time</th>
+
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+<!-- Transaction 1 -->
+                <tr>
+
+                    <td>TXN-1001</td>
+
+                    <td>
+                        <div class="user-info">
+                            <img src="{{ url_for('static', filename='images/users/user1.jpg') }}" alt="User">
+                            <span>Rahul Sharma</span>
+                        </div>
+                    </td>
+
+                    <td>iPhone 15 Pro Max</td>
+
+                    <td>₹25,000</td>
+
+                    <td>
+                        <span class="method-badge upi">
+                            UPI
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="status paid">
+                            Paid
+                        </span>
+                    </td>
+
+                    <td>22 Jul 2026<br>10:30 AM</td>
+
+                    <td>
+                        <button class="view-btn">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </td>
+
+                </tr>
+
+                <!-- Transaction 2 -->
+                <tr>
+
+                    <td>TXN-1002</td>
+
+                    <td>
+                        <div class="user-info">
+                            <img src="{{ url_for('static', filename='images/users/user2.jpg') }}" alt="User">
+                            <span>Neha Verma</span>
+                        </div>
+                    </td>
+
+                    <td>Vintage clock</td>
+
+                    <td>₹42,500</td>
+
+                    <td>
+                        <span class="method-badge card">
+                            VISA
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="status pending">
+                            Pending
+                        </span>
+                    </td>
+
+                    <td>22 Jul 2026<br>09:15 AM</td>
+
+                    <td>
+                        <button class="view-btn">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </td>
+
+                </tr>
+
+                <!-- Transaction 3 -->
+                <tr>
+
+                    <td>TXN-1003</td>
+
+                    <td>
+                        <div class="user-info">
+                            <img src="{{ url_for('static', filename='images/users/user3.jpg') }}" alt="User">
+                            <span>Aman Patel</span>
+                        </div>
+                    </td>
+
+                    <td>Canon EOS R10</td>
+
+                    <td>₹18,000</td>
+
+                    <td>
+                        <span class="method-badge banking">
+                            Net Banking
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="status paid">
+                            Paid
+                        </span>
+                    </td>
+
+                    <td>21 Jul 2026<br>06:45 PM</td>
+
+                    <td>
+                        <button class="view-btn">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </td>
+
+                </tr>
+
+                <!-- Transaction 4 -->
+                <tr>
+
+                    <td>TXN-1004</td>
+
+                    <td>
+                        <div class="user-info">
+                            <img src="{{ url_for('static', filename='images/users/user4.jpg') }}" alt="User">
+                            <span>Priya Singh</span>
+                        </div>
+                    </td>
+
+                    <td>Royal Enfield </td>
+
+                    <td>₹95,000,0</td>
+
+                    <td>
+                        <span class="method-badge upi">
+                            UPI
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="status failed">
+                            Failed
+                        </span>
+                    </td>
+
+                    <td>21 Jul 2026<br>04:20 PM</td>
+
+                    <td>
+                        <button class="view-btn">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </td>
+
+                </tr>
+
+                <!-- Transaction 5 -->
+                <tr>
+
+                    <td>TXN-1005</td>
+
+                    <td>
+                        <div class="user-info">
+                            <img src="{{ url_for('static', filename='images/users/user5.jpg') }}" alt="User">
+                            <span>Vikram Joshi</span>
+                        </div>
+                    </td>
+
+                    <td>Vintage Watch</td>
+
+                    <td>₹32,999</td>
+
+                    <td>
+                        <span class="method-badge card">
+                            MasterCard
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="status paid">
+                            Paid
+                        </span>
+                    </td>
+
+                    <td>20 Jul 2026<br>11:10 AM</td>
+
+                    <td>
+                        <button class="view-btn">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+        <!-- ===========================
+             Table Footer
+        ============================ -->
+
+        <div class="table-footer">
+
+            <p>Showing <strong>1–5</strong> of <strong>52</strong> transactions</p>
+
+            <div class="pagination">
+
+                <button class="page-btn">
+                    <i class="fas fa-angle-left"></i>
+                    Previous
+                </button>
+
+                <button class="page-btn active">1</button>
+                <button class="page-btn">2</button>
+                <button class="page-btn">3</button>
+
+                <span class="dots">...</span>
+
+                <button class="page-btn">11</button>
+
+                <button class="page-btn">
+                    Next
+                    <i class="fas fa-angle-right"></i>
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ===========================
+         Payment Details Modal
+    ============================ -->
+
+    <div class="payment-modal" id="paymentModal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h2>Payment Details</h2>
+
+                <button class="close-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <div class="detail-row">
+                    <span>Transaction ID</span>
+                    <strong>TXN-1001</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Customer</span>
+                    <strong>Rahul Sharma</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Auction Item</span>
+                    <strong>Sculptures</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Amount</span>
+                    <strong>₹25,000</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Payment Method</span>
+                    <strong>UPI</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Status</span>
+                    <span class="status paid">Paid</span>
+                </div>
+
+                <div class="detail-row">
+                    <span>Date & Time</span>
+                    <strong>22 Jul 2026, 10:30 AM</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Reference No.</span>
+                    <strong>BM2507221001</strong>
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button class="download-btn">
+                    <i class="fas fa-download"></i>
+                    Download Receipt
+                </button>
+
+                <button class="close-btn">
+                    Close
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+</main>
+
+<!-- ===========================
+     Payments JavaScript
+=========================== -->
+
+<script src="{{ url_for('static', filename='js/payments.js') }}"></script>
+</body>
+</html>
+

@@ -1,0 +1,442 @@
+.page-header{
+    margin-bottom:35px;
+}
+
+.page-header h1{
+    font-size:34px;
+    font-weight:700;
+}
+
+.page-header p{
+    color:#94a3b8;
+    margin-top:8px;
+}
+
+/* GRID */
+
+.settings-grid{
+
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:25px;
+    margin-bottom:25px;
+
+}
+
+/* CARD */
+
+.card{
+
+    background:#111827;
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:18px;
+    padding:30px;
+
+}
+
+/* HEADER */
+
+.card-header{
+
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:25px;
+
+}
+
+.card-header i{
+
+    color:#60a5fa;
+    font-size:20px;
+
+}
+
+.card-header h3{
+
+    font-size:21px;
+    font-weight:600;
+
+}
+
+/* SETTINGS ROW */
+
+.setting-row{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 0;
+    border-bottom:1px solid rgba(255,255,255,.06);
+
+}
+
+.setting-row:last-child{
+
+    border:none;
+
+}
+
+.setting-row h4{
+
+    font-size:15px;
+    margin-bottom:4px;
+
+}
+
+.setting-row span{
+
+    color:#94a3b8;
+    font-size:13px;
+
+}
+#passwordMessage{
+    margin:15px 0;
+    font-size:14px;
+    font-weight:500;
+    display:none;
+}
+
+#passwordMessage.error{
+    color:#ef4444;
+}
+
+#passwordMessage.success{
+    color:#22c55e;
+}
+
+/* SWITCH */
+
+.switch{
+
+    position:relative;
+    display:inline-block;
+    width:54px;
+    height:28px;
+
+}
+
+.switch input{
+
+    display:none;
+
+}
+
+.slider{
+
+    position:absolute;
+    cursor:pointer;
+    inset:0;
+    background:#374151;
+    border-radius:30px;
+    transition:.3s;
+
+}
+
+.slider:before{
+
+    content:"";
+    position:absolute;
+    width:22px;
+    height:22px;
+    left:3px;
+    bottom:3px;
+    background:white;
+    border-radius:50%;
+    transition:.3s;
+
+}
+
+input:checked + .slider{
+
+    background:#2563eb;
+
+}
+
+input:checked + .slider:before{
+
+    transform:translateX(26px);
+
+}
+
+/* INPUTS */
+
+.input-group{
+
+    margin-bottom:18px;
+
+}
+
+.input-group label{
+
+    display:block;
+    color:#94a3b8;
+    margin-bottom:8px;
+
+}
+
+.input-group input{
+
+    width:100%;
+    padding:14px;
+    border-radius:10px;
+    background:#0b1220;
+    color:white;
+    border:1px solid rgba(255,255,255,.08);
+
+}
+
+.input-group input:focus{
+
+    border-color:#2563eb;
+
+}
+
+/* BUTTON */
+
+.save-btn{
+
+    margin-top:10px;
+    background:linear-gradient(135deg,#2563eb,#4f46e5);
+    color:white;
+    border:none;
+    padding:14px 24px;
+    border-radius:12px;
+    cursor:pointer;
+    font-weight:600;
+    transition:.3s;
+
+}
+
+.save-btn:hover{
+
+    transform:translateY(-2px);
+    box-shadow:0 12px 30px rgba(37,99,235,.35);
+
+}
+
+/* SYSTEM */
+
+.system-card{
+
+    margin-bottom:30px;
+
+}
+
+.info-row{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 0;
+    border-bottom:1px solid rgba(255,255,255,.06);
+
+}
+
+.info-row:last-child{
+
+    border:none;
+
+}
+
+.info-row span{
+
+    color:#94a3b8;
+
+}
+
+.save-section{
+
+    text-align:right;
+
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+.settings-grid{
+
+grid-template-columns:1fr;
+
+}
+
+}
+
+@media(max-width:600px){
+
+.card{
+
+padding:22px;
+
+}
+
+.page-header h1{
+
+font-size:28px;
+
+}
+
+.setting-row{
+
+flex-direction:column;
+align-items:flex-start;
+gap:15px;
+
+}
+
+.save-section{
+
+text-align:center;
+
+}
+
+.save-btn{
+
+width:100%;
+
+}
+
+}
+/* ===============================
+   Delete Account
+================================ */
+
+.danger-zone{
+
+    margin:30px 0;
+    padding:28px 30px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:25px;
+
+    background:linear-gradient(135deg,#111827,#1f2937);
+    border:1px solid rgba(239,68,68,.25);
+    border-radius:18px;
+
+    position:relative;
+    overflow:hidden;
+
+}
+
+/* Glow */
+
+.danger-zone::before{
+
+    content:"";
+    position:absolute;
+
+    width:220px;
+    height:220px;
+
+    background:rgba(239,68,68,.08);
+    border-radius:50%;
+
+    top:-120px;
+    right:-90px;
+
+}
+
+.danger-left{
+
+    display:flex;
+    align-items:center;
+    gap:20px;
+    z-index:1;
+
+}
+
+.danger-icon{
+
+    width:65px;
+    height:65px;
+
+    border-radius:16px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:rgba(239,68,68,.15);
+    color:#ef4444;
+
+    font-size:26px;
+
+}
+
+.danger-text h3{
+
+    font-size:22px;
+    margin-bottom:8px;
+
+}
+
+.danger-text p{
+
+    color:#94a3b8;
+    max-width:550px;
+    line-height:1.6;
+
+}
+
+.delete-account-btn{
+
+    z-index:1;
+
+    padding:14px 28px;
+
+    border:none;
+    border-radius:12px;
+
+    background:linear-gradient(135deg,#ef4444,#dc2626);
+    color:white;
+
+    font-size:15px;
+    font-weight:600;
+
+    cursor:pointer;
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    transition:.35s;
+
+}
+
+.delete-account-btn:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:
+        0 12px 28px rgba(239,68,68,.35);
+
+}
+
+.delete-account-btn:active{
+
+    transform:scale(.98);
+
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+    .danger-zone{
+
+        flex-direction:column;
+        align-items:flex-start;
+
+    }
+
+    .delete-account-btn{
+
+        width:100%;
+        justify-content:center;
+
+    }
+
+}

@@ -1,0 +1,98 @@
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BidMaster | Admin Dashboard</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin/base_admin.css') }}">
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="logo">
+        <i class="fa-solid fa-gavel"></i>
+        <h2>BidMaster</h2>
+    </div>
+
+    <ul class="menu">
+
+        <li class="{% if request.endpoint == 'dashboard' %}active{% endif %}">
+            <a href="{{ url_for('dashboard') }}">
+                <i class="fa-solid fa-chart-line"></i>
+                Dashboard
+            </a>
+        </li>
+
+        <li class="{% if request.endpoint in ['user_management', 'recent_users','a_seller_management','a_seller_details','a_bidder_management','a_bidder_details'] %}active{% endif %}">
+            <a href="{{ url_for('user_management') }}">
+                <i class="fa-solid fa-users"></i>
+                Users
+            </a>
+        </li>
+
+        <li class="{% if request.endpoint == 'auctions' %}active{% endif %}">
+            <a href="{{ url_for('auctions') }}">
+                <i class="fa-solid fa-gavel"></i>
+                Auctions
+            </a>
+        </li>
+
+        <li class="{% if request.endpoint == 'products' %}active{% endif %}">
+            <a href="{{ url_for('products') }}">
+                <i class="fa-solid fa-box-open"></i>
+                Products
+            </a>
+        </li>
+
+
+
+        <li class="{% if request.endpoint == 'payments' %}active{% endif %}">
+            <a href="{{ url_for('payments') }}">
+                <i class="fa-solid fa-credit-card"></i>
+                Payments
+            </a>
+        </li>
+
+
+        <li class="{% if request.endpoint == 'notifications' %}active{% endif %}">
+            <a href="{{ url_for('notifications') }}">
+                <i class="fa-solid fa-bell"></i>
+                Notifications
+            </a>
+        </li>
+
+        <li class="{% if request.endpoint == 'feedback' %}active{% endif %}">
+            <a href="{{ url_for('feedback') }}">
+                <i class="fa-solid fa-comments"></i>
+                Feedback
+            </a>
+        </li>
+
+        <li class="{% if request.endpoint == 'settings' %}active{% endif %}">
+            <a href="{{ url_for('settings') }}">
+                <i class="fa-solid fa-gear"></i>
+                Settings
+            </a>
+        </li>
+
+    </ul>
+
+    <div class="logout">
+        <a href="{{ url_for('logout') }}">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+            <span>Logout</span>
+        </a>
+    </div>
+
+</aside>
+<script src="{{ url_for('static', filename='js/base_admin.js') }}"></script>
+</body>

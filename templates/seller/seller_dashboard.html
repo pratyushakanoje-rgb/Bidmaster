@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BidMaster Dashboard</title>
+
+<link rel="stylesheet" href="../../static/css/seller/seller_dashboard.css">
+    <link rel="stylesheet" href="../../static/css/seller/sidebar.css">
+
+<!-- Icons -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+</head>
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    {% include "seller/seller_sidebar.html" %}
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <div class="topbar">
+   <div class="search-box">
+    <i class="fas fa-search"></i>
+    <input type="text" placeholder="Search auctions, buyers...">
+</div>
+
+    <div class="top-right">
+
+    <!-- ADD AUCTION FIRST -->
+    <a href="{{ url_for('seller_add_auctions') }}" class="add-btn">
+        Add Auction
+    </a>
+
+    <!-- USER PROFILE -->
+    <a href="{{ url_for('seller_profile') }}" class="icon-link">
+        <i class="fa-solid fa-user user-icon"></i>
+    </a>
+
+    <!-- NOTIFICATION BELL -->
+    <a href="{{ url_for('seller_notifications') }}" class="icon-link">
+        <i class="fas fa-bell bell-icon"></i>
+    </a>
+
+    <!-- 3 DOTS MENU -->
+    <div class="more-menu">
+        <i class="fas fa-ellipsis-vertical dots"></i>
+
+        <div class="dropdown-menu">
+            <a href="{{ url_for('seller_settings') }}">
+                <i class="fas fa-cog"></i> Settings
+            </a>
+             <a href="{{ url_for('login') }}">
+            <p><i class="fas fa-sign-out-alt"></i> Logout</p>
+             </a>
+        </div>
+    </div>
+
+</div>
+</div>
+
+        <h1>Welcome back, Seller 👋</h1>
+
+        <!-- STATS -->
+        <div class="stats">
+
+            <div class="stat-card">
+                <i class="fas fa-box icon blue"></i>
+                <div>
+                    <h2>12</h2>
+                    <p>Total Auctions</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <i class="fas fa-gavel icon cyan"></i>
+                <div>
+                    <h2>156</h2>
+                    <p>Total Bids</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <i class="fas fa-wallet icon purple"></i>
+                <div>
+                    <h2>₹45,680</h2>
+                    <p>Earnings</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <i class="fas fa-shopping-cart icon green"></i>
+                <div>
+                    <h2>8</h2>
+                    <p>Sold Items</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- MIDDLE -->
+        <div class="middle">
+
+            <!-- CHART -->
+            <div class="card big">
+                <h3>Earnings Overview</h3>
+                <canvas id="chart"></canvas>
+            </div>
+
+            <!-- LIVE AUCTIONS -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>Live Auctions</h3>
+                    <a href="{{ url_for('seller_live_auctions') }}" class="view">View All</a>
+                </div>
+
+                <table class="auction-table">
+                    <tr>
+                        <th>Product</th>
+                        <th>Bid</th>
+                        <th>Time Left</th>
+                        <th>Status</th>
+
+                    </tr>
+
+                   <tr>
+    <td class="product-cell">
+        <img src="../../static/image/vintage_watch.png">
+        <div>
+            <p>vintage watch</p>
+            <span class="sub">Electronics</span>
+        </div>
+    </td>
+
+    <td class="bidder">
+        ₹78,000
+    </td>
+
+    <td>
+        <div class="time-box">
+            <span class="red">01:45:22</span>
+            <div class="progress">
+                <div class="progress-fill" style="width:60%"></div>
+            </div>
+        </div>
+    </td>
+
+    <td><span class="badge green">Live</span></td>
+</tr>
+
+<tr>
+    <td class="product-cell">
+        <img src="../../static/image/vintage_camera.png">
+        <div>
+            <p>Vintage Camera</p>
+            <span class="sub">Collectibles</span>
+        </div>
+    </td>
+
+    <td class="bidder">
+        ₹28,500
+    </td>
+
+    <td>
+        <div class="time-box">
+            <span class="red">03:30:10</span>
+            <div class="progress">
+                <div class="progress-fill" style="width:40%"></div>
+            </div>
+        </div>
+    </td>
+
+    <td><span class="badge green">Live</span></td>
+</tr>
+
+
+<tr>
+    <td class="product-cell">
+        <img src="../../static/image/oil_painting.png">
+        <div>
+            <p>Oil Painting</p>
+            <span class="sub">Art</span>
+        </div>
+    </td>
+
+    <td class="bidder">
+        ₹15,250
+    </td>
+
+    <td>
+        <div class="time-box">
+            <span class="red">05:20:55</span>
+            <div class="progress">
+                <div class="progress-fill" style="width:25%"></div>
+            </div>
+        </div>
+    </td>
+
+    <td><span class="badge green">Live</span></td>
+</tr>
+
+                </table>
+            </div>
+
+        </div>
+
+        <!-- BOTTOM -->
+        <div class="bottom">
+
+            <!-- ORDERS -->
+           <div class="card recent-orders">
+    <h3>Recent Orders</h3>
+
+    <div class="orders-table">
+
+        <div class="orders-header">
+            <span>ID</span>
+            <span>Product</span>
+            <span>Buyer</span>
+            <span>Status</span>
+        </div>
+
+        <div class="orders-row">
+            <span>#BM5421</span>
+            <span>MacBook Pro</span>
+            <span>Rahul</span>
+            <span class="status shipped">Shipped</span>
+        </div>
+
+        <div class="orders-row">
+            <span>#BM5420</span>
+            <span>Camera</span>
+            <span>Aman</span>
+            <span class="status packed">Packed</span>
+        </div>
+
+    </div>
+</div>
+
+           <div class="card recent-activity">
+    <h3>Recent Activity</h3>
+
+    <div class="activity-list">
+
+        <div class="activity-item">
+            <i class="fas fa-gavel activity-icon blue"></i>
+            <div>
+                <p>New bid received</p>
+                <span>2 mins ago</span>
+            </div>
+        </div>
+
+        <div class="activity-item">
+            <i class="fas fa-box activity-icon green"></i>
+            <div>
+                <p>Camera sold</p>
+                <span>10 mins ago</span>
+            </div>
+        </div>
+
+        <div class="activity-item">
+            <i class="fas fa-wallet activity-icon purple"></i>
+            <div>
+                <p>Payment received</p>
+                <span>30 mins ago</span>
+            </div>
+        </div>
+
+    </div>
+</div>
+       <div class="card quick-actions">
+    <h3>Quick Actions</h3>
+
+    <div class="actions">
+
+        <a href="{{ url_for('seller_add_auctions') }}" class="action-btn">
+    <i class="fas fa-plus"></i>
+    <span>Add Product</span>
+</a>
+        <a href="{{ url_for('seller_bids') }}" class="action-btn">
+    <i class="fas fa-gavel"></i>
+    <span>View Bids</span>
+    </a>
+
+
+
+
+<a href="{{ url_for('seller_my_auctions') }}" class="action-btn">
+    <i class="fas fa-box"></i>
+    <span>View Products</span>
+</a>
+
+<a href="{{ url_for('seller_earnings') }}" class="action-btn">
+    <i class="fas fa-wallet"></i>
+    <span>Earnings</span>
+</a>
+
+
+
+    </div>
+</div>
+
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const ctx = document.getElementById('chart').getContext('2d');
+
+const gradient = ctx.createLinearGradient(0, 0, 0, 300);
+gradient.addColorStop(0, "rgba(79,172,254,0.5)");
+gradient.addColorStop(1, "rgba(79,172,254,0)");
+
+new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: ['Jan','Feb','Mar','Apr','May','Jun'],
+        datasets: [{
+            label: 'Earnings',
+            data: [1000,12000,6000,16000,24000,20000],
+
+            borderColor: '#4facfe',
+            backgroundColor: gradient,
+            fill: true,
+
+            tension: 0.5, /* smoother curve */
+            pointRadius: 5,
+            pointHoverRadius: 7,
+            pointBackgroundColor: '#4facfe',
+            pointBorderColor: '#fff',
+            pointBorderWidth: 2
+        }]
+    },
+
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+
+        plugins: {
+            legend: {
+                labels: {
+                    color: "#ccc",
+                    font: { size: 13 }
+                }
+            }
+        },
+
+        scales: {
+            x: {
+                ticks: { color: "#9ca3af" },
+                grid: { color: "rgba(255,255,255,0.05)" }
+            },
+            y: {
+                ticks: { color: "#9ca3af" },
+                grid: { color: "rgba(255,255,255,0.05)" }
+            }
+        }
+    }
+});
+</script>
+<script>
+/* USER PROFILE DROPDOWN */
+const userMenu = document.querySelector(".user-menu");
+
+userMenu.addEventListener("click", (e) => {
+    e.stopPropagation();
+    userMenu.querySelector(".dropdown-menu").classList.toggle("show");
+});
+
+
+/* 3 DOTS DROPDOWN */
+const moreMenu = document.querySelector(".more-menu");
+
+moreMenu.addEventListener("click", (e) => {
+    e.stopPropagation();
+    moreMenu.querySelector(".dropdown-menu").classList.toggle("show");
+});
+
+
+/* CLOSE ALL DROPDOWNS WHEN CLICK OUTSIDE */
+document.addEventListener("click", () => {
+    document.querySelectorAll(".dropdown-menu").forEach(menu => {
+        menu.classList.remove("show");
+    });
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const dots = document.querySelector(".dots");
+    const dropdown = document.querySelector(".dropdown-menu");
+
+    if (dots && dropdown) {
+
+        dots.addEventListener("click", function (e) {
+            e.stopPropagation();
+            dropdown.classList.toggle("show");
+        });
+
+        document.addEventListener("click", function () {
+            dropdown.classList.remove("show");
+        });
+
+    } else {
+        console.log("Dropdown elements not found");
+    }
+
+});
+</script>
+
+
+<script>
+// 🔍 SEARCH FUNCTION
+const searchInput = document.getElementById("searchInput");
+
+searchInput.addEventListener("keyup", function () {
+    let filter = this.value.toLowerCase();
+    let cards = document.querySelectorAll(".card");
+
+    cards.forEach(card => {
+        let title = card.querySelector("h3").innerText.toLowerCase();
+        let category = card.querySelector("p").innerText.toLowerCase();
+
+        if (title.includes(filter) || category.includes(filter)) {
+            card.style.display = "block";
+        } else {
+            card.style.display = "none";
+        }
+    });
+});
+        </body>
+</html>

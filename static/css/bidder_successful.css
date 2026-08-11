@@ -1,0 +1,189 @@
+/* ===========================
+   Registration Success Page
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#050817;
+    color:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:20px;
+}
+
+/* Success Card */
+
+.success-card{
+    width:100%;
+    max-width:560px;
+    background:#10172b;
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:18px;
+    padding:35px;
+    text-align:center;
+    box-shadow:0 15px 35px rgba(0,0,0,.35);
+}
+
+/* Success Icon */
+
+.success-icon{
+    width:90px;
+    height:90px;
+    margin:0 auto 20px;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:rgba(34,197,94,.12);
+    border:3px solid #22c55e;
+}
+
+.success-icon i{
+    font-size:42px;
+    color:#22c55e;
+}
+
+/* Heading */
+
+.success-card h1{
+    font-size:36px;
+    margin-bottom:15px;
+    background:linear-gradient(to right,#4facfe,#9b5cff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.success-card h2{
+    font-size:25px;
+    font-weight:600;
+    margin-bottom:12px;
+}
+
+.success-card h2 span{
+    color:#4ea6ff;
+}
+
+/* Description */
+
+.desc{
+    color:#b7c0d9;
+    font-size:15px;
+    line-height:1.7;
+    margin-bottom:25px;
+}
+
+/* Account Box */
+
+.account-box{
+    background:#1a223c;
+    border-radius:15px;
+    padding:18px;
+    display:flex;
+    align-items:center;
+    gap:15px;
+    text-align:left;
+    margin-bottom:28px;
+}
+
+.user-icon{
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    background:#24365d;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#4ea6ff;
+    font-size:26px;
+    flex-shrink:0;
+}
+
+.account-box small{
+    color:#9ea8c4;
+    font-size:13px;
+}
+
+.account-box h3{
+    color:#4ea6ff;
+    font-size:22px;
+    margin:4px 0;
+}
+
+.account-box p{
+    color:#c6cce0;
+    font-size:14px;
+    line-height:1.6;
+}
+
+/* Button */
+
+.start-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    padding:14px 35px;
+    border-radius:10px;
+    text-decoration:none;
+    color:#fff;
+    font-size:16px;
+    font-weight:600;
+    background:linear-gradient(90deg,#3b82f6,#8b5cf6);
+    transition:.3s ease;
+}
+
+.start-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 25px rgba(59,130,246,.35);
+}
+
+.start-btn i{
+    font-size:18px;
+}
+
+/* Mobile */
+
+@media(max-width:600px){
+
+    .success-card{
+        padding:25px 20px;
+    }
+
+    .success-icon{
+        width:75px;
+        height:75px;
+    }
+
+    .success-icon i{
+        font-size:35px;
+    }
+
+    .success-card h1{
+        font-size:28px;
+    }
+
+    .success-card h2{
+        font-size:21px;
+    }
+
+    .desc{
+        font-size:14px;
+    }
+
+    .account-box{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .start-btn{
+        width:100%;
+    }
+}

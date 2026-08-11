@@ -1,0 +1,260 @@
+body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #020024,  #000428);
+    color: white;
+}
+
+/* MAIN CONTENT */
+.main-content {
+    margin-left: 250px;
+    padding: 20px 40px;
+    width: calc(100% - 250px);
+    box-sizing: border-box;
+}
+
+/* TITLE */
+.page-title p {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.page-title h1 {
+    margin: 5px 0;
+}
+
+/* PROFILE HEADER */
+.profile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    padding: 25px;
+    border-radius: 15px;
+    margin-top: 20px;
+}
+
+.profile-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* PROFILE ICON (FIXED + CLEAN) */
+.profile-icon {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+    box-shadow: 0 0 25px rgba(99,102,241,0.5);
+}
+
+/* USER ICON */
+.profile-icon i {
+    font-size: 38px;
+    color: #ffffff;
+}
+
+/* CAMERA ICON */
+.profile-icon::after {
+    content: "\f030";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+
+    background: #4f46e5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 11px;
+    color: #fff;
+
+    border: 2px solid #1e293b;
+}
+
+.verified {
+    font-size: 12px;
+    color: #22c55e;
+    margin-left: 10px;
+}
+
+.edit-btn {
+    background: transparent;
+    border: 1px solid #6366f1;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+       text-decoration: none;
+}
+
+/* GRID */
+.content-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+/* CARDS */
+.card {
+    background: #0f172a;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+/* INFO CARD */
+.info-card h3 {
+    margin-bottom: 15px;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    padding-bottom: 6px;
+}
+
+.info-row span {
+    color: #94a3b8;
+}
+
+/* RIGHT SIDE STATS */
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.stat-box {
+    background: #1e293b;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.stat-box i {
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+/* VERIFIED CARD */
+.verified-card {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-top: 20px;
+    background: linear-gradient(135deg, #052e16, #022c22);
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.verified-card i {
+    font-size: 30px;
+    color: #22c55e;
+}
+
+.verified-card span {
+    color: #94a3b8;
+    font-size: 12px;}
+
+
+
+
+/* 🔥 MODAL BACKGROUND */
+.edit-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(6px);
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 9999;
+}
+
+/* SHOW MODAL */
+.edit-modal.active {
+    display: flex;
+}
+
+/* CARD */
+.edit-card {
+    width: 420px;
+    padding: 25px;
+    border-radius: 15px;
+
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+
+    box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+}
+
+/* TITLE */
+.edit-card h2 {
+    margin-bottom: 15px;
+}
+
+/* FORM */
+.form-group {
+    margin-bottom: 12px;
+}
+
+.form-group label {
+    font-size: 13px;
+    color: #94a3b8;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 8px;
+
+    border: 1px solid rgba(255,255,255,0.1);
+    background: #0f172a;
+    color: white;
+}
+
+/* BUTTONS */
+.form-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+}
+
+.save-btn {
+    background: linear-gradient(90deg,#4facfe,#6a11cb);
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+}
+
+.cancel-btn {
+    text-decoration: none;
+    color: #94a3b8;
+}

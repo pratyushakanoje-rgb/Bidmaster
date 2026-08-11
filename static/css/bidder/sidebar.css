@@ -1,0 +1,383 @@
+/* ==========================================
+   GOOGLE FONT
+========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* ==========================================
+   RESET
+========================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#050816;
+    color:#fff;
+    overflow-x:hidden;
+}
+
+/* ==========================================
+   DASHBOARD LAYOUT
+========================================== */
+
+.dashboard{
+    display:flex;
+    min-height:100vh;
+}
+
+/* ==========================================
+   SIDEBAR
+========================================== */
+
+.sidebar{
+    width:270px;
+    background:linear-gradient(180deg,#0a1024,#121d42);
+    border-right:1px solid rgba(255,255,255,.08);
+    padding:30px 22px;
+
+    position:fixed;
+    top:0;
+    left:0;
+    bottom:0;
+    overflow-y:auto;
+}
+
+/* ==========================================
+   LOGO
+========================================== */
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-bottom:45px;
+}
+
+.logo i{
+    font-size:34px;
+    color:#38bdf8;
+}
+
+.logo h2{
+    color:#fff;
+    font-size:28px;
+}
+
+/* ==========================================
+   MENU
+========================================== */
+
+.sidebar ul{
+    list-style:none;
+}
+
+.sidebar ul li{
+    margin-bottom:10px;
+    border-radius:12px;
+    transition:.3s;
+}
+
+.sidebar ul li a{
+    display:flex;
+    align-items:center;
+    gap:15px;
+
+    width:100%;
+    padding:16px 18px;
+
+    color:#b8c1d9;
+    text-decoration:none;
+    border-radius:12px;
+    transition:.3s;
+}
+
+.sidebar ul li i{
+    width:22px;
+    text-align:center;
+    font-size:18px;
+}
+
+/* Hover */
+
+.sidebar ul li a:hover{
+    background:rgba(98,208,255,.12);
+    color:#62d0ff;
+    transform:translateX(6px);
+}
+
+/* Active */
+
+.sidebar ul li.active a{
+    background:linear-gradient(135deg,#2563eb,#4f46e5);
+    color:#fff;
+    box-shadow:0 10px 25px rgba(37,99,235,.35);
+}
+
+/* ==========================================
+   MAIN CONTENT
+========================================== */
+
+.main-content{
+    flex:1;
+    margin-left:270px;
+    padding:35px;
+}
+
+/* ==========================================
+   COMMON TOPBAR
+========================================== */
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:35px;
+}
+
+/* ==========================================
+   SEARCH BOX
+========================================== */
+
+.search-box{
+    width:420px;
+    background:#111827;
+    display:flex;
+    align-items:center;
+    padding:14px 18px;
+    border-radius:14px;
+    border:1px solid rgba(255,255,255,.08);
+}
+
+.search-box i{
+    color:#60a5fa;
+    margin-right:12px;
+}
+
+.search-box input{
+    flex:1;
+    background:none;
+    border:none;
+    outline:none;
+    color:white;
+    font-size:15px;
+}
+
+.search-box input::placeholder{
+    color:#94a3b8;
+}
+
+/* ==========================================
+   TOP RIGHT
+========================================== */
+
+.top-icons{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.top-icons > i{
+    width:48px;
+    height:48px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:50%;
+    background:#111827;
+    color:#60a5fa;
+
+    cursor:pointer;
+    transition:.3s;
+}
+
+.top-icons > i:hover{
+    background:#2563eb;
+    color:white;
+}
+
+/* ==========================================
+   PROFILE
+========================================== */
+
+.profile{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.profile img{
+    width:52px;
+    height:52px;
+    border-radius:50%;
+    object-fit:cover;
+    border:2px solid #2563eb;
+}
+
+.profile h4{
+    font-size:16px;
+}
+
+.profile p{
+    color:#94a3b8;
+    font-size:14px;
+}
+
+/* ==========================================
+   MENU BUTTON
+========================================== */
+
+#menu-btn{
+    display:none;
+
+    width:48px;
+    height:48px;
+
+    border:none;
+    border-radius:12px;
+
+    background:#111827;
+    color:#60a5fa;
+
+    cursor:pointer;
+    font-size:20px;
+}
+
+/* ==========================================
+   BUTTON DEFAULT
+========================================== */
+
+button{
+    border:none;
+    cursor:pointer;
+    border-radius:10px;
+    transition:.3s;
+}
+
+button:active{
+    transform:scale(.97);
+}
+
+/* ==========================================
+   SCROLLBAR
+========================================== */
+
+::-webkit-scrollbar{
+    width:8px;
+}
+
+::-webkit-scrollbar-track{
+    background:#050816;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#2563eb;
+    border-radius:20px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+    background:#1d4ed8;
+}
+
+/* ==========================================
+   INPUT FOCUS
+========================================== */
+
+input:focus,
+select:focus{
+    outline:none;
+    border-color:#2563eb;
+    box-shadow:0 0 0 3px rgba(37,99,235,.2);
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media(max-width:992px){
+
+    .sidebar{
+        left:-270px;
+        transition:.4s;
+        z-index:999;
+    }
+
+    .sidebar.active{
+        left:0;
+    }
+
+    .main-content{
+        margin-left:0;
+    }
+
+    #menu-btn{
+        display:flex;
+        justify-content:center;
+        align-items:center;
+    }
+
+    .topbar{
+        flex-wrap:wrap;
+        gap:20px;
+    }
+
+    .search-box{
+        width:100%;
+    }
+}
+
+@media(max-width:768px){
+
+    .profile div{
+        display:none;
+    }
+
+    .top-icons{
+        width:100%;
+        justify-content:space-between;
+    }
+
+    .search-box{
+        order:3;
+    }
+}
+
+@media(max-width:500px){
+
+    .main-content{
+        padding:20px;
+    }
+
+    .logo h2{
+        font-size:24px;
+    }
+
+    .search-box{
+        width:100%;
+    }
+}
+/*logout button color red*/
+
+      .sidebar ul li.logout a{
+    color:#ef4444;
+}
+
+.sidebar ul li.logout a i{
+    color:#ef4444;
+}
+
+.sidebar ul li.logout a:hover{
+    background:rgba(239,68,68,.15);
+    color:#ef4444;
+}
+
+.sidebar ul li.logout.active a{
+    background:linear-gradient(135deg,#dc2626,#b91c1c);
+    color:#fff;
+}

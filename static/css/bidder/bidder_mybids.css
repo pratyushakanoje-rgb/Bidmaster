@@ -1,0 +1,199 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Poppins,sans-serif;
+}
+
+body{
+    background:#050816;
+    color:#fff;
+}
+
+.dashboard{
+    display:flex;
+}
+
+.main-content{
+    flex:1;
+    margin-left:270px;
+    padding:40px;
+}
+
+.page-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:35px;
+}
+
+.page-header h1{
+    font-size:36px;
+    margin-bottom:8px;
+}
+
+.page-header p{
+    color:#94a3b8;
+}
+
+.page-header input{
+
+    width:320px;
+    padding:14px 18px;
+
+    background:#111827;
+    border:1px solid rgba(255,255,255,.08);
+
+    color:white;
+    border-radius:14px;
+}
+
+.bid-card{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    background:#111827;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:22px;
+
+    padding:28px;
+
+    margin-bottom:25px;
+
+    transition:.3s;
+}
+
+.bid-card:hover{
+
+    transform:translateX(8px);
+
+    border-color:#2563eb;
+
+    box-shadow:0 15px 35px rgba(37,99,235,.18);
+
+}
+
+.bid-left h2{
+
+    font-size:26px;
+
+    margin-bottom:6px;
+}
+
+.category{
+
+    display:inline-block;
+
+    margin-bottom:25px;
+
+    color:#60a5fa;
+
+    font-size:14px;
+}
+
+.bid-details{
+
+    display:flex;
+
+    gap:60px;
+}
+
+.bid-details small{
+
+    color:#94a3b8;
+}
+
+.bid-details h3{
+
+    margin-top:8px;
+}
+
+.bid-right{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:flex-end;
+
+    gap:25px;
+}
+
+.time{
+
+    color:#f59e0b;
+
+    font-weight:600;
+}
+
+button{
+
+    padding:14px 28px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#4361ee;
+
+    color:white;
+
+    font-size:15px;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+button:hover{
+
+    background:#3451d1;
+
+    transform:translateY(-2px);
+}
+
+.success{
+
+    color:#22c55e;
+}
+
+.danger{
+
+    color:#ef4444;
+}
+.bid-btn{
+    padding:14px 28px;
+    background:#4361ee;
+    color:#fff;
+    border:none;
+    border-radius:12px;
+    font-size:15px;
+    font-weight:500;
+    cursor:pointer;
+    transition:.3s ease;
+}
+
+.bid-btn:hover{
+    background:#3451d1;
+    transform:translateY(-2px);
+    box-shadow:0 10px 20px rgba(67,97,238,.35);
+}
+
+.warning{
+    color:#f59e0b;
+    font-weight:600;
+}
+
+.danger{
+    color:#ef4444;
+    font-weight:600;
+}
+
+.success{
+    color:#22c55e;
+    font-weight:600;
+}

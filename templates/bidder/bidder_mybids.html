@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>BidMaster | My Bids</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/bidder/sidebar.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/bidder/bidder_mybids.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    {% include "bidder/sidebar.html" %}
+
+    <main class="main-content">
+
+        <div class="page-header">
+
+            <div>
+                <h1>My Bids</h1>
+                <p>Track all your active auction bids.</p>
+            </div>
+
+            <input type="text" placeholder="Search bid...">
+
+        </div>
+
+        <div class="bid-card">
+
+            <div class="bid-left">
+
+                <h2>Vintage Camera</h2>
+
+                <span class="category">Electronics</span>
+
+                <div class="bid-details">
+
+                    <div>
+                        <small>Current Bid</small>
+                        <h3>₹1,89,000</h3>
+                    </div>
+
+                    <div>
+                        <small>Your Bid</small>
+                        <h3>₹1,95,000</h3>
+                    </div>
+
+                    <div>
+                        <small>Status</small>
+                        <h3 class="success">Highest Bid</h3>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="bid-right">
+
+                <span class="time">2h 15m Left</span>
+
+                <button>Bid Now</button>
+
+            </div>
+
+        </div>
+
+        <div class="bid-card">
+
+            <div class="bid-left">
+
+                <h2>Platinum Ring</h2>
+
+                <span class="category">Jewellery</span>
+
+                <div class="bid-details">
+
+                    <div>
+                        <small>Current Bid</small>
+                        <h3>₹82,000</h3>
+                    </div>
+
+                    <div>
+                        <small>Your Bid</small>
+                        <h3>₹81,000</h3>
+                    </div>
+
+                    <div>
+                        <small>Status</small>
+                        <h3 class="danger">Outbid</h3>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="bid-right">
+
+                <span class="time">5h 30m Left</span>
+
+                <button>Increase Bid</button>
+
+            </div>
+
+        </div>
+        <div class="bid-card">
+
+    <div class="bid-left">
+
+        <h2>Vintage Painting</h2>
+
+        <span class="category">Art & Collectibles</span>
+
+        <div class="bid-details">
+
+            <div>
+                <small>Current Bid</small>
+                <h3>₹2,00,000</h3>
+            </div>
+
+            <div>
+                <small>Your Bid</small>
+                <h3>₹1,24,000</h3>
+            </div>
+
+            <div>
+                <small>Status</small>
+                <h3 class="warning">Below Current Bid</h3>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="bid-right">
+
+        <span class="time">1 Day Left</span>
+
+        <button class="bid-btn">Bid Now</button>
+
+    </div>
+
+</div>
+        <div class="bid-card">
+
+    <div class="bid-left">
+
+        <h2>The Statue of Bridge</h2>
+
+        <span class="category">Antiques</span>
+
+        <div class="bid-details">
+
+            <div>
+                <small>Current Bid</small>
+                <h3>₹92,000</h3>
+            </div>
+
+            <div>
+                <small>Your Bid</small>
+                <h3>₹91,500</h3>
+            </div>
+
+            <div>
+                <small>Status</small>
+                <h3 class="danger">Outbid</h3>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="bid-right">
+
+        <span class="time">6 Hours Left</span>
+
+        <button class="bid-btn">Bid Now</button>
+
+    </div>
+
+</div>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

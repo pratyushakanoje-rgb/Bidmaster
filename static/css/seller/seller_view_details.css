@@ -1,0 +1,124 @@
+body {
+    font-family: Arial;
+   background: linear-gradient(135deg, #050816, #0b1230, #160b35);
+     margin : 0;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* CONTAINER */
+.details-container {
+    padding: 30px;
+}
+
+.details-container h1 {
+   margin-left: 320px;
+    color: white;   /* 👈 makes heading visible on dark bg */
+    margin-bottom: 20px;
+}
+
+/* BOX */
+.details-box {
+    height: 550px;
+    display: flex;
+    gap: 40px;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    max-width: 800px;   /* 👈 reduce width */
+    margin: auto;
+}
+
+/* IMAGE */
+.image-section img {
+    width: 350px;
+    border-radius: 10px;
+}
+
+/* INFO */
+.info-section {
+    flex: 1;
+}
+
+/* FIELD */
+.field {
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.field label {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.field input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: #f9f9f9;
+}
+
+/* STATUS COLORS */
+.status.live {
+    color: green;
+    font-weight: bold;
+}
+
+.status.ended {
+    color: red;
+}
+
+.status.draft {
+    color: orange;
+}
+
+/* CENTER + REDUCE WIDTH */
+.details-container.centered {
+    max-width: 900px;   /* controls width */
+    margin: auto;       /* center horizontally */
+}
+
+/* TOP BUTTON BAR */
+.top-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+/* RIGHT SIDE BUTTONS */
+.right-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+/* BUTTON BASE */
+.btn {
+    margin-top: 0px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* BLUE BUTTON */
+.btn.blue {
+    background-color: #007bff;
+}
+
+/* RED BUTTON */
+.btn.red {
+    background-color: #dc3545;
+}
+
+/* HOVER EFFECT */
+.btn:hover {
+    opacity: 0.9;
+}
+.top-actions {
+    display: flex;
+    justify-content: flex-end;  /* 👈 pushes everything to right */
+    margin-bottom: 20px;
+}

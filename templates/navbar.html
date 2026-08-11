@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | BidMaster</title>
+
+    <link rel="stylesheet" href="../static/css/navbar.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+   <!-- ================= NAVBAR ================= -->
+<header class="navbar">
+
+    <div class="brand">
+        <a href="/">
+            <img src="{{ url_for('static', filename='image/logo.png') }}" alt="BidMaster Logo" class="logo">
+        </a>
+
+        <h2>
+            <span class="bid">Bid</span><span class="master">Master</span>
+        </h2>
+    </div>
+
+    <nav>
+        <a href="/" class="{% if request.path == '/' %}active{% endif %}">Home</a>
+
+        <a href="/about"
+           class="{% if request.path == '/about' %}active{% endif %}">
+            About Us
+        </a>
+
+        <a href="/login"
+           class="{% if request.path == '/login' %}active{% endif %}">
+            Login
+        </a>
+
+        <a href="/contact"
+           class="{% if request.path == '/contact' %}active{% endif %}">
+            Contact
+        </a>
+
+        <a href="/register"
+           class="register-btn {% if request.path == '/register' %}active{% endif %}">
+            Register
+        </a>
+    </nav>
+
+</header>
+</body>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Verification | BidMaster</title>
+
+    <link rel="stylesheet" href="../static/css/pass_Email.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="left-panel">
+
+        <div class="card">
+
+            <img src="../static/image/email_logo.png" class="logo" alt="BidMaster">
+
+            <h2>Verify Your Email</h2>
+
+            <p>
+                Enter your registered email address.
+                We'll send a One-Time Password (OTP)
+                to verify your account.
+            </p>
+
+            <form action="/pass_otp">
+
+                <input
+                type="email"
+                placeholder="Enter your Email"
+                required>
+
+                <button type="submit">
+                    Send OTP
+                </button>
+
+            </form>
+
+
+            <a href="/login" class="back">
+                ← Back to Login
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="right-panel">
+
+        <img src="../static/image/email_hero.jpeg" alt="Email Verification">
+
+    </div>
+
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Reviews - Seller Dashboard</title>
+
+<link rel="stylesheet" href="../../static/css/seller/seller_reviews.css">
+    <link rel="stylesheet" href="../../static/css/seller/sidebar.css">
+
+<!-- ICONS -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="main-content">
+{% include "seller/seller_sidebar.html" %}
+    <!-- ✅ TOP BAR -->
+    <div class="topbar">
+        <input type="text" id="reviewSearch" placeholder="Search reviews...">
+
+
+    </div>
+
+
+    <!-- ✅ TITLE -->
+    <h1>Customer Reviews ⭐</h1>
+
+
+    <!-- ✅ STATS -->
+    <div class="stats">
+
+        <div class="card">
+            <i class="fas fa-star"></i>
+            <h2>4.8</h2>
+            <p>Average Rating</p>
+        </div>
+
+        <div class="card">
+            <i class="fas fa-users"></i>
+            <h2>120</h2>
+            <p>Total Reviews</p>
+        </div>
+
+        <div class="card">
+            <i class="fas fa-thumbs-up"></i>
+            <h2>95%</h2>
+            <p>Positive Feedback</p>
+        </div>
+
+    </div>
+
+
+    <!-- ✅ REVIEWS -->
+    <div class="reviews-container">
+
+        <div class="review-card">
+            <div class="review-header">
+                <img src="../../static/image/user.png">
+
+                <div class="user-info">
+                    <h3>Rahul Sharma</h3>
+                    <span>Purchased: Vintage Watch</span>
+                </div>
+
+                <div class="stars">★★★★★</div>
+            </div>
+
+            <p>Amazing product! Fast delivery and smooth auction process.</p>
+        </div>
+
+
+        <div class="review-card">
+            <div class="review-header">
+                <img src="../../static/image/user.png">
+
+                <div class="user-info">
+                    <h3>Aman Verma</h3>
+                    <span>Purchased: Vintage Camera</span>
+                </div>
+
+                <div class="stars">★★★★☆</div>
+            </div>
+
+            <p>Good quality but packaging could be better.</p>
+        </div>
+
+        <div class="review-card">
+    <div class="review-header">
+        <img src="../../static/image/user.png">
+
+        <div class="user-info">
+            <h3>Priya Mehta</h3>
+            <span>Purchased: Antique Vase</span>
+        </div>
+
+        <div class="stars">★★★★★</div>
+    </div>
+
+    <p>Absolutely loved it! The product matched the description perfectly.</p>
+</div>
+
+
+<div class="review-card">
+    <div class="review-header">
+        <img src="../../static/image/user.png">
+
+        <div class="user-info">
+            <h3>Karan Patel</h3>
+            <span>Purchased: Old Coins Collection</span>
+        </div>
+
+        <div class="stars">★★★★☆</div>
+    </div>
+
+    <p>Great collection, worth the price. Would recommend to collectors.</p>
+</div>
+
+
+<div class="review-card">
+    <div class="review-header">
+        <img src="../../static/image/user.png">
+
+        <div class="user-info">
+            <h3>Sneha Kapoor</h3>
+            <span>Purchased: Painting</span>
+        </div>
+
+        <div class="stars">★★★★★</div>
+    </div>
+
+    <p>Beautiful artwork! Packaging was secure and delivery was quick.</p>
+</div>
+
+
+<div class="review-card">
+    <div class="review-header">
+        <img src="../../static/image/user.png">
+
+        <div class="user-info">
+            <h3>Arjun Singh</h3>
+            <span>Purchased: Luxury Watch</span>
+        </div>
+
+        <div class="stars">★★★☆☆</div>
+    </div>
+
+    <p>Product is decent, but delivery took longer than expected.</p>
+</div>
+
+
+<div class="review-card">
+    <div class="review-header">
+        <img src="../../static/image/user.png">
+
+        <div class="user-info">
+            <h3>Neha Gupta</h3>
+            <span>Purchased: Handmade Jewelry</span>
+        </div>
+
+        <div class="stars">★★★★★</div>
+    </div>
+
+    <p>Excellent craftsmanship. Totally worth it!</p>
+</div>
+
+
+<div class="review-card">
+    <div class="review-header">
+        <img src="../../static/image/user.png">
+
+        <div class="user-info">
+            <h3>Rohit Jain</h3>
+            <span>Purchased: Rare Book</span>
+        </div>
+
+        <div class="stars">★★★★☆</div>
+    </div>
+
+    <p>Book condition was very good. Slight delay but overall satisfied.</p>
+</div>
+
+    </div>
+
+</div>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const searchBar = document.getElementById("reviewSearch");
+    const reviews = document.querySelectorAll(".review-card");
+
+    searchBar.addEventListener("input", function () {
+
+        const searchText = searchBar.value.toLowerCase().trim();
+
+        reviews.forEach(function (review) {
+
+            const reviewText = review.textContent.toLowerCase();
+
+            if (reviewText.includes(searchText)) {
+                review.style.display = "";
+            } else {
+                review.style.display = "none";
+            }
+
+        });
+
+    });
+
+});
+</script>
+</body>
+</html>

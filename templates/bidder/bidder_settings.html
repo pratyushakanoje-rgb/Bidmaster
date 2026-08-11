@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Settings | BidMaster</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bidder/sidebar.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bidder/bidder_settings.css') }}">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    {% include 'bidder/sidebar.html' %}
+
+    <main class="main-content">
+
+        <div class="page-header">
+
+            <div>
+                <h1>Settings</h1>
+                <p>Manage your account preferences and security.</p>
+            </div>
+
+        </div>
+
+        <div class="settings-grid">
+
+            <!-- Notification Settings -->
+
+            <div class="card">
+
+                <div class="card-header">
+                    <i class="fa-solid fa-bell"></i>
+                    <h3>Notification Settings</h3>
+                </div>
+
+                <div class="setting-row">
+                    <div>
+                        <h4>Email Notifications</h4>
+                        <span>Receive updates through email.</span>
+                    </div>
+
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="setting-row">
+                    <div>
+                        <h4>Bid Alerts</h4>
+                        <span>Get notified when someone outbids you.</span>
+                    </div>
+
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="setting-row">
+                    <div>
+                        <h4>Auction Ending Reminder</h4>
+                        <span>Reminder before auctions end.</span>
+                    </div>
+
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="setting-row">
+                    <div>
+                        <h4>Marketing Emails</h4>
+                        <span>Receive promotions and offers.</span>
+                    </div>
+
+                    <label class="switch">
+                        <input type="checkbox">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+            </div>
+
+            <!-- Security -->
+
+            <div class="card">
+
+                <div class="card-header">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <h3>Account Security</h3>
+                </div>
+
+             <form id="passwordForm">
+
+    <div class="input-group">
+        <label>Current Password</label>
+        <input type="password" id="currentPassword">
+    </div>
+
+    <div class="input-group">
+        <label>New Password</label>
+        <input type="password" id="newPassword">
+    </div>
+
+    <div class="input-group">
+        <label>Confirm Password</label>
+        <input type="password" id="confirmPassword">
+    </div>
+
+    <p id="passwordMessage"></p>
+
+    <button class="save-btn" id="changePasswordBtn">
+    Change Password
+</button>
+
+</form>
+
+
+
+            </div>
+
+        </div>
+
+        <!-- System Info -->
+
+        <div class="card system-card">
+
+            <div class="card-header">
+                <i class="fa-solid fa-circle-info"></i>
+                <h3>System Information</h3>
+            </div>
+
+            <div class="info-row">
+                <span>Application</span>
+                <strong>BidMaster</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Version</span>
+                <strong>v1.0.0</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Theme</span>
+                <strong>Dark Mode</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Last Login</span>
+                <strong>24 July 2026</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Browser</span>
+                <strong>Google Chrome</strong>
+            </div>
+
+        </div>
+        <!-- Danger Zone -->
+
+<div class="danger-zone">
+
+    <div class="danger-left">
+
+        <div class="danger-icon">
+            <i class="fa-solid fa-trash-can"></i>
+        </div>
+
+        <div class="danger-text">
+            <h3>Delete Account</h3>
+            <p>
+                Permanently remove your BidMaster account, bids, wishlist,
+                and personal information. This action cannot be undone.
+            </p>
+        </div>
+
+    </div>
+
+    <button class="delete-account-btn">
+        <i class="fa-solid fa-trash"></i>
+        Delete Account
+    </button>
+
+</div>
+
+        <div class="save-section">
+            <button class="save-btn">
+                Save Changes
+            </button>
+        </div>
+
+    </main>
+
+</div>
+<script src="{{ url_for('static', filename='js/bidder/bidder_settings.js') }}"></script>
+</body>
+
+
+</html>

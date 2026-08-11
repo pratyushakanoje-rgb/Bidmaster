@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bids Page</title>
+    <link rel="stylesheet" href="../../static/css/seller/seller_bids.css">
+    <link rel="stylesheet" href="../../static/css/seller/sidebar.css">
+
+
+    <!-- ICONS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="dashboard">
+
+
+    {% include "seller/seller_sidebar.html" %}
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+
+        <!-- TOPBAR -->
+        <div class="topbar">
+            <div class="topbar-left">
+                <h2>💰 Live Bids</h2>
+                <p class="subtitle">Track and place bids in real-time</p>
+            </div>
+
+
+        </div>
+
+        <!-- BIDS GRID -->
+        <div class="bids-container">
+
+            <!-- CARD 1 -->
+            <div class="bid-card">
+                <img src="static/image/typewriter.png" alt="item">
+                <h3>Typewriter</h3>
+                <p class="price">Current Bid: ₹5,000</p>
+                <a href="/seller_view_bids"><button class="place-bid-btn">View Bids</button></a>
+            </div>
+
+            <!-- CARD 2 -->
+            <div class="bid-card">
+                <img src="static/image/clock.png" alt="item">
+                <h3>Antique Clock</h3>
+                <p class="price">Current Bid: ₹3,200</p>
+                <a href="/seller_view_bids"><button class="place-bid-btn">View Bids</button></a>
+            </div>
+
+            <!-- CARD 3 -->
+            <div class="bid-card">
+                <img src="static/image/telephone.png" alt="item">
+                <h3>Telephone</h3>
+                <p class="price">Current Bid: ₹45,000</p>
+                <a href="/seller_view_bids"><button class="place-bid-btn">View Bids</button></a>
+            </div>
+
+              <!-- CARD 4 -->
+            <div class="bid-card">
+                <img src="static/image/book_shelf.png" alt="item">
+                <h3>Antique Book shelf</h3>
+                <p class="price">Current Bid: ₹45,000</p>
+                <a href="/seller_view_bids"><button class="place-bid-btn">View Bids</button></a>
+            </div>
+
+
+              <!-- CARD 5 -->
+            <div class="bid-card">
+                <img src="static/image/antique_vase.png" alt="item">
+                <h3>Antique Vase</h3>
+                <p class="price">Current Bid: ₹45,000</p>
+                <a href="/seller_view_bids"><button class="place-bid-btn">View Bids</button></a>
+            </div>
+
+             <!-- CARD 6 -->
+            <div class="bid-card">
+                <img src="static/image/oil_painting.png" alt="item">
+                <h3>Oil painting</h3>
+                <p class="price">Current Bid: ₹50,000</p>
+                <a href="/seller_view_bids"><button class="place-bid-btn">View Bids</button></a>
+            </div>
+
+             <!-- CARD 7-->
+            <div class="bid-card">
+                <img src="static/image/lantern.png" alt="item">
+                <h3>Lantern</h3>
+                <p class="price">Current Bid: ₹90,000</p>
+                <a href="/seller_view_bids"><button class="place-bid-btn">View Bids</button></a>
+            </div>
+
+             <!-- CARD 8 -->
+            <div class="bid-card">
+                <img src="static/image/projector.png" alt="item">
+                <h3>Film Projector</h3>
+                <p class="price">Current Bid: ₹80,000</p>
+                <a href="/seller_view_bids"><button class="place-bid-btn">View Bids</button></a>
+            </div>
+
+
+
+        </div>
+
+    </div>
+</div>
+
+
+<script>
+const modal = document.getElementById("bidModal");
+const buttons = document.querySelectorAll(".place-bid-btn");
+const closeBtn = document.querySelector(".close-btn");
+
+// OPEN MODAL
+buttons.forEach(btn => {
+    btn.addEventListener("click", () => {
+        modal.style.display = "block";
+    });
+});
+
+// CLOSE BUTTON
+closeBtn.onclick = () => {
+    modal.style.display = "none";
+};
+
+// CLOSE WHEN CLICK OUTSIDE
+window.onclick = (e) => {
+    if (e.target == modal) {
+        modal.style.display = "none";
+    }
+};
+</script>
+
+
+</body>
+</html>

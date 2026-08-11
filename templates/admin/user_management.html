@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BidMaster | Admin Dashboard</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Main CSS -->
+    <!-- Main CSS -->
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='css/admin/base_admin.css') }}">
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/admin/user_management.css') }}">
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/admin/dashboard.css') }}">
+</head>
+
+<body>
+
+    <!-- ================= Sidebar ================= -->
+ {% include "admin/base_admin.html" %}
+
+
+        <!-- Page Title -->
+<main class="main-content">
+        <section class="page-title">
+
+            <h1>user Management</h1>
+
+            <p>
+               Manage Sellers and Bidders from one place.
+            </p>
+
+        </section>
+
+
+<!-- ================= Statistics ================= -->
+
+<section class="stats">
+
+    <!-- Total Users -->
+
+    <div class="card users">
+
+        <div class="icon">
+            <i class="fa-solid fa-users"></i>
+        </div>
+
+        <div class="details">
+
+            <p>Total Users</p>
+
+            <h2>{{ total_users }}</h2>
+
+            <span class="up">
+                <i class="fa-solid fa-users"></i>
+                Registered
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- Total Sellers -->
+
+    <div class="card sellers">
+
+        <div class="icon">
+            <i class="fa-solid fa-store"></i>
+        </div>
+
+        <div class="details">
+
+            <p>Total Sellers</p>
+
+            <h2>{{ total_sellers }}</h2>
+
+            <span class="up">
+                <i class="fa-solid fa-store"></i>
+                Sellers
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- Total Bidders -->
+
+    <div class="card bids">
+
+        <div class="icon">
+            <i class="fa-solid fa-gavel"></i>
+        </div>
+
+        <div class="details">
+
+            <p>Total Bidders</p>
+
+            <h2>{{ total_bidders }}</h2>
+
+            <span class="up">
+                <i class="fa-solid fa-gavel"></i>
+                Bidders
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- Pending Approval -->
+
+    <div class="card pending">
+
+        <div class="icon">
+            <i class="fa-solid fa-user-clock"></i>
+        </div>
+
+        <div class="details">
+
+            <p>Pending Approval</p>
+
+            <h2>{{ pending_count }}</h2>
+
+            <span class="down">
+                Needs Review
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= Search ================= -->
+
+<div class="user-toolbar">
+
+    <input type="text" placeholder="Search Seller or Bidder...">
+
+    <select>
+        <option>All Roles</option>
+        <option>Seller</option>
+        <option>Bidder</option>
+    </select>
+
+    <select>
+        <option>All Status</option>
+        <option>Active</option>
+        <option>Pending</option>
+        <option>Blocked</option>
+    </select>
+
+</div>
+
+<!-- ================= Seller & Bidder ================= -->
+
+<section class="user-grid">
+
+    <!-- Seller -->
+
+    <div class="panel">
+
+        <div class="panel-header">
+
+            <h3>Seller Management</h3>
+
+            <a href="{{ url_for('a_seller_management') }}">View All</a>
+
+        </div>
+<table class="user-table">
+
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Products</th>
+        <th>Status</th>
+         <th>Action</th>
+
+        <th></th>
+    </tr>
+
+    {% for seller in sellers %}
+    <tr>
+
+        <td>{{ seller.id }}</td>
+
+        <td>{{ seller.name }}</td>
+
+        <td>{{ seller.products }}</td>
+
+        <td>
+            {% if seller.status == 'Verified' %}
+                <span class="active-status">Active</span>
+
+            {% elif seller.status == 'Pending' %}
+                <span class="pending-status">Pending</span>
+
+            {% elif seller.status == 'Rejected' %}
+                <span class="blocked-status">Rejected</span>
+
+            {% else %}
+                <span class="pending-status">Pending</span>
+            {% endif %}
+        </td>
+
+        <td>
+            <a href="{{ url_for('a_seller_details', user_id=seller.id) }}"
+               class="view-btn
+               title="View Seller Details">
+                <i class="fas fa-eye"></i>
+            </a>
+        </td>
+
+    </tr>
+    {% endfor %}
+
+</table>
+    </div>
+
+    <!-- Bidder -->
+
+
+<!-- ================= Bidder Management ================= -->
+
+<section class="panel">
+
+    <div class="panel-header">
+
+        <h3>Bidder Management</h3>
+
+        <a href="{{ url_for('a_bidder_management') }}">
+            View All
+        </a>
+
+    </div>
+
+    <table class="user-table">
+
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Bids</th>
+            <th>Status</th>
+             <th>Action</th>
+            <th></th>
+        </tr>
+
+        {% for bidder in bidders %}
+
+        <tr>
+
+            <td>{{ bidder.id }}</td>
+
+            <td>{{ bidder.name }}</td>
+
+            <!-- Bids are 0 for now -->
+            <td>{{ bidder.bids }}</td>
+
+            <td>
+                {% if bidder.status == 'Verified' %}
+
+                    <span class="active-status">
+                        Active
+                    </span>
+
+                {% elif bidder.status == 'Pending' %}
+
+                    <span class="pending-status">
+                        Pending
+                    </span>
+
+                {% elif bidder.status == 'Rejected' %}
+
+                    <span class="blocked-status">
+                        Rejected
+                    </span>
+
+                {% else %}
+
+                    <span class="pending-status">
+                        Pending
+                    </span>
+
+                {% endif %}
+            </td>
+
+            <td>
+
+                <a href="{{ url_for('a_bidder_details', id=bidder.id) }}"
+                   class="view-btn"
+                   title="View Bidder Details">
+
+                    <i class="fa-solid fa-eye"></i>
+
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+</section>
+</section>
+<!-- ================= Pending Approvals ================= -->
+
+<section class="panel pending-panel">
+
+    <div class="panel-header">
+
+        <h3>Pending User Approvals</h3>
+
+        <a href="{{ url_for('approve_all_users') }}" class="add-btn">Approve All</a>
+
+    </div>
+
+    <table class="user-table">
+
+        <tr>
+            <th>User ID</th>
+            <th>Name</th>
+            <th>Role</th>
+            <th>Date</th>
+            <th>Action</th>
+        </tr>
+
+
+            {% for user in pending_users %}
+        <tr>
+            <td>{{ user[0] }}</td>
+            <td>{{ user[1] }}</td>
+            <td>{{ user[2] }}</td>
+            <td>{{ user[3] }}</td>
+
+
+
+            <td>
+                <a href="{{ url_for('approve_user', user_id=user[0]) }}"
+                   class="approve-btn">
+                    Approve
+                </a>
+                <a href="{{ url_for('reject_user', user_id=user[0]) }}"
+                   class="reject-btn">
+                    Reject
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</section>
+
+<!-- ================= Recently Registered Users ================= -->
+<section class="panel recent-users">
+
+    <div class="panel-header">
+        <h3>Recently Registered Users</h3>
+       <a href="{{ url_for('recent_users') }}" class="view-all">
+         View All
+    </a>
+    </div>
+
+    <table class="user-table">
+
+        <tr>
+            <th>Name</th>
+            <th>Role</th>
+            <th>Email</th>
+            <th>Status</th>
+
+        </tr>
+
+        {% for user in recent_users %}
+        <tr>
+            <td>{{ user[0] }}</td>
+            <td>{{ user[1] }}</td>
+            <td>{{ user[2] }}</td>
+
+
+            <td>
+                {% if user[3] == 'Verified' %}
+                    <span class="active-status">Verified</span>
+
+                {% elif user[3] == 'Pending' %}
+                    <span class="pending-status">Pending</span>
+
+                {% elif user[3] == 'Rejected' %}
+                    <span class="blocked-status">Rejected</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</section>
+
+</main>
+
+</body>
+</html>
+
+
+    </main>
+<script src="{{ url_for('static', filename='js/user_management.js') }}"></script>
+</body>
+</html>
