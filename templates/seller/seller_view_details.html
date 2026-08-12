@@ -1,72 +1,274 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
     <title>Auction Details</title>
-     <link rel="stylesheet" href="../../static/css/seller/seller_view_details.css">
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/seller/seller_view_details.css') }}"
+    >
 
 </head>
+
+
 <body>
 
 <div class="details-container">
 
     <h1>Auction Details</h1>
 
+
     <div class="details-box">
 
-        <!-- LEFT: IMAGE -->
+
+        <!-- =========================================
+             LEFT - IMAGE
+        ========================================== -->
+
         <div class="image-section">
-            <img src="../../static/image/vintage_watch.png" alt="product">
+
+            {% if auction.image_path %}
+
+                <img
+                    src="{{ url_for('static', filename=auction.image_path) }}"
+                    alt="{{ auction.title }}"
+                    onerror="this.style.display='none';"
+                >
+
+            {% else %}
+
+                <div class="no-image">
+                    No Image Available
+                </div>
+
+            {% endif %}
+
         </div>
 
-        <!-- RIGHT: DETAILS -->
+
+        <!-- =========================================
+             RIGHT - AUCTION INFORMATION
+        ========================================== -->
+
         <div class="info-section">
 
+
+            <!-- PRODUCT NAME -->
+
             <div class="field">
+
                 <label>Product Name</label>
-                <input type="text" value="Vintage Watch" readonly>
+
+                <input
+                    type="text"
+                    value="{{ auction.title }}"
+                    readonly
+                >
+
             </div>
 
+
+            <!-- CATEGORY -->
+
             <div class="field">
+
                 <label>Category</label>
-                <input type="text" value="Electronics" readonly>
+
+                <input
+                    type="text"
+                    value="{{ auction.category }}"
+                    readonly
+                >
+
             </div>
 
+
+            <!-- PRICE -->
+
             <div class="field">
+
                 <label>Price</label>
-                <input type="text" value="₹78,000" readonly>
+
+                <input
+                    type="text"
+                    value="₹{{ '{:,.2f}'.format(auction.starting_price) }}"
+                    readonly
+                >
+
             </div>
 
+
+            <!-- COUNTDOWN -->
+
             <div class="field">
+
                 <label>Countdown</label>
-              <input type="text" id="countdown" value="01:45:22" readonly>
+
+                <input
+                    type="text"
+                    id="countdown"
+                    value="Loading..."
+                    readonly
+                >
+
             </div>
 
+
+            <!-- STATUS -->
+
             <div class="field">
+
                 <label>Status</label>
-                <input type="text" value="Live" class="status live" readonly>
+
+                <input
+                    type="text"
+                    value="{{ auction.status }}"
+                    class="status
+                    {% if auction.status|lower == 'live' %}
+                        live
+                    {% elif auction.status|lower == 'ended' %}
+                        ended
+                    {% elif auction.status|lower == 'draft' %}
+                        draft
+                    {% endif %}"
+                    readonly
+                >
+
             </div>
 
+
+            <!-- START DATE -->
+
             <div class="field">
+
                 <label>Start Date</label>
-                <input type="text" value="10 Aug 2026" readonly>
+
+                <input
+                    type="text"
+                    value="{{ auction.starting_date.strftime('%d %b %Y %H:%M') }}"
+                    readonly
+                >
+
             </div>
+
+
+            <!-- END DATE -->
 
             <div class="field">
+
                 <label>End Date</label>
-                <input type="text" value="12 Aug 2026" readonly>
+
+                <input
+                    type="text"
+                    value="{{ auction.ending_date.strftime('%d %b %Y %H:%M') }}"
+                    readonly
+                >
+
             </div>
 
+
+            <!-- =====================================
+                 BUTTONS
+            ====================================== -->
 
             <div class="top-actions">
-    <div class="right-buttons">
-        <a href="{{ url_for('seller_live_auctions') if source == 'seller_live_auctions' else url_for('seller_my_auctions') }}" class="back-btn">
-            <button class="btn blue">← Back</button>
-        </a>
 
-       <button class="btn blue" onclick="startAuction()">Start Auction</button>
-        <button class="btn red">Delete</button>
-    </div>
-</div>
+                <div class="right-buttons">
+
+
+                    <!-- BACK -->
+
+                    <a
+                        href="{% if source == 'seller_live_auctions' %}
+                                    {{ url_for('seller_live_auctions') }}
+                              {% else %}
+                                    {{ url_for('seller_my_auctions') }}
+                              {% endif %}"
+                        class="back-link"
+                    >
+
+                        <button
+                            type="button"
+                            class="btn blue"
+                        >
+                            ← Back
+                        </button>
+
+                    </a>
+
+
+                    <!-- START AUCTION -->
+
+                    {% if auction.status|lower == 'draft' %}
+
+                        <form
+                            action="{{ url_for('seller_start_auction', auction_id=auction.auction_id) }}"
+                            method="POST"
+                            style="display:inline;"
+                        >
+
+                            <button
+                                type="submit"
+                                class="btn blue"
+                            >
+                                Start Auction
+                            </button>
+
+                        </form>
+
+                    {% elif auction.status|lower == 'live' %}
+
+                        <button
+                            type="button"
+                            class="btn blue disabled-btn"
+                            disabled
+                        >
+                            Auction Live
+                        </button>
+
+                    {% else %}
+
+                        <button
+                            type="button"
+                            class="btn blue disabled-btn"
+                            disabled
+                        >
+                            Auction Ended
+                        </button>
+
+                    {% endif %}
+
+
+                    <!-- DELETE -->
+
+                    <form
+                        action="{{ url_for('seller_delete_auction', auction_id=auction.auction_id) }}"
+                        method="POST"
+                        style="display:inline;"
+                        onsubmit="return confirm('Are you sure you want to delete this auction?');"
+                    >
+
+                        <button
+                            type="submit"
+                            class="btn red"
+                        >
+                            Delete
+                        </button>
+
+                    </form>
+
+
+                </div>
+
+            </div>
+
 
         </div>
 
@@ -75,41 +277,76 @@
 </div>
 
 
-
-
+<!-- =========================================
+     COUNTDOWN
+========================================== -->
 
 <script>
-let timer;
-let totalSeconds;
 
-function startAuction() {
+const endingDate = new Date(
+    "{{ auction.ending_date.strftime('%Y-%m-%dT%H:%M:%S') }}"
+);
 
-    // Example time (1:45:22)
-    totalSeconds = (1 * 3600) + (45 * 60) + 22;
+const countdownInput =
+    document.getElementById("countdown");
 
-    let countdownInput = document.getElementById("countdown");
 
-    timer = setInterval(() => {
+function updateCountdown() {
 
-        let hours = Math.floor(totalSeconds / 3600);
-        let minutes = Math.floor((totalSeconds % 3600) / 60);
-        let seconds = totalSeconds % 60;
+    const now = new Date();
 
-        hours = String(hours).padStart(2, '0');
-        minutes = String(minutes).padStart(2, '0');
-        seconds = String(seconds).padStart(2, '0');
+    const difference =
+        endingDate.getTime() - now.getTime();
 
-        countdownInput.value = `${hours}:${minutes}:${seconds}`;
 
-        totalSeconds--;
+    if (difference <= 0) {
 
-        if (totalSeconds < 0) {
-            clearInterval(timer);
-            countdownInput.value = "Ended";
-        }
+        countdownInput.value = "Ended";
 
-    }, 1000);
+        return;
+
+    }
+
+
+    const totalSeconds =
+        Math.floor(difference / 1000);
+
+
+    const hours =
+        Math.floor(totalSeconds / 3600);
+
+
+    const minutes =
+        Math.floor(
+            (totalSeconds % 3600) / 60
+        );
+
+
+    const seconds =
+        totalSeconds % 60;
+
+
+    countdownInput.value =
+        String(hours).padStart(2, "0") +
+        ":" +
+        String(minutes).padStart(2, "0") +
+        ":" +
+        String(seconds).padStart(2, "0");
+
 }
+
+
+updateCountdown();
+
+
+setInterval(
+    updateCountdown,
+    1000
+);
+
 </script>
+
+
 </body>
+
 </html>

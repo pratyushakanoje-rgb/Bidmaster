@@ -3,110 +3,339 @@
 <head>
 <meta charset="UTF-8">
 <title>Add Auction</title>
+
 <link rel="stylesheet" href="../../static/css/seller/seller_add_auctions.css">
-    <link rel="stylesheet" href="../../static/css/seller/sidebar.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../../static/css/seller/sidebar.css">
+
+<link
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    rel="stylesheet"
+>
 </head>
 
 <body>
 
 <div class="main-content">
+
 <div class="container">
+
 {% include "seller/seller_sidebar.html" %}
+
     <!-- HEADER -->
     <h1>Add New Auction</h1>
-    <p class="subtitle">Fill in the details below to list your item for auction.</p>
+
+    <p class="subtitle">
+        Fill in the details below to list your item for auction.
+    </p>
+
+    {% if error %}
+    <div class="error-message">
+        {{ error }}
+    </div>
+    {% endif %}
 
     <div class="layout">
 
         <!-- LEFT FORM -->
         <div class="form-card">
 
-            <h3>Basic Information</h3>
+            <form
+                action="{{ url_for('seller_add_auctions') }}"
+                method="POST"
+                enctype="multipart/form-data"
+            >
 
-            <div class="grid-2">
-                <input type="text" placeholder="Item Title">
-                <select name="category" id="category" required>
-    <option value="" selected disabled>Select a category</option>
+                <h3>Basic Information</h3>
 
-    <option value="antique">Antiques</option>
-    <option value="fashion">Fashion</option>
-    <option value="paintings">Paintings</option>
-    <option value="sculptures">Sculptures</option>
-    <option value="jewellery">Jewellery</option>
-    <option value="electronics">Electronics</option>
-    <option value="furniture">Furniture</option>
-    <option value="collectibles">Collectibles</option>
-    <option value="art">Art</option>
-    <option value="other">Other</option>
-</select>
-            </div>
+                <div class="grid-2">
 
-            <textarea placeholder="Describe your item..."></textarea>
+                    <input
+                        type="text"
+                        name="title"
+                        placeholder="Item Title"
+                        required
+                    >
 
-            <!-- IMAGE UPLOAD -->
-            <div class="upload-box">
-                Drag & Drop Images Here
-            </div>
+                    <select
+                        name="category"
+                        id="category"
+                        required
+                    >
 
-            <h3>Auction Details</h3>
+                        <option value="" selected disabled>
+                            Select a category
+                        </option>
 
-            <div class="grid-2">
-                <input type="number" placeholder="Starting Price (₹)">
-                <input type="number" placeholder="Reserve Price (₹)">
-            </div>
+                        <option value="Antiques">
+                            Antiques
+                        </option>
 
+                        <option value="Fashion">
+                            Fashion
+                        </option>
 
+                        <option value="Paintings">
+                            Paintings
+                        </option>
 
-                   <div class="grid-2">
-                  <div>
-                   <label>Starting Date</label>
-                   <input type="datetime-local" name="start_date">
-                 </div>
+                        <option value="Sculptures">
+                            Sculptures
+                        </option>
 
-                 <div>
-                  <label>Finishing Date</label>
-                  <input type="datetime-local" name="end_date">
-                 </div>
+                        <option value="Jewellery">
+                            Jewellery
+                        </option>
+
+                        <option value="Electronics">
+                            Electronics
+                        </option>
+
+                        <option value="Furniture">
+                            Furniture
+                        </option>
+
+                        <option value="Collectibles">
+                            Collectibles
+                        </option>
+
+                        <option value="Art">
+                            Art
+                        </option>
+
+                        <option value="Other">
+                            Other
+                        </option>
+
+                    </select>
+
                 </div>
 
 
+                <textarea
+                    name="description"
+                    placeholder="Describe your item..."
+                ></textarea>
 
-            <div class="buttons">
-                <button class="cancel">Cancel</button>
-                <button class="draft">Save Draft</button>
-                <button class="publish">Publish</button>
-            </div>
+
+                <!-- IMAGE UPLOAD -->
+
+                <div class="upload-box">
+
+                    <label for="auctionImage">
+
+                        Click here to select image...
+
+                    </label>
+
+                    <input
+                        type="file"
+                        name="image"
+                        id="auctionImage"
+                        accept="image/*"
+                        hidden
+                    >
+
+                </div>
+
+
+                <h3>Auction Details</h3>
+
+
+                <div class="grid-2">
+
+                    <input
+                        type="number"
+                        name="starting_price"
+                        placeholder="Starting Price (₹)"
+                        min="0"
+                        step="0.01"
+                        required
+                    >
+
+                    <input
+                        type="number"
+                        name="reserve_price"
+                        placeholder="Reserve Price (₹)"
+                        min="0"
+                        step="0.01"
+                    >
+
+                </div>
+
+
+                <div class="grid-2">
+
+                    <div>
+
+                        <label>
+                            Starting Date
+                        </label>
+
+                        <input
+                            type="datetime-local"
+                            name="start_date"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div>
+
+                        <label>
+                            Finishing Date
+                        </label>
+
+                        <input
+                            type="datetime-local"
+                            name="end_date"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="buttons">
+
+                    <button
+                        type="button"
+                        class="cancel"
+                        onclick="window.location.href='{{ url_for('seller_my_auctions') }}'"
+                    >
+                        Cancel
+                    </button>
+
+
+                   
+
+
+                    <!-- REAL DATABASE INSERT -->
+                    <button
+                        type="submit"
+                        class="publish"
+                    >
+                        Publish
+                    </button>
+
+                </div>
+
+            </form>
 
         </div>
 
+
         <!-- RIGHT PANEL -->
+
         <div class="side-panel">
 
             <div class="card">
-                <h4>Tips for a Successful Auction</h4>
+
+                <h4>
+                    Tips for a Successful Auction
+                </h4>
+
                 <ul>
-                    <li>Use high-quality images</li>
-                    <li>Write clear description</li>
-                    <li>Set realistic price</li>
-                     <li>Choose the right category</li>
-                    <li>add all important details</li>
+
+                    <li>
+                        Use high-quality images
+                    </li>
+
+                    <li>
+                        Write clear description
+                    </li>
+
+                    <li>
+                        Set realistic price
+                    </li>
+
+                    <li>
+                        Choose the right category
+                    </li>
+
+                    <li>
+                        add all important details
+                    </li>
+
                 </ul>
+
             </div>
 
-            <div class="card preview">
-                <h4>Auction Preview</h4>
-                <div class="preview-box">No image uploaded</div>
 
-                <p><strong>Item Title:</strong> Your item title</p>
-                <p><strong>Starting Price:</strong> RS.0</p>
-                <p><strong>Category:</strong> Not selected</p>
+            <div class="card preview">
+
+                <h4>
+                    Auction Preview
+                </h4>
+
+                <div class="preview-box">
+                    No image uploaded
+                </div>
+
+                <p>
+                    <strong>Item Title:</strong>
+                    Your item title
+                </p>
+
+                <p>
+                    <strong>Starting Price:</strong>
+                    RS.0
+                </p>
+
+                <p>
+                    <strong>Category:</strong>
+                    Not selected
+                </p>
+
             </div>
 
         </div>
 
     </div>
+
 </div>
+
 </div>
+
+
+<script>
+
+/* ==========================================
+   IMAGE NAME DISPLAY
+========================================== */
+
+const auctionImage =
+    document.getElementById("auctionImage");
+
+const uploadBox =
+    document.querySelector(".upload-box");
+
+
+if (auctionImage && uploadBox) {
+
+    auctionImage.addEventListener(
+        "change",
+        function () {
+
+            if (this.files.length > 0) {
+
+                uploadBox.querySelector("label").textContent =
+                    this.files[0].name;
+
+            } else {
+
+                uploadBox.querySelector("label").textContent =
+                    "Drag & Drop Images Here";
+
+            }
+
+        }
+    );
+
+}
+
+</script>
+
 </body>
 </html>

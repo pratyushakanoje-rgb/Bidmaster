@@ -1,797 +1,1093 @@
-/* ==========================================
+/* =========================================================
+   GLOBAL
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(
+        135deg,
+        #050816,
+        #0b1230,
+        #160b35
+    );
+    color: white;
+    min-height: 100vh;
+}
+
+
+/* =========================================================
+   MAIN CONTENT
+========================================================= */
+
+.main-content {
+    margin-left: 250px;
+    padding: 30px;
+    min-height: 100vh;
+    width: calc(100% - 250px);
+}
+
+
+/* =========================================================
    TOPBAR
-========================================== */
+========================================================= */
 
-.topbar{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:35px;
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
 }
 
-.topbar h2{
-    font-size:32px;
-    font-weight:700;
+.topbar h2 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #ffffff;
 }
 
-.top-icons{
-    display:flex;
-    align-items:center;
-    gap:20px;
+.top-icons {
+    display: flex;
+    align-items: center;
+    gap: 20px;
 }
 
-.top-icon{
-    width:48px;
-    height:48px;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    border-radius:50%;
-    background:#111827;
-    color:#60a5fa;
-    text-decoration:none;
-    transition:.3s;
+.top-icon {
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 50%;
+
+    background: #111827;
+
+    color: #ffffff;
+
+    text-decoration: none;
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    transition: 0.3s;
 }
 
-.top-icon:hover{
-    background:#2563eb;
-    color:#fff;
+.top-icon:hover {
+    background: #2563eb;
+    color: #ffffff;
+    transform: translateY(-2px);
 }
 
-/* ==========================================
-   MINI PROFILE
-========================================== */
 
-.profile-mini{
-    display:flex;
-    align-items:center;
-    gap:15px;
+/* =========================================================
+   PROFILE CONTAINER
+========================================================= */
+
+.profile-container {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+
+    width: 100%;
+
+    overflow: hidden;
 }
 
-.profile-mini img{
-    width:50px;
-    height:50px;
-    border-radius:50%;
-    object-fit:cover;
-    border:2px solid #38bdf8;
-}
 
-.profile-mini h4{
-    font-size:16px;
-}
-
-.profile-mini p{
-    color:#94a3b8;
-    font-size:13px;
-}
-
-/* ==========================================
-   PROFILE LAYOUT
-========================================== */
-
-.profile-container{
-    display:flex;
-    flex-direction:column;
-    gap:30px;
-    width:100%;
-    overflow:hidden;
-}
-/* ==========================================
+/* =========================================================
    PROFILE CARD
-========================================== */
+========================================================= */
 
-.profile-card{
-    background:#111827;
-    border-radius:25px;
-    overflow:hidden;
-    border:1px solid rgba(255,255,255,.08);
-    box-shadow:0 20px 40px rgba(0,0,0,.25);
-    text-align:center;
-    position:relative;
-    padding-bottom:35px;
+.profile-card {
+    background: #111827;
+
+    border-radius: 25px;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+
+    text-align: center;
+
+    position: relative;
+
+    padding-bottom: 35px;
+
+    width: 100%;
 }
 
-/* ==========================================
+
+/* =========================================================
    COVER BANNER
-========================================== */
+========================================================= */
 
-.profile-banner{
-    height:180px;
-    background:linear-gradient(135deg,#2563eb,#1d4ed8,#0f172a);
-    position:relative;
+.profile-banner {
+    height: 180px;
+
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #1d4ed8,
+        #0f172a
+    );
+
+    position: relative;
 }
 
-.profile-banner::before{
-    content:"";
-    position:absolute;
-    width:300px;
-    height:300px;
-    border-radius:50%;
-    background:rgba(255,255,255,.08);
-    top:-130px;
-    right:-80px;
+.profile-banner::before {
+    content: "";
+
+    position: absolute;
+
+    width: 300px;
+    height: 300px;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.08);
+
+    top: -130px;
+    right: -80px;
 }
 
-.profile-banner::after{
-    content:"";
-    position:absolute;
-    width:200px;
-    height:200px;
-    border-radius:50%;
-    background:rgba(255,255,255,.05);
-    bottom:-80px;
-    left:-60px;
+.profile-banner::after {
+    content: "";
+
+    position: absolute;
+
+    width: 200px;
+    height: 200px;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.05);
+
+    bottom: -80px;
+    left: -60px;
 }
 
-.change-cover{
-    position:absolute;
-    top:20px;
-    right:20px;
-    width:42px;
-    height:42px;
-    border:none;
-    border-radius:50%;
-    background:rgba(255,255,255,.15);
-    color:#fff;
-    cursor:pointer;
-    transition:.3s;
+
+/* =========================================================
+   COVER BUTTON
+========================================================= */
+
+.change-cover {
+    position: absolute;
+
+    top: 20px;
+    right: 20px;
+
+    width: 42px;
+    height: 42px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.15);
+
+    color: #ffffff;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+    z-index: 2;
 }
 
-.change-cover:hover{
-    background:#38bdf8;
-    transform:scale(1.08);
+.change-cover:hover {
+    background: #38bdf8;
+    transform: scale(1.08);
 }
 
-/* ==========================================
+
+/* =========================================================
    PROFILE IMAGE
-========================================== */
+========================================================= */
 
-.profile-image{
-    width:150px;
-    height:150px;
-    margin:-75px auto 15px;
-    position:relative;
-    z-index:10;
+.profile-image {
+    width: 150px;
+    height: 150px;
+
+    margin: -75px auto 15px;
+
+    position: relative;
+
+    z-index: 10;
 }
 
-.profile-image img{
-    width:150px;
-    height:150px;
-    border-radius:50%;
-    object-fit:cover;
-    border:5px solid #38bdf8;
-    background:#0f172a;
-    transition:.3s;
-    box-shadow:0 15px 35px rgba(56,189,248,.25);
+.profile-image img {
+    width: 150px;
+    height: 150px;
+
+    display: block;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    border: 5px solid #38bdf8;
+
+    background: #0f172a;
+
+    transition: 0.3s;
+
+    box-shadow: 0 15px 35px rgba(56, 189, 248, 0.25);
 }
 
-.profile-image img:hover{
-    transform:scale(1.05);
+.profile-image img:hover {
+    transform: scale(1.05);
 }
 
-.change-photo{
-    position:absolute;
-    bottom:6px;
-    right:6px;
-    width:42px;
-    height:42px;
-    border:none;
-    border-radius:50%;
-    background:#2563eb;
-    color:#fff;
-    cursor:pointer;
-    transition:.3s;
+
+/* =========================================================
+   CHANGE PHOTO
+   FIXED CAMERA CIRCLE
+========================================================= */
+
+.change-photo {
+    position: absolute;
+
+    bottom: 5px;
+    right: 5px;
+
+    width: 42px;
+    height: 42px;
+
+    padding: 0;
+
+    border: 3px solid #111827;
+
+    border-radius: 50%;
+
+    background: #2563eb;
+
+    color: #ffffff;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+    z-index: 20;
 }
 
-.change-photo:hover{
-    background:#38bdf8;
-    transform:scale(1.1);
+.change-photo i {
+    font-size: 16px;
+    color: #ffffff;
 }
 
-/* ==========================================
-   NAME & BADGES
-========================================== */
-
-.profile-card h1{
-    font-size:34px;
-    margin-top:15px;
+.change-photo:hover {
+    background: #38bdf8;
+    transform: scale(1.08);
 }
 
-.role{
-    color:#38bdf8;
-    font-size:18px;
-    font-weight:600;
-    margin-top:8px;
+
+/* =========================================================
+   PROFILE NAME
+========================================================= */
+
+.profile-card h1 {
+    font-size: 34px;
+    margin-top: 15px;
+    color: #ffffff;
 }
 
-.profile-badges{
-    display:flex;
-    justify-content:center;
-    gap:12px;
-    flex-wrap:wrap;
-    margin-top:18px;
+.role {
+    color: #38bdf8;
+
+    font-size: 18px;
+
+    font-weight: 600;
+
+    margin-top: 8px;
 }
 
-.badge{
-    padding:8px 18px;
-    border-radius:50px;
-    font-size:14px;
-    font-weight:600;
+
+/* =========================================================
+   BADGES
+========================================================= */
+
+.profile-badges {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+
+    margin-top: 18px;
 }
 
-.badge.verified{
-    background:rgba(34,197,94,.15);
-    color:#4ade80;
+.badge {
+    padding: 8px 18px;
+
+    border-radius: 50px;
+
+    font-size: 14px;
+
+    font-weight: 600;
 }
 
-.badge.premium{
-    background:rgba(250,204,21,.15);
-    color:#facc15;
+.badge.verified {
+    background: rgba(34, 197, 94, 0.15);
+    color: #4ade80;
 }
 
-/* ==========================================
-   BUTTONS
-========================================== */
+.badge.premium {
+    background: rgba(250, 204, 21, 0.15);
+    color: #facc15;
+}
 
-.profile-actions{
-    display:flex;
-    justify-content:center;
-    gap:18px;
-    margin-top:30px;
+
+/* =========================================================
+   PROFILE BUTTONS
+========================================================= */
+
+.profile-actions {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 18px;
+
+    margin-top: 30px;
 }
 
 .edit-btn,
-.logout-btn{
-    padding:14px 30px;
-    border:none;
-    border-radius:12px;
-    cursor:pointer;
-    font-weight:600;
-    text-decoration:none;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:10px;
-    transition:.3s;
+.logout-btn {
+    padding: 14px 30px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    font-weight: 600;
+
+    text-decoration: none;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    transition: 0.3s;
 }
 
-.edit-btn{
-    background:#2563eb;
-    color:#fff;
+.edit-btn {
+    background: #2563eb;
+    color: #ffffff;
 }
 
-.edit-btn:hover{
-    background:#1d4ed8;
-    transform:translateY(-3px);
+.edit-btn:hover {
+    background: #1d4ed8;
+
+    transform: translateY(-3px);
 }
 
-.logout-btn{
-    background:#dc2626;
-    color:#fff;
+.logout-btn {
+    background: #dc2626;
+    color: #ffffff;
 }
 
-.logout-btn:hover{
-    background:#b91c1c;
-    transform:translateY(-3px);
-}
+.logout-btn:hover {
+    background: #b91c1c;
 
-/* ==========================================
-   ABOUT CARD
-========================================== */
-
-.about-card{
-    background:#111827;
-    border:1px solid rgba(255,255,255,.08);
-    border-radius:22px;
-    padding:30px;
-    box-shadow:0 15px 30px rgba(0,0,0,.2);
-    transition:.3s;
-}
-
-.about-card:hover{
-    transform:translateY(-5px);
-    border-color:#38bdf8;
-}
-
-.about-card h2{
-    display:flex;
-    align-items:center;
-    gap:12px;
-    font-size:26px;
-    margin-bottom:18px;
-}
-
-.about-card h2 i{
-    color:#38bdf8;
-}
-
-.about-card p{
-    color:#cbd5e1;
-    line-height:1.8;
-    font-size:15px;
+    transform: translateY(-3px);
 }
 
 
-/* ==========================================
-   INFORMATION CARD
-========================================== */
+/* =========================================================
+   PERSONAL INFORMATION
+========================================================= */
 
-.information-card{
-    background:#111827;
-    border-radius:22px;
-    padding:35px;
-    border:1px solid rgba(255,255,255,.08);
-    box-shadow:0 15px 30px rgba(0,0,0,.25);
+.information-card {
+    background: #111827;
+
+    border-radius: 22px;
+
+    padding: 35px;
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+
+    width: 100%;
 }
 
-.information-card h2{
-    display:flex;
-    align-items:center;
-    gap:12px;
-    font-size:28px;
-    margin-bottom:30px;
+.information-card h2 {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    font-size: 28px;
+
+    margin-bottom: 30px;
 }
 
-.information-card h2 i{
-    color:#38bdf8;
-}
-
-.info-grid{
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:22px;
-}
-
-.info-box{
-    background:#0f172a;
-    border:1px solid rgba(255,255,255,.06);
-    border-radius:18px;
-    padding:22px;
-    display:flex;
-    align-items:flex-start;
-    gap:18px;
-    transition:.3s;
-}
-
-.info-box:hover{
-    transform:translateY(-6px);
-    border-color:#38bdf8;
-    box-shadow:0 12px 25px rgba(56,189,248,.15);
-}
-
-.info-box i{
-    width:55px;
-    height:55px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    border-radius:14px;
-    background:#2563eb;
-    color:#fff;
-    font-size:22px;
-    flex-shrink:0;
-}
-
-.info-box h4{
-    color:#94a3b8;
-    margin-bottom:6px;
-    font-size:14px;
-}
-
-.info-box p{
-    color:#fff;
-    font-size:16px;
-    font-weight:500;
-    line-height:1.5;
+.information-card h2 i {
+    color: #38bdf8;
 }
 
 
-/* ==========================================
+/* =========================================================
+   INFO GRID
+========================================================= */
+
+.info-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 22px;
+}
+
+.info-box {
+    background: #0f172a;
+
+    border: 1px solid rgba(255, 255, 255, 0.06);
+
+    border-radius: 18px;
+
+    padding: 22px;
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 18px;
+
+    transition: 0.3s;
+
+    min-width: 0;
+}
+
+.info-box:hover {
+    transform: translateY(-6px);
+
+    border-color: #38bdf8;
+
+    box-shadow:
+        0 12px 25px rgba(56, 189, 248, 0.15);
+}
+
+.info-box > i {
+    width: 55px;
+    height: 55px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 14px;
+
+    background: #2563eb;
+
+    color: #ffffff;
+
+    font-size: 22px;
+
+    flex-shrink: 0;
+}
+
+.info-box h4 {
+    color: #94a3b8;
+
+    margin-bottom: 6px;
+
+    font-size: 14px;
+}
+
+.info-box p {
+    color: #ffffff;
+
+    font-size: 16px;
+
+    font-weight: 500;
+
+    line-height: 1.5;
+
+    word-break: break-word;
+}
+
+
+/* =========================================================
    PROFILE STATISTICS
-========================================== */
+========================================================= */
 
-.profile-stats{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-    gap:20px;
-    width:100%;
+.profile-stats {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(220px, 1fr));
+
+    gap: 20px;
+
+    width: 100%;
 }
 
-.profile-stat-card{
-    background:#111827;
-    border-radius:20px;
-    padding:28px 22px;
-    text-align:center;
-    border:1px solid rgba(255,255,255,.08);
-    transition:.35s;
-    position:relative;
-    overflow:hidden;
-     min-width:0;
+.profile-stat-card {
+    background: #111827;
+
+    border-radius: 20px;
+
+    padding: 28px 22px;
+
+    text-align: center;
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    transition: 0.35s;
+
+    position: relative;
+
+    overflow: hidden;
+
+    min-width: 0;
 }
 
-.profile-stat-card::before{
-    content:"";
-    position:absolute;
-    left:0;
-    top:0;
-    width:100%;
-    height:4px;
-    background:#38bdf8;
-    transform:scaleX(0);
-    transition:.35s;
+.profile-stat-card::before {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 100%;
+    height: 4px;
+
+    background: #38bdf8;
+
+    transform: scaleX(0);
+
+    transition: 0.35s;
 }
 
-.profile-stat-card:hover::before{
-    transform:scaleX(1);
+.profile-stat-card:hover::before {
+    transform: scaleX(1);
 }
 
-.profile-stat-card:hover{
-    transform:translateY(-8px);
-    border-color:#38bdf8;
-    box-shadow:0 15px 35px rgba(56,189,248,.18);
+.profile-stat-card:hover {
+    transform: translateY(-8px);
+
+    border-color: #38bdf8;
+
+    box-shadow:
+        0 15px 35px rgba(56, 189, 248, 0.18);
 }
 
-.profile-stat-card i{
-    font-size:30px;
-    color:#38bdf8;
-    margin-bottom:15px;
+.profile-stat-card i {
+    font-size: 30px;
+
+    color: #38bdf8;
+
+    margin-bottom: 15px;
 }
 
-.profile-stat-card h2{
-    font-size:30px;
-    margin-bottom:8px;
+.profile-stat-card h2 {
+    font-size: 30px;
+
+    margin-bottom: 8px;
 }
 
-.profile-stat-card p{
-    color:#94a3b8;
-    margin-bottom:10px;
+.profile-stat-card p {
+    color: #94a3b8;
+
+    margin-bottom: 10px;
 }
 
-.stat-extra{
-    display:inline-block;
-    padding:6px 12px;
-    background:rgba(56,189,248,.12);
-    color:#38bdf8;
-    border-radius:50px;
-    font-size:12px;
-    font-weight:600;
-}
+.stat-extra {
+    display: inline-block;
 
+    padding: 6px 12px;
 
-/* ==========================================
-   CARD ANIMATIONS
-========================================== */
+    background: rgba(56, 189, 248, 0.12);
 
-.profile-card,
-.about-card,
-.information-card,
-.profile-stat-card,
-.security-card{
-    transition:.35s;
-    width:100%;
-}
+    color: #38bdf8;
 
-.profile-card:hover,
-.about-card:hover,
-.information-card:hover,
-.security-card:hover{
-    box-shadow:0 18px 40px rgba(0,0,0,.35);
+    border-radius: 50px;
+
+    font-size: 12px;
+
+    font-weight: 600;
 }
 
 
-/* ==========================================
-   CUSTOM SCROLLBAR
-========================================== */
+/* =========================================================
+   PROFILE SETTINGS LINK
+========================================================= */
 
-::-webkit-scrollbar{
-    width:8px;
+.profile-settings-link {
+    width: 100%;
+
+    background: #111827;
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    transition: 0.3s;
 }
 
-::-webkit-scrollbar-track{
-    background:#0f172a;
+.profile-settings-link:hover {
+    border-color: #38bdf8;
+
+    box-shadow:
+        0 12px 30px rgba(56, 189, 248, 0.12);
+
+    transform: translateY(-3px);
 }
 
-::-webkit-scrollbar-thumb{
-    background:#2563eb;
-    border-radius:20px;
+.profile-settings-link a {
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    padding: 22px 25px;
+
+    color: #ffffff;
+
+    text-decoration: none;
 }
 
-::-webkit-scrollbar-thumb:hover{
-    background:#38bdf8;
-}
-/* ==========================================
-   SECURITY SECTION
-========================================== */
+.profile-settings-link > a > i:first-child {
+    width: 52px;
+    height: 52px;
 
-.security-card{
-    background:#111827;
-    border:1px solid rgba(255,255,255,.08);
-    border-radius:22px;
-    padding:30px;
-    box-shadow:0 15px 30px rgba(0,0,0,.25);
-}
+    display: flex;
 
-.security-card h2{
-    display:flex;
-    align-items:center;
-    gap:12px;
-    font-size:28px;
-    margin-bottom:30px;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 14px;
+
+    background: #2563eb;
+
+    color: #ffffff;
+
+    font-size: 21px;
+
+    flex-shrink: 0;
 }
 
-.security-card h2 i{
-    color:#38bdf8;
+.profile-settings-link div {
+    flex: 1;
 }
 
-.security-item{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:22px 0;
-    border-bottom:1px solid rgba(255,255,255,.08);
-    transition:.3s;
+.profile-settings-link h3 {
+    margin: 0 0 5px;
+
+    font-size: 18px;
+
+    color: #ffffff;
 }
 
-.security-item:last-child{
-    border-bottom:none;
+.profile-settings-link p {
+    margin: 0;
+
+    color: #94a3b8;
+
+    font-size: 14px;
 }
 
-.security-item:hover{
-    transform:translateX(8px);
+.profile-settings-link .arrow {
+    color: #38bdf8;
+
+    font-size: 18px;
+
+    transition: 0.3s;
 }
 
-.security-info{
-    display:flex;
-    align-items:center;
-    gap:18px;
+.profile-settings-link:hover .arrow {
+    transform: translateX(5px);
 }
 
-.security-info i{
-    width:55px;
-    height:55px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    background:#2563eb;
-    color:#fff;
-    border-radius:14px;
-    font-size:22px;
+
+/* =========================================================
+   EDIT OVERLAY
+========================================================= */
+
+.edit-overlay {
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.65);
+
+    display: flex;
+
+    justify-content: flex-end;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transition: 0.3s;
+
+    z-index: 9999;
 }
 
-.security-info h4{
-    font-size:18px;
-    margin-bottom:5px;
+.edit-overlay.active {
+    opacity: 1;
+
+    visibility: visible;
 }
 
-.security-info p{
-    color:#94a3b8;
-    font-size:14px;
-}
 
-.security-btn{
-    background:#2563eb;
-    color:#fff;
-    border:none;
-    padding:12px 26px;
-    border-radius:12px;
-    cursor:pointer;
-    text-decoration:none;
-    font-weight:600;
-    transition:.3s;
-}
-
-.security-btn:hover{
-    background:#1d4ed8;
-    transform:translateY(-2px);
-}
-
-/* ==========================================
+/* =========================================================
    EDIT PANEL
-========================================== */
+========================================================= */
 
-.edit-overlay{
-    position:fixed;
-    inset:0;
-    background:rgba(0,0,0,.6);
-    display:flex;
-    justify-content:flex-end;
-    opacity:0;
-    visibility:hidden;
-    transition:.3s;
-    z-index:9999;
+.edit-panel {
+    width: 450px;
+
+    max-width: 100%;
+
+    height: 100%;
+
+    background: #111827;
+
+    overflow-y: auto;
+
+    padding: 30px;
+
+    transform: translateX(100%);
+
+    transition: 0.35s;
+
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+
+    box-shadow: -15px 0 40px rgba(0, 0, 0, 0.35);
 }
 
-.edit-overlay.active{
-    opacity:1;
-    visibility:visible;
+.edit-overlay.active .edit-panel {
+    transform: translateX(0);
 }
 
-.edit-panel{
-    width:450px;
-    max-width:100%;
-    height:100%;
-    background:#111827;
-    overflow-y:auto;
-    padding:30px;
-    transform:translateX(100%);
-    transition:.35s;
-    border-left:1px solid rgba(255,255,255,.08);
-}
 
-.edit-overlay.active .edit-panel{
-    transform:translateX(0);
-}
-
-/* ==========================================
+/* =========================================================
    PANEL HEADER
-========================================== */
+========================================================= */
 
-.panel-header{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:30px;
+.panel-header {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 30px;
 }
 
-.panel-header h2{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    font-size:28px;
+.panel-header h2 {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    font-size: 28px;
 }
 
-.panel-header h2 i{
-    color:#38bdf8;
+.panel-header h2 i {
+    color: #38bdf8;
 }
 
-.close-panel{
-    width:42px;
-    height:42px;
-    border:none;
-    border-radius:50%;
-    background:#0f172a;
-    color:#fff;
-    cursor:pointer;
-    transition:.3s;
+.close-panel {
+    width: 42px;
+    height: 42px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: #0f172a;
+
+    color: #ffffff;
+
+    cursor: pointer;
+
+    transition: 0.3s;
 }
 
-.close-panel:hover{
-    background:#dc2626;
+.close-panel:hover {
+    background: #dc2626;
+
+    transform: rotate(90deg);
 }
 
-/* ==========================================
-   FORM
-========================================== */
 
-.edit-form{
-    display:flex;
-    flex-direction:column;
-    gap:20px;
+/* =========================================================
+   EDIT FORM
+========================================================= */
+
+.edit-form {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 20px;
 }
 
-.form-group{
-    display:flex;
-    flex-direction:column;
+.form-group {
+    display: flex;
+
+    flex-direction: column;
 }
 
-.form-group label{
-    margin-bottom:8px;
-    color:#94a3b8;
-    font-size:14px;
+.form-group label {
+    margin-bottom: 8px;
+
+    color: #94a3b8;
+
+    font-size: 14px;
 }
 
 .form-group input,
-.form-group textarea{
-    background:#0f172a;
-    color:#fff;
-    border:1px solid rgba(255,255,255,.08);
-    border-radius:12px;
-    padding:14px;
-    outline:none;
-    transition:.3s;
-    font-size:15px;
-    resize:none;
+.form-group textarea {
+    width: 100%;
+
+    background: #0f172a;
+
+    color: #ffffff;
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    border-radius: 12px;
+
+    padding: 14px;
+
+    outline: none;
+
+    transition: 0.3s;
+
+    font-size: 15px;
+
+    font-family: inherit;
+
+    resize: none;
 }
 
 .form-group input:focus,
-.form-group textarea:focus{
-    border-color:#38bdf8;
-    box-shadow:0 0 0 3px rgba(56,189,248,.15);
+.form-group textarea:focus {
+    border-color: #38bdf8;
+
+    box-shadow:
+        0 0 0 3px rgba(56, 189, 248, 0.15);
 }
 
-/* ==========================================
-   SAVE BUTTON
-========================================== */
-
-.save-btn{
-    background:#22c55e;
-    color:#fff;
-    border:none;
-    padding:14px 30px;
-    border-radius:12px;
-    cursor:pointer;
-    font-weight:600;
-    transition:.3s;
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #64748b;
 }
 
-.save-btn:hover{
-    background:#16a34a;
-    transform:translateY(-2px);
+
+/* =========================================================
+   PANEL BUTTONS
+========================================================= */
+
+.panel-actions {
+    display: flex;
+
+    gap: 12px;
+
+    margin-top: 10px;
 }
 
-/* ==========================================
+.save-btn,
+.cancel-btn {
+    flex: 1;
+
+    padding: 14px 20px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    font-weight: 600;
+
+    font-size: 14px;
+
+    transition: 0.3s;
+}
+
+.save-btn {
+    background: #22c55e;
+
+    color: #ffffff;
+}
+
+.save-btn:hover {
+    background: #16a34a;
+
+    transform: translateY(-2px);
+}
+
+.cancel-btn {
+    background: #374151;
+
+    color: #ffffff;
+}
+
+.cancel-btn:hover {
+    background: #4b5563;
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   SCROLLBAR
+========================================================= */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0f172a;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #2563eb;
+
+    border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #38bdf8;
+}
+
+
+/* =========================================================
    RESPONSIVE
-========================================== */
+========================================================= */
 
-@media(max-width:992px){
+@media (max-width: 992px) {
 
-    .profile-stats{
-        grid-template-columns:repeat(2,1fr);
+    .profile-stats {
+        grid-template-columns: repeat(2, 1fr);
     }
 
-    .info-grid{
-        grid-template-columns:1fr;
+    .info-grid {
+        grid-template-columns: 1fr;
     }
 
-    .edit-panel{
-        width:100%;
+    .edit-panel {
+        width: 100%;
     }
-
 }
 
-@media(max-width:768px){
 
-    .topbar{
-        flex-direction:column;
-        gap:20px;
-        align-items:flex-start;
+@media (max-width: 768px) {
+
+    .main-content {
+        margin-left: 250px;
+
+        width: calc(100% - 250px);
+
+        padding: 20px;
     }
 
-    .profile-actions{
-        flex-direction:column;
+    .topbar {
+        flex-direction: column;
+
+        gap: 20px;
+
+        align-items: flex-start;
+    }
+
+    .profile-actions {
+        flex-direction: column;
+
+        padding: 0 30px;
     }
 
     .edit-btn,
-    .logout-btn{
-        width:100%;
-        justify-content:center;
+    .logout-btn {
+        width: 100%;
+
+        justify-content: center;
     }
 
-    .profile-card h1{
-        font-size:28px;
+    .profile-card h1 {
+        font-size: 28px;
     }
-
 }
 
-@media(max-width:576px){
 
-  .profile-banner{
-    height:180px;
-    border-radius:25px 25px 0 0;
-    background:linear-gradient(135deg,#2563eb,#1d4ed8,#0f172a);
-}
+@media (max-width: 576px) {
 
-    .profile-image{
-        width:120px;
-        height:120px;
-        margin-top:-60px;
+    .main-content {
+        padding: 15px;
     }
 
-    .profile-image img{
-        width:120px;
-        height:120px;
+    .profile-banner {
+        height: 180px;
+
+        border-radius: 25px 25px 0 0;
     }
 
-    .profile-stats{
-        grid-template-columns:1fr;
+    .profile-image {
+        width: 120px;
+        height: 120px;
+
+        margin-top: -60px;
     }
 
+    .profile-image img {
+        width: 120px;
+        height: 120px;
+    }
 
+    .profile-stats {
+        grid-template-columns: 1fr;
+    }
 
     .information-card,
-    .about-card,
-    .security-card{
-        padding:20px;
+    .about-card {
+        padding: 20px;
     }
 
+    .info-box {
+        padding: 18px;
+    }
+
+    .panel-actions {
+        flex-direction: column;
+    }
 }

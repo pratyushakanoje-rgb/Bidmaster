@@ -102,31 +102,67 @@
                     <h3>Account Security</h3>
                 </div>
 
-             <form id="passwordForm">
+            <form id="passwordForm">
 
     <div class="input-group">
-        <label>Current Password</label>
-        <input type="password" id="currentPassword">
+
+        <label for="currentPassword">
+            Current Password
+        </label>
+
+        <input
+            type="password"
+            id="currentPassword"
+            required
+        >
+
     </div>
 
-    <div class="input-group">
-        <label>New Password</label>
-        <input type="password" id="newPassword">
-    </div>
 
     <div class="input-group">
-        <label>Confirm Password</label>
-        <input type="password" id="confirmPassword">
+
+        <label for="newPassword">
+            New Password
+        </label>
+
+        <input
+            type="password"
+            id="newPassword"
+            minlength="8"
+            required
+        >
+
     </div>
+
+
+    <div class="input-group">
+
+        <label for="confirmPassword">
+            Confirm Password
+        </label>
+
+        <input
+            type="password"
+            id="confirmPassword"
+            minlength="8"
+            required
+        >
+
+    </div>
+
 
     <p id="passwordMessage"></p>
 
-    <button class="save-btn" id="changePasswordBtn">
-    Change Password
-</button>
+
+    <button
+        type="submit"
+        class="save-btn"
+        id="changePasswordBtn"
+    >
+        Change Password
+    </button>
 
 </form>
-
 
 
             </div>
@@ -162,13 +198,10 @@
                 <strong>24 July 2026</strong>
             </div>
 
-            <div class="info-row">
-                <span>Browser</span>
-                <strong>Google Chrome</strong>
-            </div>
+
 
         </div>
-        <!-- Danger Zone -->
+<!-- Danger Zone -->
 
 <div class="danger-zone">
 
@@ -179,18 +212,26 @@
         </div>
 
         <div class="danger-text">
+
             <h3>Delete Account</h3>
+
             <p>
                 Permanently remove your BidMaster account, bids, wishlist,
                 and personal information. This action cannot be undone.
             </p>
+
         </div>
 
     </div>
 
-    <button class="delete-account-btn">
+    <button
+        type="button"
+        class="delete-account-btn"
+        id="deleteAccountBtn">
+
         <i class="fa-solid fa-trash"></i>
         Delete Account
+
     </button>
 
 </div>

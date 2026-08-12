@@ -8,7 +8,7 @@
     <ul>
 
         <!-- Dashboard -->
-        <li class="{{ 'active' if request.endpoint == 'bidder_dashboard' else '' }}">
+        <li class="{{ 'active' if request.endpoint == 'bidder_dash' else '' }}">
             <a href="{{ url_for('bidder_dashboard') }}">
                 <i class="fa-solid fa-house"></i>
                 <span>Dashboard</span>
@@ -37,7 +37,7 @@
         <!-- Watchlist -->
         <li class="{{ 'active' if request.endpoint == 'bidder_watchlist' else '' }}">
             <a href="{{ url_for('bidder_watchlist') }}">
-                <i class="fa-regular fa-heart"></i>
+                <i class="fa-solid fa-heart"></i>
                 <span>Watchlist</span>
             </a>
         </li>
@@ -71,12 +71,7 @@
 
 
         <!-- Settings -->
-        <li class="{{ 'active' if request.endpoint == 'bidder_settings' else '' }}">
-            <a href="{{ url_for('bidder_settings') }}">
-                <i class="fa-solid fa-gear"></i>
-                <span>Settings</span>
-            </a>
-        </li>
+
 
 
         <!-- Logout -->

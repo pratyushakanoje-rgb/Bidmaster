@@ -10,38 +10,52 @@
 
     <!-- Common Sidebar CSS -->
     <link rel="stylesheet"
-        href="{{ url_for('static', filename='css/bidder/sidebar.css') }}">
+          href="{{ url_for('static', filename='css/bidder/sidebar.css') }}">
 
     <!-- Browse Page CSS -->
     <link rel="stylesheet"
-        href="{{ url_for('static', filename='css/bidder/browse_auction.css') }}">
+          href="{{ url_for('static', filename='css/bidder/browse_auction.css') }}">
 
     <!-- Font Awesome -->
     <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 
 </head>
+
 
 <body>
 
 <div class="dashboard">
 
-    <!-- Common Sidebar -->
+    <!-- =====================================================
+         COMMON SIDEBAR
+    ====================================================== -->
+
     {% include "bidder/sidebar.html" %}
 
-    <!-- ================= MAIN CONTENT ================= -->
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
 
     <main class="main-content">
 
-        <!-- ================= TOPBAR ================= -->
+
+        <!-- =================================================
+             TOPBAR
+        ================================================== -->
 
         <header class="topbar">
 
-            <button id="menu-btn">
+            <button id="menu-btn" type="button">
                 <i class="fa-solid fa-bars"></i>
             </button>
 
+
             <h2>Browse Auctions</h2>
+
+
+            <!-- SEARCH -->
 
             <div class="search-box">
 
@@ -49,474 +63,604 @@
 
                 <input
                     type="text"
-                    placeholder="Search luxury auctions...">
+                    id="auction-search"
+                    placeholder="Search luxury auctions..."
+                    autocomplete="off">
 
             </div>
 
+
+            <!-- TOP ICONS -->
+
             <div class="top-icons">
 
-                <a href="{{ url_for('bidder_notifications') }}" class="top-icon">
-    <i class="fa-regular fa-bell"></i>
-</a>
+
+                <!-- NOTIFICATION -->
+
+                <a href="{{ url_for('bidder_notifications') }}"
+                   class="top-icon">
+
+                    <i class="fa-regular fa-bell"></i>
+
+                </a>
 
 
-               <a href="{{ url_for('bidder_profile') }}" class="profile-link">
+                <!-- PROFILE -->
 
-    <div class="profile">
+                <a href="{{ url_for('bidder_profile') }}"
+                   class="profile-link">
 
-        <img src="{{ url_for('static', filename='image/user.png') }}">
+                    <div class="profile">
 
-        <div>
-            <h4>Rashi Patil</h4>
-            <p>Bidder</p>
-        </div>
+                        <img
+                            src="{{ url_for('static', filename='image/user.png') }}"
+                            alt="Profile">
 
-              </div>
+                        <div>
 
-                 </a>
+                            <h4>
+                                {{ session.get('name', 'Bidder') }}
+                            </h4>
+
+                            <p>Bidder</p>
+
+                        </div>
+
+                    </div>
+
+                </a>
 
             </div>
 
         </header>
 
-        <!-- ================= STATISTICS ================= -->
+
+
+        <!-- =================================================
+             STATISTICS
+        ================================================== -->
 
         <section class="stats">
+
+
+            <!-- TOTAL AUCTIONS -->
 
             <div class="stat-card">
 
                 <h3>Total Auctions</h3>
 
-                <h1>248</h1>
+                <h1>{{ total_auctions }}</h1>
 
             </div>
+
+
+            <!-- LIVE AUCTIONS -->
 
             <div class="stat-card">
 
                 <h3>Live Auctions</h3>
 
-                <h1>96</h1>
+                <h1>{{ live_auctions }}</h1>
 
             </div>
+
+
+            <!-- ENDING TODAY -->
 
             <div class="stat-card">
 
                 <h3>Ending Today</h3>
 
-                <h1>14</h1>
+                <h1>{{ ending_today }}</h1>
 
             </div>
+
+
+            <!-- CATEGORIES -->
 
             <div class="stat-card">
 
                 <h3>Categories</h3>
 
-                <h1>12</h1>
+                <h1>{{ total_categories }}</h1>
 
             </div>
 
         </section>
 
-        <!-- ================= BROWSE LAYOUT ================= -->
+
+
+        <!-- =================================================
+             BROWSE LAYOUT
+        ================================================== -->
 
         <section class="browse-layout">
 
-            <!-- ================= FILTER PANEL ================= -->
+
+            <!-- =================================================
+                 FILTER PANEL
+            ================================================== -->
 
             <aside class="filter-panel">
 
+
                 <h2>Filters</h2>
+
+
+                <!-- CATEGORIES -->
 
                 <div class="filter-group">
 
                     <h3>Categories</h3>
 
-                    <label><input type="checkbox"> Luxury Watches</label>
 
-                    <label><input type="checkbox"> Classic Cars</label>
+                    <label>
+                        <input
+                            type="checkbox"
+                            value="Luxury Watch"
+                            class="category-filter">
 
-                    <label><input type="checkbox"> Fine Art</label>
+                        Luxury Watches
+                    </label>
 
-                    <label><input type="checkbox"> Jewelry</label>
 
-                    <label><input type="checkbox"> Sculptures</label>
+                    <label>
+                        <input
+                            type="checkbox"
+                            value="Classic Car"
+                            class="category-filter">
 
-                    <label><input type="checkbox"> Rare Coins</label>
+                        Classic Cars
+                    </label>
 
-                    <label><input type="checkbox"> Memorabilia</label>
 
-                    <label><input type="checkbox"> Real Estate</label>
+                    <label>
+                        <input
+                            type="checkbox"
+                            value="Fine Art"
+                            class="category-filter">
 
-                    <label><input type="checkbox"> Rare Books</label>
+                        Fine Art
+                    </label>
 
-                    <label><input type="checkbox"> Wine Collection</label>
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            value="Jewelry"
+                            class="category-filter">
+
+                        Jewelry
+                    </label>
+
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            value="Sculpture"
+                            class="category-filter">
+
+                        Sculptures
+                    </label>
+
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            value="Collectibles"
+                            class="category-filter">
+
+                        Rare Coins
+                    </label>
+
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            value="Memorabilia"
+                            class="category-filter">
+
+                        Memorabilia
+                    </label>
+
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            value="Real Estate"
+                            class="category-filter">
+
+                        Real Estate
+                    </label>
+
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            value="Rare Books"
+                            class="category-filter">
+
+                        Rare Books
+                    </label>
+
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            value="Wine"
+                            class="category-filter">
+
+                        Wine Collection
+                    </label>
 
                 </div>
+
+
+
+                <!-- STATUS -->
 
                 <div class="filter-group">
 
                     <h3>Status</h3>
 
-                    <label><input type="radio" name="status"> Live</label>
 
-                    <label><input type="radio" name="status"> Ending Soon</label>
+                    <label>
 
-                    <label><input type="radio" name="status"> Upcoming</label>
+                        <input
+                            type="radio"
+                            name="status"
+                            value="Live">
+
+                        Live
+
+                    </label>
+
+
+                    <label>
+
+                        <input
+                            type="radio"
+                            name="status"
+                            value="Ending Soon">
+
+                        Ending Soon
+
+                    </label>
+
+
+                    <label>
+
+                        <input
+                            type="radio"
+                            name="status"
+                            value="Upcoming">
+
+                        Upcoming
+
+                    </label>
 
                 </div>
+
+
+
+                <!-- SORT -->
 
                 <div class="filter-group">
 
                     <h3>Sort By</h3>
 
-                    <select>
+                    <select id="sort-select">
 
-                        <option>Newest</option>
+                        <option value="Newest">
+                            Newest
+                        </option>
 
-                        <option>Highest Bid</option>
+                        <option value="Highest Bid">
+                            Highest Bid
+                        </option>
 
-                        <option>Ending Soon</option>
+                        <option value="Ending Soon">
+                            Ending Soon
+                        </option>
 
-                        <option>Price Low to High</option>
+                        <option value="Price Low to High">
+                            Price Low to High
+                        </option>
 
-                        <option>Price High to Low</option>
+                        <option value="Price High to Low">
+                            Price High to Low
+                        </option>
 
                     </select>
 
                 </div>
 
+
+
+                <!-- PRICE -->
+
                 <div class="filter-group">
 
                     <h3>Price Range</h3>
 
-                    <input type="range">
+                    <input
+                        type="range"
+                        id="price-range"
+                        min="0"
+                        max="100000000"
+                        value="100000000"
+                        step="10000">
+
+                    <p id="price-value">
+                        Up to ₹1,00,00,000
+                    </p>
 
                 </div>
 
-                <button class="apply-btn">
+
+
+                <!-- APPLY -->
+
+                <button
+                    class="apply-btn"
+                    type="button">
+
                     Apply Filters
+
                 </button>
 
-                <button class="reset-btn">
+
+
+                <!-- RESET -->
+
+                <button
+                    class="reset-btn"
+                    type="button">
+
                     Reset
+
                 </button>
 
             </aside>
 
-            <!-- ================= AUCTION SECTION ================= -->
+
+
+            <!-- =================================================
+                 AUCTION SECTION
+            ================================================== -->
 
             <section class="auction-section">
 
-                <div class="auction-grid">
 
-                    <!-- ================= AUCTION CARDS ================= -->
-
-<!-- Card 1 -->
-
-<div class="auction-card"
-     data-id="1"
-     data-title="Rolex Daytona"
-     data-price="1250000"
-     data-image="{{ url_for('static', filename='image/rolex_daytona.png') }}">
-
-    <div class="card-image">
-
-        <img src="{{ url_for('static', filename='image/rolex_daytona.png') }}">
-
-        <button class="heart-btn">
-            <i class="fa-solid fa-heart"></i>
-        </button>
-
-    </div>
-
-    <h3>Rolex Daytona</h3>
-
-    <p class="category">Luxury Watch</p>
-
-    <h4>₹12,50,000</h4>
-
-    <p><i class="fa-regular fa-clock"></i>4h 10m Left</p>
-
-    <p><i class="fa-solid fa-gavel"></i>18 Bids</p>
-
-    <button>View Details</button>
-
-</div>
-                    <!---Card 2--->
-<div class="auction-card"
-     data-id="2"
-     data-title="Ferrari 488 GTB"
-     data-category="Classic Car"
-     data-price="₹2,85,00,000"
-     data-image="{{ url_for('static', filename='image/Ferrari 488 GTB Classic Car .png') }}">
-
-    <div class="card-image">
-        <img src="{{ url_for('static', filename='image/Ferrari 488 GTB Classic Car .png') }}">
-        <button class="heart-btn">
-            <i class="fa-solid fa-heart"></i>
-        </button>
-    </div>
-
-    <h3>Ferrari 488 GTB</h3>
-    <p class="category">Classic Car</p>
-    <h4>₹2,85,00,000</h4>
-    <p><i class="fa-regular fa-clock"></i> 9h Left</p>
-    <p><i class="fa-solid fa-gavel"></i> 36 Bids</p>
-    <button>View Details</button>
-</div>
-
-<!-- Card 3 -->
-
-<div class="auction-card"
-     data-id="3"
-     data-title="Diamond Ring"
-     data-category="Jewelry"
-     data-price="₹8,20,000"
-     data-image="{{ url_for('static', filename='image/diamond ring.png') }}">
-
-    <div class="card-image">
-        <img src="{{ url_for('static', filename='image/diamond ring.png') }}">
-        <button class="heart-btn">
-            <i class="fa-solid fa-heart"></i>
-        </button>
-    </div>
-
-    <h3>Diamond Ring</h3>
-    <p class="category">Jewelry</p>
-    <h4>₹8,20,000</h4>
-    <p><i class="fa-regular fa-clock"></i> 1 Day</p>
-    <p><i class="fa-solid fa-gavel"></i> 22 Bids</p>
-    <button>View Details</button>
-</div>
-
-<!-- Card 4 -->
-
-<div class="auction-card"
-     data-id="4"
-     data-title="Oil Painting"
-     data-category="Fine Art"
-     data-price="₹18,75,000"
-     data-image="{{ url_for('static', filename='image/Oil Painting Fine Art.png') }}">
-
-    <div class="card-image">
-        <img src="{{ url_for('static', filename='image/Oil Painting Fine Art.png') }}">
-        <button class="heart-btn">
-            <i class="fa-solid fa-heart"></i>
-        </button>
-    </div>
-
-    <h3>Oil Painting</h3>
-    <p class="category">Fine Art</p>
-    <h4>₹18,75,000</h4>
-    <p><i class="fa-regular fa-clock"></i> 2 Days</p>
-    <p><i class="fa-solid fa-gavel"></i> 41 Bids</p>
-    <button>View Details</button>
-</div>
-<!-- Card 5 -->
-
-<div class="auction-card"
-     data-id="5"
-     data-title="Bronze Sculpture"
-     data-category="Sculpture"
-     data-price="₹5,45,000"
-     data-image="{{ url_for('static', filename='image/Bronze Sculpture Sculpture.png') }}">
-
-    <div class="card-image">
-        <img src="{{ url_for('static', filename='image/Bronze Sculpture Sculpture.png') }}">
-        <button class="heart-btn">
-            <i class="fa-solid fa-heart"></i>
-        </button>
-    </div>
-
-    <h3>Bronze Sculpture</h3>
-    <p class="category">Sculpture</p>
-    <h4>₹5,45,000</h4>
-    <p><i class="fa-regular fa-clock"></i> 8h Left</p>
-    <p><i class="fa-solid fa-gavel"></i> 14 Bids</p>
-    <button>View Details</button>
-</div>
-
-<!-- Card 6 -->
-
-<div class="auction-card"
-     data-id="6"
-     data-title="Rare Gold Coins"
-     data-category="Collectibles"
-     data-price="₹9,75,000"
-     data-image="{{ url_for('static', filename='image/Rare Gold  Coins Collectibles.png') }}">
-
-    <div class="card-image">
-        <img src="{{ url_for('static', filename='image/Rare Gold  Coins Collectibles.png') }}">
-        <button class="heart-btn">
-            <i class="fa-solid fa-heart"></i>
-        </button>
-    </div>
-
-    <h3>Rare Gold Coins</h3>
-    <p class="category">Collectibles</p>
-    <h4>₹9,75,000</h4>
-    <p><i class="fa-regular fa-clock"></i> 14h Left</p>
-    <p><i class="fa-solid fa-gavel"></i> 29 Bids</p>
-    <button>View Details</button>
-</div>
-
-<!-- Card 7 -->
-
-<div class="auction-card"
-     data-id="7"
-     data-title="Stradivarius Violin"
-     data-category="Musical Instrument"
-     data-price="₹1,12,00,000"
-     data-image="{{ url_for('static', filename='image/Stradivarius Violin Musical Instrument.png') }}">
-
-    <div class="card-image">
-        <img src="{{ url_for('static', filename='image/Stradivarius Violin Musical Instrument.png') }}">
-        <button class="heart-btn">
-            <i class="fa-solid fa-heart"></i>
-        </button>
-    </div>
-
-    <h3>Stradivarius Violin</h3>
-    <p class="category">Musical Instrument</p>
-    <h4>₹1,12,00,000</h4>
-    <p><i class="fa-regular fa-clock"></i> 3 Days</p>
-    <p><i class="fa-solid fa-gavel"></i> 17 Bids</p>
-    <button>View Details</button>
-</div>
-
-<!-- Card 8 -->
+                <div class="auction-grid" id="auction-grid">
 
 
-<div class="auction-card"
-     data-id="8"
-     data-title="Vintage Wine Collection"
-     data-category="Wine"
-     data-price="₹15,80,000"
-     data-image="{{ url_for('static', filename='image/Vintage Wine Collection Wine.png') }}">
+                    <!-- =================================================
+                         DATABASE AUCTIONS
+                    ================================================== -->
 
-    <div class="card-image">
-        <img src="{{ url_for('static', filename='image/Vintage Wine Collection Wine.png') }}">
-        <button class="heart-btn">
-            <i class="fa-solid fa-heart"></i>
-        </button>
-    </div>
+                    {% for auction in auctions %}
 
-    <h3>Vintage Wine Collection</h3>
-    <p class="category">Wine</p>
-    <h4>₹15,80,000</h4>
-    <p><i class="fa-regular fa-clock"></i> 18h Left</p>
-    <p><i class="fa-solid fa-gavel"></i> 21 Bids</p>
-    <button>View Details</button>
-</div>
-<!-- Card 9 -->
 
-<div class="auction-card"
-     data-id="9"
-     data-title="Hermès Birkin"
-     data-category="Luxury Fashion"
-     data-price="₹21,40,000"
-     data-image="{{ url_for('static', filename='image/hermes_birkin_bag.png') }}">
+                    <div class="auction-card"
 
-    <div class="card-image">
-        <img src="{{ url_for('static', filename='image/hermes_birkin_bag.png') }}">
-        <button class="heart-btn">
-            <i class="fa-solid fa-heart"></i>
-        </button>
-    </div>
+                         data-id="{{ auction.auction_id }}"
 
-    <h3>Hermès Birkin</h3>
-    <p class="category">Luxury Fashion</p>
-    <h4>₹21,40,000</h4>
-    <p><i class="fa-regular fa-clock"></i> 2 Days</p>
-    <p><i class="fa-solid fa-gavel"></i> 33 Bids</p>
-    <button>View Details</button>
-</div>
+                         data-title="{{ auction.title|lower }}"
 
-<!-- Card 10 -->
+                         data-category="{{ auction.category|lower }}"
 
-<div class="auction-card"
-     data-id="10"
-     data-title="Luxury Penthouse"
-     data-category="Real Estate"
-     data-price="₹8,50,00,000"
-     data-image="{{ url_for('static', filename='image/Luxury Penthouse Real Estate.png') }}">
+                         data-price="{{ auction.starting_price or 0 }}"
 
-    <div class="card-image">
-        <img src="{{ url_for('static', filename='image/Luxury Penthouse Real Estate.png') }}">
-        <button class="heart-btn">
-            <i class="fa-solid fa-heart"></i>
-        </button>
-    </div>
+                         data-ending="{% if auction.ending_date %}{{ auction.ending_date.timestamp() }}{% else %}0{% endif %}"
 
-    <h3>Luxury Penthouse</h3>
-    <p class="category">Real Estate</p>
-    <h4>₹8,50,00,000</h4>
-    <p><i class="fa-regular fa-clock"></i> 6 Days</p>
-    <p><i class="fa-solid fa-gavel"></i> 12 Bids</p>
-    <button>View Details</button>
-</div>
+                         data-created="{% if auction.created_at %}{{ auction.created_at.timestamp() }}{% else %}0{% endif %}"
 
-<!-- Card 11 -->
+                         data-status="{{ auction.status|lower }}">
 
-<div class="auction-card"
-     data-id="11"
-     data-title="First Edition Book"
-     data-category="Rare Books"
-     data-price="₹3,40,000"
-     data-image="{{ url_for('static', filename='image/First Edition Book Rare Books.png') }}">
 
-    <div class="card-image">
-        <img src="{{ url_for('static', filename='image/First Edition Book Rare Books.png') }}">
-        <button class="heart-btn">
-            <i class="fa-solid fa-heart"></i>
-        </button>
-    </div>
+                        <!-- =================================================
+                             IMAGE
+                        ================================================== -->
 
-    <h3>First Edition Book</h3>
-    <p class="category">Rare Books</p>
-    <h4>₹3,40,000</h4>
-    <p><i class="fa-regular fa-clock"></i> 10h Left</p>
-    <p><i class="fa-solid fa-gavel"></i> 11 Bids</p>
-    <button>View Details</button>
-</div>
+                        <div class="card-image">
 
-<!-- Card 12 -->
 
-<div class="auction-card"
-     data-id="12"
-     data-title="Marble Greek Statue"
-     data-category="Antique"
-     data-price="₹11,60,000"
-     data-image="{{ url_for('static', filename='image/Marble Greek Statue Antique.png') }}">
+                            {% if auction.image_path %}
 
-    <div class="card-image">
-        <img src="{{ url_for('static', filename='image/Marble Greek Statue Antique.png') }}">
-        <button class="heart-btn">
-            <i class="fa-solid fa-heart"></i>
-        </button>
-    </div>
+                            <img
+                                src="{{ url_for('static', filename=auction.image_path) }}"
+                                alt="{{ auction.title }}">
 
-    <h3>Marble Greek Statue</h3>
-    <p class="category">Antique</p>
-    <h4>₹11,60,000</h4>
-    <p><i class="fa-regular fa-clock"></i> 30h Left</p>
-    <p><i class="fa-solid fa-gavel"></i> 19 Bids</p>
-    <button>View Details</button>
-</div>
-<!-- ================= END GRID ================= -->
+                            {% else %}
+
+                            <img
+                                src="{{ url_for('static', filename='image/default-auction.png') }}"
+                                alt="Auction">
+
+                            {% endif %}
+
+
+
+                            <!-- STATUS BADGE -->
+
+                            {% if auction.status|lower == "live" %}
+
+                            <span class="badge">
+                                LIVE
+                            </span>
+
+                            {% elif auction.status|lower == "upcoming" %}
+
+                            <span class="badge">
+                                UPCOMING
+                            </span>
+
+                            {% endif %}
+
+
+
+                            <!-- HEART -->
+
+                            <button
+                                class="heart-btn"
+                                type="button"
+                                aria-label="Add to watchlist">
+
+                                <i class="fa-solid fa-heart"></i>
+
+                            </button>
+
+                        </div>
+
+
+
+                        <!-- =================================================
+                             TITLE
+                        ================================================== -->
+
+                        <h3>
+                            {{ auction.title }}
+                        </h3>
+
+
+
+                        <!-- =================================================
+                             CATEGORY
+                        ================================================== -->
+
+                        <p class="category">
+
+                            {{ auction.category }}
+
+                        </p>
+
+
+
+                        <!-- =================================================
+                             PRICE
+                        ================================================== -->
+
+                        <h4>
+
+                            ₹{{ "{:,.0f}".format(
+                                auction.starting_price|float
+                            ) }}
+
+                        </h4>
+
+
+
+                        <!-- =================================================
+                             END DATE
+                        ================================================== -->
+
+                        <p>
+
+                            <i class="fa-regular fa-clock"></i>
+
+                            {% if auction.ending_date %}
+
+                                {{ auction.ending_date.strftime(
+                                    '%d %b %Y, %I:%M %p'
+                                ) }}
+
+                            {% else %}
+
+                                No ending date
+
+                            {% endif %}
+
+                        </p>
+
+
+
+                        <!-- =================================================
+                             BIDS
+                        ================================================== -->
+
+                        <p>
+
+                            <i class="fa-solid fa-gavel"></i>
+
+                            {{ auction.bids }} Bids
+
+                        </p>
+
+
+
+                        <!-- =================================================
+                             VIEW DETAILS
+                        ================================================== -->
+
+                        <a
+                            href="{{ url_for(
+                                'bidder_auction_details',
+                                auction_id=auction.auction_id
+                            ) }}"
+                            class="view-details-btn">
+
+                            View Details
+
+                        </a>
+
+
+                    </div>
+
+
+                    {% else %}
+
+
+                    <!-- =================================================
+                         NO AUCTIONS
+                    ================================================== -->
+
+                    <div class="no-auctions">
+
+                        <i class="fa-solid fa-box-open"></i>
+
+                        <h3>
+                            No Auctions Available
+                        </h3>
+
+                        <p>
+                            There are currently no auctions available.
+                        </p>
+
+                    </div>
+
+
+                    {% endfor %}
+
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
 
 </div>
 
-</section>
 
-</section>
 
-</main>
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
 
-</div>
+<script src="{{ url_for(
+    'static',
+    filename='js/bidder/browse_auction.js'
+) }}"></script>
 
-<script src="{{ url_for('static', filename='js/bidder/browse_auction.js') }}"></script>
-<script src="{{ url_for('static', filename='js/bidder/watchlist.js') }}"></script>
+
+<script src="{{ url_for(
+    'static',
+    filename='js/bidder/watchlist.js'
+) }}"></script>
+
+
 </body>
 
 </html>

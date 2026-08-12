@@ -1,20 +1,32 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
     <title>Login | BidMaster</title>
 
-    <link rel="stylesheet" href="../static/css/login.css">
+    <link rel="stylesheet"
+          href="../static/css/login.css">
 
     <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
 </head>
+
 
 <body>
 
+
     <!-- ================= NAVBAR ================= -->
-{% include "navbar.html" %}
+
+    {% include "navbar.html" %}
+
+
 
     <!-- ================= HERO ================= -->
 
@@ -40,25 +52,49 @@
 
     </section>
 
+
+
     <!-- ================= LOGIN PORTALS ================= -->
 
     <section class="portal-section">
 
-        <!-- ================= ADMIN ================= -->
+
+
+        <!-- ==================================================
+             ADMIN
+        =================================================== -->
 
         <div class="portal-card">
 
             <div class="portal-icon">
+
                 <i class="fa-solid fa-user-shield"></i>
+
             </div>
 
-            <h2>Admin Portal</h2>
+
+            <h2>
+                Admin Portal
+            </h2>
+
 
             <p>
                 Manage users, auctions and system settings.
             </p>
 
-            <form action="/login" method=post>
+
+
+            <form action="/login" method="POST">
+
+
+                <!-- IMPORTANT:
+                     Tell Flask this is ADMIN login -->
+
+                <input type="hidden"
+                       name="role"
+                       value="admin">
+
+
 
                 <input
                     type="text"
@@ -66,53 +102,95 @@
                     name="email"
                     required>
 
+
+
                 <input
                     type="password"
                     placeholder="Password"
                     name="password"
                     required>
 
+
+
                 <div class="options">
 
-                    <label>
-                        <input type="checkbox">
-                        Remember Me
-                    </label>
 
-                    <a href="/pass_Email">Forgot Password?</a>
+
+
+
+
+                    <a href="/pass_Email">
+                        Forgot Password?
+                    </a>
+
 
                 </div>
 
+
+
                 <!-- ADMIN BUTTON -->
-                <button type="submit" class="admin-btn">
+
+                <button type="submit"
+                        class="admin-btn">
+
                     Login
+
                     <i class="fa-solid fa-arrow-right"></i>
+
                 </button>
 
+
+
                 <p class="portal-footer">
+
                     <i class="fa-solid fa-lock"></i>
+
                     Restricted to authorized admins only
+
                 </p>
+
 
             </form>
 
         </div>
 
-        <!-- ================= SELLER ================= -->
+
+
+        <!-- ==================================================
+             SELLER
+        =================================================== -->
 
         <div class="portal-card">
 
             <div class="portal-icon">
+
                 <i class="fa-solid fa-store"></i>
+
             </div>
 
-            <h2>Seller Portal</h2>
+
+            <h2>
+                Seller Portal
+            </h2>
+
 
             <p>
                 Manage your auctions, products and bids.
             </p>
 
-            <form action="/login" method="post">
+
+
+            <form action="/login" method="POST">
+
+
+                <!-- IMPORTANT:
+                     Tell Flask this is SELLER login -->
+
+                <input type="hidden"
+                       name="role"
+                       value="Seller">
+
+
 
                 <input
                     type="text"
@@ -120,53 +198,97 @@
                     name="email"
                     required>
 
+
+
                 <input
                     type="password"
                     placeholder="Password"
                     name="password"
                     required>
 
+
+
                 <div class="options">
 
-                    <label>
-                        <input type="checkbox">
-                        Remember Me
-                    </label>
 
-                    <a href="../pass_Email">Forgot Password?</a>
+
+
+
+
+                    <a href="../pass_Email">
+                        Forgot Password?
+                    </a>
+
 
                 </div>
 
+
+
                 <!-- SELLER BUTTON -->
-                <button type="submit" class="seller-btn">
+
+                <button type="submit"
+                        class="seller-btn">
+
                     Login
+
                     <i class="fa-solid fa-arrow-right"></i>
+
                 </button>
 
+
+
                 <p class="portal-footer">
+
                     New to BidMaster?
-                    <a href="../register">Create Seller Account</a>
+
+                    <a href="../register">
+                        Create Seller Account
+                    </a>
+
                 </p>
+
 
             </form>
 
         </div>
 
-        <!-- ================= BIDDER ================= -->
+
+
+        <!-- ==================================================
+             BIDDER
+        =================================================== -->
 
         <div class="portal-card">
 
             <div class="portal-icon">
+
                 <i class="fa-solid fa-gavel"></i>
+
             </div>
 
-            <h2>Bidder Portal</h2>
+
+            <h2>
+                Bidder Portal
+            </h2>
+
 
             <p>
                 Login to participate in live auctions and manage your bids.
             </p>
 
-            <form action="/login" method="post" >
+
+
+            <form action="/login" method="POST">
+
+
+                <!-- IMPORTANT:
+                     Tell Flask this is BIDDER login -->
+
+                <input type="hidden"
+                       name="role"
+                       value="Bidder">
+
+
 
                 <input
                     type="text"
@@ -174,39 +296,65 @@
                     name="email"
                     required>
 
+
+
                 <input
                     type="password"
                     placeholder="Password"
                     name="password"
                     required>
 
+
+
                 <div class="options">
 
-                    <label>
-                        <input type="checkbox">
-                        Remember Me
-                    </label>
 
-                    <a href="/pass_Email">Forgot Password?</a>
+                 
+
+
+
+                    <a href="/pass_Email">
+                        Forgot Password?
+                    </a>
+
 
                 </div>
 
+
+
                 <!-- BIDDER BUTTON -->
-                <button type="submit" class="bidder-btn">
+
+                <button type="submit"
+                        class="bidder-btn">
+
                     Login
+
                     <i class="fa-solid fa-arrow-right"></i>
+
                 </button>
 
+
+
                 <p class="portal-footer">
+
                     New to BidMaster?
-                    <a href="/register">Register as Bidder</a>
+
+                    <a href="/register">
+                        Register as Bidder
+                    </a>
+
                 </p>
+
 
             </form>
 
         </div>
 
+
+
     </section>
 
+
 </body>
+
 </html>

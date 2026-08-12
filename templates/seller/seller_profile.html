@@ -1,221 +1,689 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
+
     <title>Profile - BidMaster</title>
 
-    <link rel="stylesheet" href="../../static/css/seller/seller_profile.css">
-      <link rel="stylesheet" href="../../static/css/seller/sidebar.css">
+    <!-- SELLER PROFILE CSS -->
+    <link rel="stylesheet"
+          href="../../static/css/seller/seller_profile.css">
 
-    <!-- FontAwesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- SIDEBAR CSS -->
+    <link rel="stylesheet"
+          href="../../static/css/seller/sidebar.css">
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
 </head>
+
+
 <body>
 
+
+<!-- =========================================================
+     MAIN CONTENT
+========================================================= -->
+
 <div class="main-content">
-{% include "seller/seller_sidebar.html" %}
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    {% include "seller/seller_sidebar.html" %}
 
 
 
+    <!-- =====================================================
+         PAGE TITLE
+    ====================================================== -->
 
-
-    <!-- 🔷 PAGE TITLE -->
     <div class="page-title">
 
         <h1>My Profile</h1>
-        <span>Manage your personal and business information</span>
+
+        <span>
+            Manage your personal information
+        </span>
+
     </div>
 
-    <!-- 🔷 PROFILE HEADER -->
+
+
+    <!-- =====================================================
+         PROFILE HEADER
+    ====================================================== -->
+
     <div class="profile-header">
 
+
+        <!-- PROFILE LEFT -->
+
         <div class="profile-left">
+
+
+            <!-- PROFILE AVATAR -->
+
             <div class="avatar">
+
                 <div class="profile-icon">
-                <i class="fas fa-user"></i>
 
+                    <i class="fas fa-user"></i>
 
-     </div>
+                </div>
 
             </div>
+
+
+
+            <!-- SELLER BASIC INFORMATION -->
 
             <div>
-                <h2>Aarav Traders <span class="verified"></span></h2>
-                <p>aaravtraders@example.com</p>
-                <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+
+                <h2>
+
+                    {{ seller.name }}
+
+                    {% if seller.status == "Verified" %}
+
+                        <span class="verified">✓</span>
+
+                    {% endif %}
+
+                </h2>
+
+
+                <p>
+                    {{ seller.email }}
+                </p>
+
+
+                <p>
+
+                    <i class="fas fa-phone"></i>
+
+                    {{ seller.mobile }}
+
+                </p>
+
             </div>
+
+
         </div>
-<button class="edit-btn" onclick="openEditModal()">
-    <i class="fas fa-pen"></i>
-    Edit Profile
-</button>
+
+
+
+        <!-- EDIT PROFILE BUTTON -->
+
+        <button
+            type="button"
+            class="edit-btn"
+            onclick="openEditModal()">
+
+            <i class="fas fa-pen"></i>
+
+            Edit Profile
+
+        </button>
+
 
     </div>
 
-    <!-- 🔷 CONTENT GRID -->
+
+
+    <!-- =====================================================
+         CONTENT GRID
+    ====================================================== -->
+
     <div class="content-grid">
 
-        <!-- 🔹 PERSONAL INFO -->
+
+        <!-- =================================================
+             PERSONAL INFORMATION
+        ================================================== -->
+
         <div class="card info-card">
-            <h3><i class="fas fa-user"></i> Personal Information</h3>
+
+
+            <h3>
+
+                <i class="fas fa-user"></i>
+
+                Personal Information
+
+            </h3>
+
+
+
+            <!-- FULL NAME -->
 
             <div class="info-row">
-                <span>Full Name</span>
-                <p>Aarav Sharma</p>
+
+                <span>
+                    Full Name
+                </span>
+
+                <p>
+                    {{ seller.name }}
+                </p>
+
             </div>
+
+
+
+            <!-- EMAIL -->
 
             <div class="info-row">
-                <span>Email Address</span>
-                <p>aaravtraders@example.com</p>
+
+                <span>
+                    Email Address
+                </span>
+
+                <p>
+                    {{ seller.email }}
+                </p>
+
             </div>
+
+
+
+            <!-- PHONE NUMBER -->
 
             <div class="info-row">
-                <span>Phone Number</span>
-                <p>+91 98765 43210</p>
+
+                <span>
+                    Phone Number
+                </span>
+
+                <p>
+                    {{ seller.mobile }}
+                </p>
+
             </div>
+
+
+
+            <!-- ADDRESS -->
 
             <div class="info-row">
-                <span>Address</span>
-                <p>123 Business Park, Mumbai, India</p>
+
+                <span>
+                    Address
+                </span>
+
+                <p>
+                    {{ seller.address }}
+                </p>
+
             </div>
 
-            <hr>
 
-            <div class="info-row">
-                <span>Business Name</span>
-                <p>Aarav Traders</p>
-            </div>
 
-            <div class="info-row">
-                <span>Business Type</span>
-                <p>Antiques & Collectibles</p>
-            </div>
+          
 
-            <div class="info-row">
-                <span>GST Number</span>
-                <p>27ABCDE1234F1Z5</p>
-            </div>
+
+
+            <!-- JOINING DATE -->
 
             <div class="info-row">
-                <span>Joining Date</span>
-                <p>15 March 2024</p>
+
+                <span>
+                    Joining Date
+                </span>
+
+                <p>
+                    {{ seller.created_at }}
+                </p>
+
             </div>
 
+
+
+            <!-- SELLER ID -->
+
             <div class="info-row">
-                <span>Seller ID</span>
-                <p>SELLER-2024-0156</p>
+
+                <span>
+                    Seller ID
+                </span>
+
+                <p>
+                    SELLER-{{ seller.id }}
+                </p>
+
             </div>
+
 
         </div>
 
-        <!-- 🔹 RIGHT SIDE -->
+
+
+        <!-- =================================================
+             RIGHT SECTION
+        ================================================== -->
+
         <div class="right-section">
 
-            <!-- BUSINESS STATS -->
+
+            <!-- =================================================
+                 BUSINESS OVERVIEW
+            ================================================== -->
+
             <div class="card stats-card">
-                <h3><i class="fas fa-briefcase"></i> Business Overview</h3>
+
+
+                <h3>
+
+                    <i class="fas fa-briefcase"></i>
+
+                    Business Overview
+
+                </h3>
+
+
 
                 <div class="stats-grid">
 
+
+                    <!-- AUCTIONS LISTED -->
+
                     <div class="stat-box">
+
                         <i class="fas fa-gavel"></i>
-                        <h2>23</h2>
-                        <p>Auctions Listed</p>
+
+                        <h2>
+                            23
+                        </h2>
+
+                        <p>
+                            Auctions Listed
+                        </p>
+
                     </div>
 
+
+
+                    <!-- ACTIVE AUCTIONS -->
+
                     <div class="stat-box">
+
                         <i class="fas fa-tag"></i>
-                        <h2>18</h2>
-                        <p>Active Auctions</p>
+
+                        <h2>
+                            18
+                        </h2>
+
+                        <p>
+                            Active Auctions
+                        </p>
+
                     </div>
 
+
+
+                    <!-- ITEMS SOLD -->
+
                     <div class="stat-box">
+
                         <i class="fas fa-shopping-cart"></i>
-                        <h2>152</h2>
-                        <p>Items Sold</p>
+
+                        <h2>
+                            152
+                        </h2>
+
+                        <p>
+                            Items Sold
+                        </p>
+
                     </div>
+
+
+
+                    <!-- SELLER RATING -->
 
                     <div class="stat-box">
+
                         <i class="fas fa-star"></i>
-                        <h2>4.8</h2>
-                        <p>Seller Rating</p>
+
+                        <h2>
+                            4.8
+                        </h2>
+
+                        <p>
+                            Seller Rating
+                        </p>
+
                     </div>
 
+
                 </div>
+
             </div>
 
-            <!-- VERIFIED -->
+
+
+            <!-- =================================================
+                 ACCOUNT STATUS
+            ================================================== -->
+
             <div class="card verified-card">
-                <i class="fas fa-shield-alt"></i>
-                <div>
-                    <h3>Verified Seller</h3>
-                    <p>Your account is verified. Thank you for being a trusted part of BidMaster.</p>
-                    <span>Verified on 15 March 2024</span>
-                </div>
+
+
+                {% if seller.status == "Verified" %}
+
+
+                    <!-- VERIFIED SELLER -->
+
+                    <i class="fas fa-shield-alt"></i>
+
+
+                    <div>
+
+                        <h3>
+                            Verified Seller
+                        </h3>
+
+
+                        <p>
+                            Your account is verified.
+                            Thank you for being a trusted
+                            part of BidMaster.
+                        </p>
+
+
+                        <span>
+                            Status: {{ seller.status }}
+                        </span>
+
+                    </div>
+
+
+                {% elif seller.status == "Pending" %}
+
+
+                    <!-- PENDING SELLER -->
+
+                    <i class="fas fa-clock"></i>
+
+
+                    <div>
+
+                        <h3>
+                            Verification Pending
+                        </h3>
+
+
+                        <p>
+                            Your seller account is currently
+                            waiting for admin approval.
+                        </p>
+
+
+                        <span>
+                            Status: {{ seller.status }}
+                        </span>
+
+                    </div>
+
+
+                {% elif seller.status == "Rejected" %}
+
+
+                    <!-- REJECTED SELLER -->
+
+                    <i class="fas fa-circle-xmark"></i>
+
+
+                    <div>
+
+                        <h3>
+                            Account Rejected
+                        </h3>
+
+
+                        <p>
+                            Your seller account has been
+                            rejected by the admin.
+                        </p>
+
+
+                        <span>
+                            Status: {{ seller.status }}
+                        </span>
+
+                    </div>
+
+
+                {% endif %}
+
+
             </div>
+
 
         </div>
 
+
     </div>
+
 
 </div>
 
 
-<!-- 🔥 EDIT PROFILE MODAL -->
-<div id="editModal" class="edit-modal">
 
-    <div class="edit-card">
+<!-- =========================================================
+     EDIT PROFILE MODAL
+========================================================= -->
 
-        <h2><i class="fas fa-user-edit"></i> Edit Profile</h2>
+<div id="editModal"
+     class="edit-modal">
+
+
+    <form
+        class="edit-card"
+        method="POST"
+        action="{{ url_for('seller_profile') }}">
+
+
+        <!-- =================================================
+             MODAL TITLE
+        ================================================== -->
+
+        <h2>
+
+            <i class="fas fa-user-edit"></i>
+
+            Edit Profile
+
+        </h2>
+
+
+
+        <!-- =================================================
+             FULL NAME
+        ================================================== -->
 
         <div class="form-group">
-            <label>Full Name</label>
-            <input type="text" value="Aarav Sharma">
+
+            <label>
+                Full Name
+            </label>
+
+            <input
+                type="text"
+                name="name"
+                value="{{ seller.name }}"
+                required>
+
         </div>
 
-        <div class="form-group">
-            <label>Email Address</label>
-            <input type="email" value="aaravtraders@example.com">
-        </div>
+
+
+        <!-- =================================================
+             EMAIL
+        ================================================== -->
 
         <div class="form-group">
-            <label>Phone Number</label>
-            <input type="text" value="+91 98765 43210">
+
+            <label>
+                Email Address
+            </label>
+
+            <input
+                type="email"
+                value="{{ seller.email }}"
+                readonly>
+
         </div>
 
-        <div class="form-group">
-            <label>Address</label>
-            <input type="text">
-        </div>
+
+
+        <!-- =================================================
+             PHONE NUMBER
+        ================================================== -->
 
         <div class="form-group">
-            <label>Business Name</label>
-            <input type="text">
+
+            <label>
+                Phone Number
+            </label>
+
+            <input
+                type="text"
+                name="mobile"
+                value="{{ seller.mobile }}"
+                required>
+
         </div>
 
+
+
+        <!-- =================================================
+             ADDRESS
+        ================================================== -->
+
         <div class="form-group">
-            <label>Business Type</label>
-            <input type="text">
+
+            <label>
+                Address
+            </label>
+
+            <input
+                type="text"
+                name="address"
+                value="{{ seller.address }}"
+                placeholder="Enter your address"
+                required>
+
         </div>
+
+
+
+        <!-- =================================================
+             FORM ACTIONS
+        ================================================== -->
 
         <div class="form-actions">
-            <button class="save-btn">Save Changes</button>
-            <a href="#" class="cancel-btn" onclick="closeEditModal()">Cancel</a>
+
+
+            <!-- SAVE BUTTON -->
+
+            <button
+                type="submit"
+                class="save-btn">
+
+                Save Changes
+
+            </button>
+
+
+
+            <!-- CANCEL BUTTON -->
+
+            <a
+                href="#"
+                class="cancel-btn"
+                onclick="closeEditModal(); return false;">
+
+                Cancel
+
+            </a>
+
+
         </div>
 
-    </div>
+
+    </form>
+
 
 </div>
 
+
+
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+
 <script>
+
+
+/* =========================================================
+   OPEN EDIT PROFILE MODAL
+========================================================= */
+
 function openEditModal() {
-    document.getElementById("editModal").classList.add("active");
+
+    document
+        .getElementById("editModal")
+        .classList
+        .add("active");
+
 }
+
+
+
+/* =========================================================
+   CLOSE EDIT PROFILE MODAL
+========================================================= */
 
 function closeEditModal() {
-    document.getElementById("editModal").classList.remove("active");
+
+    document
+        .getElementById("editModal")
+        .classList
+        .remove("active");
+
 }
+
+
+
+/* =========================================================
+   CLOSE MODAL WHEN CLICKING OUTSIDE
+========================================================= */
+
+document
+    .getElementById("editModal")
+    .addEventListener("click", function(event) {
+
+        if (event.target === this) {
+
+            closeEditModal();
+
+        }
+
+    });
+
+
 </script>
 
+
 </body>
+
 </html>
