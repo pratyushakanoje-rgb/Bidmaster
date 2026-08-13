@@ -73,30 +73,7 @@
                 </a>
 
 
-                <!-- PROFILE -->
-
-                <a href="{{ url_for('bidder_profile') }}"
-                   class="profile-link">
-
-                    <div class="profile">
-
-                        <img
-                            src="{{ url_for('static', filename='image/user.png') }}"
-                            alt="Profile">
-
-                        <div>
-
-                            <h4>
-                                {{ session.get('name', 'Bidder') }}
-                            </h4>
-
-                            <p>Bidder</p>
-
-                        </div>
-
-                    </div>
-
-                </a>
+               
 
             </div>
 
@@ -382,7 +359,6 @@
 
                     {% for auction in auctions %}
 
-
                     <div class="auction-card"
 
                          data-id="{{ auction.auction_id }}"
@@ -392,6 +368,8 @@
                          data-category="{{ auction.category|lower }}"
 
                          data-price="{{ auction.starting_price or 0 }}"
+
+                         data-image="{{ auction.image_path or 'image/default-auction.png' }}"
 
                          data-ending="{% if auction.ending_date %}{{ auction.ending_date.timestamp() }}{% else %}0{% endif %}"
 

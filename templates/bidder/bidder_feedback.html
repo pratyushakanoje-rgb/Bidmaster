@@ -6,27 +6,29 @@
     <title>BidMaster | Community Feedback</title>
 
     <!-- Main Sidebar CSS -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/bidder/sidebar.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/bidder/sidebar.css') }}">
 
     <!-- Feedback CSS -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/bidder/bidder_feedback.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/bidder/bidder_feedback.css') }}">
 
     <!-- Font Awesome -->
     <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 </head>
 
 <body>
 
 <div class="dashboard">
 
-    <!-- Include Sidebar -->
+    <!-- Sidebar -->
     {% include 'bidder/sidebar.html' %}
 
     <!-- Main Content -->
     <main class="main-content">
 
-        <!-- Topbar -->
+        <!-- ================= TOPBAR ================= -->
         <div class="topbar">
 
             <div class="page-title">
@@ -34,25 +36,26 @@
                 <p>Discover reviews from bidders across BidMaster.</p>
             </div>
 
-            <button class="write-btn">
+            <button class="write-btn"
+                    onclick="document.querySelector('.review-form').scrollIntoView({behavior:'smooth'})">
                 <i class="fa-solid fa-star"></i>
                 Write Review
             </button>
 
         </div>
 
-        <!-- Rating Summary -->
+        <!-- ================= SUMMARY ================= -->
         <section class="summary-section">
 
             <div class="summary-card big">
 
-                <h2>4.8</h2>
+                <h2>{{ average_rating }}</h2>
 
                 <div class="stars">
                     ★★★★★
                 </div>
 
-                <p>Based on 1,284 Reviews</p>
+                <p>Based on {{ total_reviews }} Reviews</p>
 
             </div>
 
@@ -60,7 +63,7 @@
 
                 <span>Average Rating</span>
 
-                <h3>4.8 / 5</h3>
+                <h3>{{ average_rating }} / 5</h3>
 
             </div>
 
@@ -68,7 +71,7 @@
 
                 <span>Total Reviews</span>
 
-                <h3>1,284</h3>
+                <h3>{{ total_reviews }}</h3>
 
             </div>
 
@@ -76,59 +79,57 @@
 
                 <span>Seller Satisfaction</span>
 
-                <h3>96%</h3>
+                <h3>{{ positive_feedback }}%</h3>
 
             </div>
 
         </section>
 
-        <!-- Review Form -->
+        <!-- ================= REVIEW FORM ================= -->
         <section class="review-form">
 
             <div class="section-header">
                 <h2>Write Your Review</h2>
             </div>
 
-            <form>
+            <form method="POST" action="{{ url_for('bidder_feedback') }}">
 
                 <!-- Rating -->
                 <div class="form-group">
 
                     <label>Your Rating</label>
 
-                    <div class="rating-stars">
-
+                    <div class="rating-stars" id="ratingStars">
                         <i class="fa-solid fa-star" data-rate="1"></i>
                         <i class="fa-solid fa-star" data-rate="2"></i>
                         <i class="fa-solid fa-star" data-rate="3"></i>
                         <i class="fa-solid fa-star" data-rate="4"></i>
                         <i class="fa-solid fa-star" data-rate="5"></i>
-
                     </div>
+
+                    <input type="hidden"
+                           name="rating"
+                           id="selectedRating"
+                           required>
 
                 </div>
 
-                <!-- Review Type -->
-
+                <!-- Auction Dropdown -->
                 <div class="form-row">
-
-
 
                     <div class="form-group">
 
                         <label id="targetLabel">Select Item</label>
 
-                        <select>
+                        <select name="auction_id" required>
 
-                            <option>Select...</option>
+                            <option value="">Select an auction...</option>
 
-                            <option>Platinum Ring</option>
-
-                            <option>Vintage Painting</option>
-
-                            <option>The Statue of Bridge</option>
-
-                            <option>Vintage Camera</option>
+                            {% for auction in auctions %}
+                                <option value="{{ auction[0] }}">
+                                    {{ auction[1] }}
+                                </option>
+                            {% endfor %}
 
                         </select>
 
@@ -136,34 +137,33 @@
 
                 </div>
 
+                <!-- Review Text -->
                 <div class="form-group">
 
                     <label>Your Review</label>
 
-                    <textarea
-                        maxlength="500"
-                        placeholder="Share your experience with the community..."></textarea>
+                    <textarea name="review_text"
+                              id="reviewText"
+                              maxlength="500"
+                              required
+                              placeholder="Share your experience with the community..."></textarea>
 
-                    <span class="char-count">
+                    <span class="char-count" id="charCount">
                         0 / 500
                     </span>
 
                 </div>
 
                 <button type="submit" class="submit-review">
-
                     <i class="fa-solid fa-paper-plane"></i>
-
                     Submit Review
-
                 </button>
 
             </form>
 
         </section>
 
-        <!-- Rating Breakdown -->
-
+        <!-- ================= RATING BREAKDOWN ================= -->
         <section class="breakdown">
 
             <div class="section-header">
@@ -171,202 +171,119 @@
             </div>
 
             <div class="progress-item">
+    <span>★★★★★</span>
+    <div class="progress-bar">
+        <div class="progress-fill" id="bar5"></div>
+    </div>
+    <span id="percent5">0%</span>
+</div>
 
-                <span>★★★★★</span>
+<div class="progress-item">
+    <span>★★★★☆</span>
+    <div class="progress-bar">
+        <div class="progress-fill" id="bar4"></div>
+    </div>
+    <span id="percent4">0%</span>
+</div>
 
-                <div class="progress-bar">
+<div class="progress-item">
+    <span>★★★☆☆</span>
+    <div class="progress-bar">
+        <div class="progress-fill" id="bar3"></div>
+    </div>
+    <span id="percent3">0%</span>
+</div>
 
-                    <div class="progress-fill fill-90"></div>
+<div class="progress-item">
+    <span>★★☆☆☆</span>
+    <div class="progress-bar">
+        <div class="progress-fill" id="bar2"></div>
+    </div>
+    <span id="percent2">0%</span>
+</div>
 
-                </div>
-
-                <span>78%</span>
-
-            </div>
-
-            <div class="progress-item">
-
-                <span>★★★★☆</span>
-
-                <div class="progress-bar">
-
-                    <div class="progress-fill fill-65"></div>
-
-                </div>
-
-                <span>14%</span>
-
-            </div>
-
-            <div class="progress-item">
-
-                <span>★★★☆☆</span>
-
-                <div class="progress-bar">
-
-                    <div class="progress-fill fill-40"></div>
-
-                </div>
-
-                <span>5%</span>
-
-            </div>
-
-            <div class="progress-item">
-
-                <span>★★☆☆☆</span>
-
-                <div class="progress-bar">
-
-                    <div class="progress-fill fill-20"></div>
-
-                </div>
-
-                <span>2%</span>
-
-            </div>
-
-            <div class="progress-item">
-
-                <span>★☆☆☆☆</span>
-
-                <div class="progress-bar">
-
-                    <div class="progress-fill fill-10"></div>
-
-                </div>
-
-                <span>1%</span>
-
-            </div>
+<div class="progress-item">
+    <span>★☆☆☆☆</span>
+    <div class="progress-bar">
+        <div class="progress-fill" id="bar1"></div>
+    </div>
+    <span id="percent1">0%</span>
+</div>
 
         </section>
 
-        <!-- Filters -->
+       <!-- Filters -->
 
         <section class="review-filters">
 
-            <button class="active">All</button>
+    <button class="active" data-filter="all">All</button>
+    <button data-filter="5">★★★★★</button>
+    <button data-filter="4">★★★★☆</button>
+    <button data-filter="3">★★★☆☆</button>
+    <button data-filter="2">★★☆☆☆</button>
+    <button data-filter="1">★☆☆☆☆</button>
 
-            <button>Products</button>
+</section>
 
-            <button>Sellers</button>
-
-            <button>Platform</button>
-
-            <button>★★★★★</button>
-
-            <button>★★★★☆</button>
-
-        </section>
-
-        <!-- Reviews -->
-
+        <!-- ================= COMMUNITY REVIEWS ================= -->
         <section class="reviews-section">
 
             <div class="section-header">
-
                 <h2>Community Reviews</h2>
-
             </div>
 
-            <!-- Review Card -->
+            {% if reviews %}
 
-            <div class="review-card">
+                {% for review in reviews %}
 
-                <div class="review-top">
+                <div class="review-card" data-rating="{{ review[2] }}">
 
-                    <div class="review-user">
+                    <div class="review-top">
 
-                        <img src="{{ url_for('static', filename='images/default-profile.png') }}" alt="">
+                        <div class="review-user">
 
-                        <div>
+                            <div class="review-avatar">
+                                <i class="fa-solid fa-user"></i>
+                            </div>
 
-                            <h3>Rashi Patil</h3>
+                            <div>
+                                <h3>{{ review[0] }}</h3>
+                                <span>Verified Bidder</span>
+                            </div>
 
-                            <span>Verified Bidder</span>
+                        </div>
 
+                        <div class="review-rating">
+                            {{ "★" * review[2] }}{{ "☆" * (5 - review[2]) }}
                         </div>
 
                     </div>
 
-                    <div class="review-rating">
+                    <p class="review-text">
+                        {{ review[3] }}
+                    </p>
 
-                        ★★★★★
+                    <div class="review-footer">
 
-                    </div>
+                        <span>Auction : {{ review[1] }}</span>
 
-                </div>
-
-                <p class="review-text">
-
-                    Amazing experience. The seller was genuine and the
-                    product quality exceeded my expectations.
-
-                </p>
-
-                <div class="review-footer">
-
-                    <span>Product : Wireless Earbuds</span>
-
-                    <button>
-
-                        Helpful (12)
-
-                    </button>
-
-                </div>
-
-            </div>
-
-            <!-- Review Card -->
-
-            <div class="review-card">
-
-                <div class="review-top">
-
-                    <div class="review-user">
-
-                        <img src="{{ url_for('static', filename='images/default-profile.png') }}" alt="">
-
-                        <div>
-
-                            <h3>Rahul Sharma</h3>
-
-                            <span>Verified Bidder</span>
-
-                        </div>
-
-                    </div>
-
-                    <div class="review-rating">
-
-                        ★★★★☆
+                        <small style="color:#94a3b8;">
+                            {{ review[4] }}
+                        </small>
 
                     </div>
 
                 </div>
 
-                <p class="review-text">
+                {% endfor %}
 
-                    Smooth bidding experience and secure payment process.
-                    Highly recommended.
+            {% else %}
 
-                </p>
-
-                <div class="review-footer">
-
-                    <span>Seller : TechZone</span>
-
-                    <button>
-
-                        Helpful (8)
-
-                    </button>
-
+                <div class="review-card">
+                    <p>No community reviews yet.</p>
                 </div>
 
-            </div>
+            {% endif %}
 
         </section>
 
@@ -374,8 +291,11 @@
 
 </div>
 
+<!-- ================= JAVASCRIPT ================= -->
+
 <!-- JS -->
 <script src="{{ url_for('static', filename='js/bidder/bidder_feedback.js') }}"></script>
+
 
 </body>
 </html>

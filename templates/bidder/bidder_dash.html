@@ -39,36 +39,33 @@
                 <i class="fa-solid fa-bars"></i>
             </button>
 
-            <div class="search-box">
-
-                <i class="fa-solid fa-magnifying-glass"></i>
-
-                <input
-                    type="text"
-                    placeholder="Search auctions, categories...">
-
+           <div class="live-datetime">
+                <i class="fa-regular fa-clock"></i>
+                <span id="dashboardClock">Loading...</span>
             </div>
 
             <div class="top-icons">
 
-<a href="{{ url_for('bidder_notifications') }}" class="top-icon">
-    <i class="fa-regular fa-bell"></i>
-</a>
+                <a href="{{ url_for('bidder_notifications') }}" class="top-icon">
+                    <i class="fa-regular fa-bell"></i>
+                </a>
 
-               <a href="{{ url_for('bidder_profile') }}" class="profile-link">
+                <a href="{{ url_for('bidder_profile') }}" class="profile-link">
 
-    <div class="profile">
+                    <div class="profile">
 
-        <img src="{{ url_for('static', filename='image/user.png') }}">
+                        <img
+                            src="{{ url_for('static', filename=profile_pic if profile_pic else 'image/user.png') }}"
+                            alt="Profile">
 
-        <div>
-            <h4>Rashi Patil</h4>
-            <p>Bidder</p>
-        </div>
+                        <div>
+                            <h4>{{ bidder_name }}</h4>
+                            <p>Bidder</p>
+                        </div>
 
-              </div>
+                    </div>
 
-                 </a>
+                </a>
 
             </div>
 
@@ -93,8 +90,6 @@
             </div>
 
             <div class="welcome-image">
-
-
             </div>
 
         </section>
@@ -109,13 +104,11 @@
 
                     <h3>Active Bids</h3>
 
-                    <h1>07</h1>
+                    <h1>{{ active_bids }}</h1>
 
                     <p>Currently participating</p>
 
                 </div>
-
-
 
             </div>
 
@@ -125,12 +118,11 @@
 
                     <h3>Won Auctions</h3>
 
-                    <h1>03</h1>
+                    <h1>{{ won_auctions }}</h1>
 
                     <p>Total wins</p>
 
                 </div>
-
 
             </div>
 
@@ -140,12 +132,11 @@
 
                     <h3>Total Bids</h3>
 
-                    <h1>24</h1>
+                    <h1>{{ total_bids }}</h1>
 
                     <p>Bids placed</p>
 
                 </div>
-
 
             </div>
 
@@ -153,14 +144,13 @@
 
                 <div>
 
-                    <h3>Wallet</h3>
+                    <h3>User Status</h3>
 
-                    <h1>₹12,450</h1>
+                    <h1>Verified</h1>
 
-                    <p>Available Balance</p>
+                    <p>Approved by Admin</p>
 
                 </div>
-
 
             </div>
 
@@ -176,7 +166,10 @@
 
                     <h2>Active Bids</h2>
 
-<a href="#" class="view-all">View All</a>
+                    <a href="{{ url_for('bidder_mybids') }}" class="view-all">
+                        View All
+                    </a>
+
                 </div>
 
                 <table>
@@ -191,71 +184,50 @@
 
                         <th>Time Left</th>
 
-                        <th></th>
-
                     </tr>
 
-                    <tr>
+                    {% if active_bid_list %}
 
-                        <td>Vintage Camera</td>
+                        {% for bid in active_bid_list %}
 
-                        <td>₹1,89,000</td>
+                        <tr>
 
-                        <td>₹1,45,000</td>
+                            <td>{{ bid.title }}</td>
 
-                        <td class="danger">2h 15m</td>
+                            <td>
+                                ₹{{ "{:,.0f}".format(bid.current_bid) }}
+                            </td>
 
-                        <td><button>Bid Now</button></td>
+                            <td>
+                                ₹{{ "{:,.0f}".format(bid.your_bid) }}
+                            </td>
 
-                    </tr>
+                            <td
+                                class="{% if bid.time_left == 'Ended' %}danger{% endif %}">
 
-                    <tr>
+                                {{ bid.time_left }}
 
-                        <td>Platinum Ring</td>
+                            </td>
 
-                        <td>₹82,000</td>
+                        </tr>
 
-                        <td>₹81,000</td>
+                        {% endfor %}
 
-                        <td>5h 30m</td>
+                    {% else %}
 
-                        <td><button>Bid Now</button></td>
+                        <tr>
+                            <td colspan="4" style="text-align:center;">
+                                No active bids found.
+                            </td>
+                        </tr>
 
-                    </tr>
-
-                    <tr>
-
-                        <td>Vintage Painting</td>
-
-                        <td>₹2,00,000</td>
-
-                        <td>₹1,24,000</td>
-
-                        <td>1 Day</td>
-
-                        <td><button>Bid Now</button></td>
-
-                    </tr>
-
-                    <tr>
-
-                        <td>The Statue of Bridge</td>
-
-                        <td>₹92,000</td>
-
-                        <td>₹91,500</td>
-
-                        <td>6h</td>
-
-                        <td><button>Bid Now</button></td>
-
-                    </tr>
+                    {% endif %}
 
                 </table>
 
             </div>
 
-            <!-- Recent Activity -->
+            <!-- ================= RECENT ACTIVITY ================= -->
 
             <div class="activity">
 
@@ -265,137 +237,97 @@
 
                 </div>
 
-                <div class="activity-card">
+                {% if recent_activities %}
 
-                    <i class="fa-solid fa-trophy"></i>
+                    {% for activity in recent_activities %}
 
-                    <div>
+                    <div class="activity-card">
 
-                        <h4>You won Wireless Earbuds</h4>
+                        {% if activity.type == 'bid_accepted' %}
 
-                        <span>2 Hours Ago</span>
+                            <i class="fa-solid fa-trophy"></i>
 
-                    </div>
+                        {% elif activity.type == 'bid_rejected' %}
 
-                </div>
+                            <i class="fa-solid fa-gavel"></i>
 
-                <div class="activity-card">
+                        {% else %}
 
-                    <i class="fa-solid fa-gavel"></i>
+                            <i class="fa-solid fa-bell"></i>
 
-                    <div>
+                        {% endif %}
 
-                        <h4>Your bid was outbid</h4>
+                        <div>
 
-                        <span>5 Minutes Ago</span>
+                            <h4>{{ activity.message }}</h4>
 
-                    </div>
+                            <span>{{ activity.created_at }}</span>
 
-                </div>
-
-                <div class="activity-card">
-
-                    <i class="fa-solid fa-wallet"></i>
-
-                    <div>
-
-                        <h4>Wallet credited ₹5000</h4>
-
-                        <span>Today</span>
+                        </div>
 
                     </div>
 
-                </div>
+                    {% endfor %}
 
-                <div class="activity-card">
+                {% else %}
 
-                    <i class="fa-solid fa-check"></i>
+                    <div class="activity-card">
 
-                    <div>
+                        <i class="fa-solid fa-bell"></i>
 
-                        <h4>Payment Successful</h4>
+                        <div>
 
-                        <span>Yesterday</span>
+                            <h4>No recent activity found</h4>
+
+                            <span>Start bidding to see updates here</span>
+
+                        </div>
 
                     </div>
 
-                </div>
+                {% endif %}
 
             </div>
 
         </section>
-
-        <!-- ================= RECOMMENDED ================= -->
-
-        <section class="recommended">
-
-            <div class="section-header">
-
-                <h2>Recommended Auctions</h2>
-
-<a href="#" class="view-all">View All</a>
-
-            </div>
-
-            <div class="recommend-grid">
-
-                <div class="recommend-card">
-
-                    <img src="{{ url_for('static', filename='image/luxurywatch.png') }}">
-
-                    <h3>Luxury Watch</h3>
-
-                    <h4>₹1,21,000</h4>
-
-                    <button>Bid Now</button>
-
-                </div>
-
-                <div class="recommend-card">
-
-                    <img src="{{ url_for('static', filename='image/vintage_clock.png') }}">
-
-                    <h3>Vintage Clock</h3>
-
-                    <h4>₹1,20,000</h4>
-
-                    <button>Bid Now</button>
-
-                </div>
-
-                <div class="recommend-card">
-
-                    <img src="{{ url_for('static', filename='image/vintage_painting.png') }}">
-
-                    <h3>Vintage Painting</h3>
-
-                    <h4>₹13,23,000</h4>
-
-                    <button>Bid Now</button>
-
-                </div>
-
-                <div class="recommend-card">
-
-                    <img src="{{ url_for('static', filename='image/bmwimage.png') }}">
-
-                    <h3>BMW M4</h3>
-
-                    <h4>₹48,00,000</h4>
-
-                    <button>Bid Now</button>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
 
     </main>
 
 </div>
+
+<script>
+// ===============================
+// Live Date & Time
+// ===============================
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    function updateDashboardClock() {
+
+        const now = new Date();
+
+        const date = now.toLocaleDateString("en-GB");
+
+        const time = now.toLocaleTimeString("en-IN", {
+            hour: "numeric",
+            minute: "2-digit",
+            second: "2-digit",
+            hour12: true
+        });
+
+        const clock = document.getElementById("dashboardClock");
+
+        if (clock) {
+            clock.textContent = date + " | " + time;
+        }
+    }
+
+    updateDashboardClock();
+
+    setInterval(updateDashboardClock, 1000);
+
+});
+</script>
 
 <script src="{{ url_for('static', filename='js/bidder/bidder_dash.js') }}"></script>
 

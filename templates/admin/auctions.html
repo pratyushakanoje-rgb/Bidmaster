@@ -1,415 +1,891 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BidMaster | Admin Dashboard</title>
+
+    <title>BidMaster | Auction Management</title>
 
     <!-- Google Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
 
     <!-- Font Awesome -->
-    <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    >
 
-    <!-- Main CSS -->
-    <!-- Main CSS -->
-    <link rel="stylesheet"
-      href="{{ url_for('static', filename='css/admin/base_admin.css') }}">
-<link rel="stylesheet"
-      href="{{ url_for('static', filename='css/admin/auctions.css') }}">
-  <link rel="stylesheet"
-      href="{{ url_for('static', filename='css/admin/dashboard.css') }}">
+    <!-- Base Admin CSS -->
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/admin/base_admin.css') }}"
+    >
+
+    <!-- Auction CSS -->
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/admin/auctions.css') }}"
+    >
+
 </head>
 
+
 <body>
- <! =============================sidebar==========================>
-   {% include "admin/base_admin.html" %}
-  <!-- ================= PAGE TITLE ================= -->
+
+{% include "admin/base_admin.html" %}
+
+
 <main class="main-content">
-<section class="page-title">
 
-    <h1>Auction Management</h1>
+    <!-- =====================================================
+         PAGE TITLE
+    ====================================================== -->
 
-    <p>
-        Monitor, approve and manage all auctions on BidMaster.
-    </p>
+    <section class="page-title">
 
-</section>
+        <h1>Auction Management</h1>
 
-<!-- ================= AUCTION STATISTICS ================= -->
+        <p>
+            Monitor, approve and manage all auctions on BidMaster.
+        </p>
 
-<section class="stats">
+    </section>
 
-    <div class="card auctions">
-        <div class="icon">
-            <i class="fa-solid fa-gavel"></i>
+
+    <!-- =====================================================
+         AUCTION STATISTICS
+    ====================================================== -->
+
+    <section class="stats">
+
+        <!-- TOTAL AUCTIONS -->
+
+        <div class="card auctions">
+
+            <div class="icon">
+                <i class="fa-solid fa-gavel"></i>
+            </div>
+
+            <div class="details">
+
+                <p>Total Auctions</p>
+
+                <h2>
+                    {{ total_auctions }}
+                </h2>
+
+                <span class="up">
+                    <i class="fa-solid fa-arrow-up"></i>
+                    Total auctions
+                </span>
+
+            </div>
+
         </div>
 
-        <div class="details">
-            <p>Total Auctions</p>
-            <h2>1,256</h2>
 
-            <span class="up">
-                <i class="fa-solid fa-arrow-up"></i>
-                12.8% from last month
-            </span>
-        </div>
-    </div>
+        <!-- LIVE AUCTIONS -->
 
-    <div class="card users">
-        <div class="icon">
-            <i class="fa-solid fa-circle-play"></i>
-        </div>
+        <div class="card users">
 
-        <div class="details">
-            <p>Live Auctions</p>
-            <h2>248</h2>
+            <div class="icon">
+                <i class="fa-solid fa-circle-play"></i>
+            </div>
 
-            <span class="up">
-                <i class="fa-solid fa-arrow-up"></i>
-                7.4% increase
-            </span>
-        </div>
-    </div>
+            <div class="details">
 
-    <div class="card revenue">
-        <div class="icon">
-            <i class="fa-solid fa-circle-check"></i>
+                <p>Live Auctions</p>
+
+                <h2>
+                    {{ live_auctions }}
+                </h2>
+
+                <span class="up">
+                    <i class="fa-solid fa-arrow-up"></i>
+                    Currently live
+                </span>
+
+            </div>
+
         </div>
 
-        <div class="details">
-            <p>Completed Auctions</p>
-            <h2>918</h2>
 
-            <span class="up">
-                <i class="fa-solid fa-arrow-up"></i>
-                15.2% increase
-            </span>
+        <!-- COMPLETED AUCTIONS -->
+
+        <div class="card revenue">
+
+            <div class="icon">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+
+            <div class="details">
+
+                <p>Completed Auctions</p>
+
+                <h2>
+                    {{ completed_auctions }}
+                </h2>
+
+                <span class="up">
+                    <i class="fa-solid fa-check"></i>
+                    Successfully ended
+                </span>
+
+            </div>
+
         </div>
-    </div>
 
-    <div class="card pending">
-        <div class="icon">
-            <i class="fa-solid fa-clock"></i>
-        </div>
 
-        <div class="details">
-            <p>Pending Approval</p>
-            <h2>90</h2>
+        <!-- PENDING -->
 
-            <span class="down">
+        <div class="card pending">
+
+            <div class="icon">
                 <i class="fa-solid fa-clock"></i>
-                Awaiting review
-            </span>
-        </div>
-    </div>
+            </div>
 
-</section>
-        <!-- ================= SEARCH & FILTER ================= -->
+            <div class="details">
 
-<section class="auction-toolbar">
+                <p>Pending Approval</p>
 
-    <div class="search-auction">
+                <h2>
+                    {{ pending_auctions }}
+                </h2>
 
-        <i class="fa-solid fa-magnifying-glass"></i>
+                <span class="down">
+                    <i class="fa-solid fa-clock"></i>
+                    Awaiting review
+                </span>
 
-        <input
-            type="text"
-            placeholder="Search auction by Product, Seller or Auction ID..."
-        >
+            </div>
 
-    </div>
-
-    <select>
-        <option>All Categories</option>
-         <option value="Antiques">
-                            Antiques
-                        </option>
-
-                        <option value="Fashion">
-                            Fashion
-                        </option>
-
-                        <option value="Paintings">
-                            Paintings
-                        </option>
-
-                        <option value="Sculptures">
-                            Sculptures
-                        </option>
-
-                        <option value="Jewellery">
-                            Jewellery
-                        </option>
-
-                        <option value="Electronics">
-                            Electronics
-                        </option>
-
-                        <option value="Furniture">
-                            Furniture
-                        </option>
-
-                        <option value="Collectibles">
-                            Collectibles
-                        </option>
-
-                        <option value="Art">
-                            Art
-                        </option>
-
-                        <option value="Other">
-                            Other
-                        </option>
-
-
-    </select>
-
-    <select>
-        <option>All Status</option>
-        <option>Live</option>
-        <option>Completed</option>
-    </select>
-
-    <select>
-        <option>Sort By</option>
-        <option>Newest</option>
-        <option>Oldest</option>
-        <option>Highest Bid</option>
-        <option>Ending Soon</option>
-    </select>
-
-</section>
-<!-- ================= ACTIVE AUCTIONS ================= -->
-
-<section class="auction-table-section">
-
-    <div class="table-header">
-        <h2>Active Auctions</h2>
-    </div>
-
-    <table class="auction-table">
-
-        <thead>
-
-            <tr>
-                <th>Auction ID</th>
-                <th>Product</th>
-                <th>Seller</th>
-                <th>Current Bid</th>
-                <th>End Date</th>
-                <th>Status</th>
-                <th>Action</th>
-            </tr>
-
-        </thead>
-
-        <tbody>
-
-            <tr>
-                <td>#AUC101</td>
-                <td>Victorian Dinning Table</td>
-                <td>Rahul Sharma</td>
-                <td>₹78,500</td>
-                <td>25 Jul 2026</td>
-                <td><span class="status live">Live</span></td>
-                <td><button class="view-btn">View</button></td>
-            </tr>
-
-            <tr>
-                <td>#AUC102</td>
-                <td>Marble sculpture</td>
-                <td>Priya Patel</td>
-                <td>₹92,000</td>
-                <td>28 Jul 2026</td>
-                <td><span class="status pending">Pending</span></td>
-                <td><button class="view-btn">View</button></td>
-            </tr>
-
-            <tr>
-                <td>#AUC103</td>
-                <td>Vintage lamp</td>
-                <td>Aman Verma</td>
-                <td>₹65,300</td>
-                <td>30 Jul 2026</td>
-                <td><span class="status live">Live</span></td>
-                <td><button class="view-btn">View</button></td>
-            </tr>
-
-            <tr>
-                <td>#AUC104</td>
-                <td>Royal Enfield</td>
-                <td>Rohit Singh</td>
-                <td>₹1,45,000</td>
-                <td>02 Aug 2026</td>
-                <td><span class="status completed">Completed</span></td>
-                <td><button class="view-btn">View</button></td>
-            </tr>
-
-        </tbody>
-
-    </table>
-
-</section>
-  <!-- ================= AUCTION BOTTOM ================= -->
-
-<section class="auction-bottom">
-
-    <!-- Completed Auctions -->
-
-    <div class="completed-auctions">
-
-        <div class="table-header">
-            <h2>Completed Auctions</h2>
         </div>
 
-        <table class="auction-table">
+    </section>
+
+
+
+    <!-- =====================================================
+         SEARCH + FILTERS
+    ====================================================== -->
+
+    <section class="auction-toolbar">
+
+
+        <!-- SEARCH -->
+
+        <div class="search-auction">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="text"
+                id="auctionSearch"
+                placeholder="Search auction by Product, Seller or Auction ID..."
+            >
+
+        </div>
+
+
+        <!-- CATEGORY -->
+
+        <select id="categoryFilter">
+
+            <option value="all categories">
+                All Categories
+            </option>
+
+            <option value="Antiques">
+                Antiques
+            </option>
+
+            <option value="Fashion">
+                Fashion
+            </option>
+
+            <option value="Paintings">
+                Paintings
+            </option>
+
+            <option value="Sculptures">
+                Sculptures
+            </option>
+
+            <option value="Jewellery">
+                Jewellery
+            </option>
+
+            <option value="Electronics">
+                Electronics
+            </option>
+
+            <option value="Furniture">
+                Furniture
+            </option>
+
+            <option value="Collectibles">
+                Collectibles
+            </option>
+
+            <option value="Art">
+                Art
+            </option>
+
+            <option value="Other">
+                Other
+            </option>
+
+        </select>
+
+
+        <!-- STATUS -->
+
+        <select id="statusFilter">
+
+            <option value="all status">
+                All Status
+            </option>
+
+            <option value="Live">
+                Live
+            </option>
+
+            <option value="Completed">
+                Completed
+            </option>
+
+        </select>
+
+
+        <!-- SORT -->
+
+        <select id="sortFilter">
+
+            <option value="Sort By">
+                Sort By
+            </option>
+
+            <option value="Newest">
+                Newest
+            </option>
+
+            <option value="Oldest">
+                Oldest
+            </option>
+
+            <option value="Highest Bid">
+                Highest Bid
+            </option>
+
+            <option value="Ending Soon">
+                Ending Soon
+            </option>
+
+        </select>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         AUCTIONS TABLE
+    ====================================================== -->
+
+    <section class="products-table-container">
+
+        <table class="products-table">
 
             <thead>
+
                 <tr>
-                    <th>ID</th>
+
                     <th>Product</th>
-                    <th>Winner</th>
-                    <th>Final Bid</th>
+
+                    <th>Seller</th>
+
+                    <th>Category</th>
+
+                    <th>Start Price</th>
+
+                    <th>Current Bid</th>
+
+                    <th>End Date</th>
+
                     <th>Status</th>
+
+                    <th>Actions</th>
+
                 </tr>
+
             </thead>
 
-            <tbody>
 
-                <tr>
-                    <td>#AUC085</td>
-                    <td>Brass compass</td>
-                    <td>Rohan Patil</td>
-                    <td>₹85,000</td>
-                    <td><span class="status completed">Completed</span></td>
-                </tr>
+            <tbody id="auctionTableBody">
 
-                <tr>
-                    <td>#AUC086</td>
-                    <td>Victorain wall mirror</td>
-                    <td>Priya Sharma</td>
-                    <td>₹69,000</td>
-                    <td><span class="status completed">Completed</span></td>
-                </tr>
 
-                <tr>
-                    <td>#AUC087</td>
-                    <td>Cannon Camera</td>
-                    <td>Amit Verma</td>
-                    <td>₹58,500</td>
-                    <td><span class="status completed">Completed</span></td>
-                </tr>
-<tr>
-    <td>#AUC088</td>
-    <td>Statue</td>
-    <td>Neha Patil</td>
-    <td>₹42,000</td>
-    <td><span class="status completed">Completed</span></td>
-</tr>
+            {% for auction in auctions %}
 
-<tr>
-    <td>#AUC089</td>
-    <td>Vintage Camera</td>
-    <td>Amit Shah</td>
-    <td>₹56,500</td>
-    <td><span class="status completed">Completed</span></td>
-</tr>
+            <tr
 
-<tr>
-    <td>#AUC090</td>
-    <td>PlayStation 5</td>
-    <td>Rohan Kale</td>
-    <td>₹61,000</td>
-    <td><span class="status completed">Completed</span></td>
-</tr>
+                data-auction-id="{{ auction[0] }}"
 
-<tr>
-    <td>#AUC091</td>
-    <td>Vintage TypeWritter</td>
-    <td>Priya Sharma</td>
-    <td>₹74,000</td>
-    <td><span class="status completed">Completed</span></td>
-</tr>
+                data-title="{{ auction[2] or '' }}"
+
+                data-seller="{{ auction[12] or '' }}"
+
+                data-category="{{ auction[4] or '' }}"
+
+                data-description="{{ auction[3] or '' }}"
+
+                data-image="{{ auction[5] or '' }}"
+
+                data-seller-image="{{ auction[13] or '' }}"
+
+                data-start-price="{{ auction[6] or 0 }}"
+
+                data-current-bid="{{ auction[14] or 0 }}"
+
+                data-ending-date="{{ auction[9] }}"
+
+                data-starting-date="{{ auction[8] }}"
+
+                data-created="{{ auction[11] }}"
+
+                data-status="{{ auction[10] or '' }}"
+
+                data-highest-bidder="{{ auction[16] or '' }}"
+            >
+
+
+                <!-- =================================================
+                     PRODUCT
+                ================================================== -->
+
+                <td>
+
+                    <div class="product-info">
+
+                        <img
+                            class="auction-product-image"
+                            src=""
+                            data-db-image="{{ auction[5] or '' }}"
+                            alt="{{ auction[2] }}"
+                        >
+
+                        <div>
+
+                            <h4>
+                                {{ auction[2] }}
+                            </h4>
+
+                            <span>
+                                #AUC-{{ auction[0] }}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </td>
+
+
+
+                <!-- =================================================
+                     SELLER
+                ================================================== -->
+
+                <td>
+
+                    <div class="seller-info">
+
+                        <img
+                            class="seller-profile-image"
+                            src=""
+                            data-db-image="{{ auction[13] or '' }}"
+                            alt="{{ auction[12] or 'Seller' }}"
+                        >
+
+                        <span>
+                            {{ auction[12] or 'Unknown Seller' }}
+                        </span>
+
+                    </div>
+
+                </td>
+
+
+
+                <!-- =================================================
+                     CATEGORY
+                ================================================== -->
+
+                <td>
+
+                    {{ auction[4] or 'Other' }}
+
+                </td>
+
+
+
+                <!-- =================================================
+                     START PRICE
+                ================================================== -->
+
+                <td>
+
+                    ₹{{ "{:,.2f}".format(auction[6] or 0) }}
+
+                </td>
+
+
+
+                <!-- =================================================
+                     CURRENT BID
+                ================================================== -->
+
+                <td class="current-bid">
+
+                    {% if auction[14] %}
+
+                        ₹{{ "{:,.2f}".format(auction[14]) }}
+
+                    {% else %}
+
+                        —
+
+                    {% endif %}
+
+                </td>
+
+
+
+                <!-- =================================================
+                     END DATE
+                ================================================== -->
+
+                <td>
+
+                    {% if auction[9] %}
+
+                        {{ auction[9].strftime('%d %b %Y') }}
+
+                        <br>
+
+                        <small>
+                            {{ auction[9].strftime('%I:%M %p') }}
+                        </small>
+
+                    {% else %}
+
+                        —
+
+                    {% endif %}
+
+                </td>
+
+
+
+                <!-- =================================================
+                     STATUS
+                ================================================== -->
+
+                <td>
+
+                    {% if auction[10] == 'Live' %}
+
+                        <span class="status active">
+                            Live
+                        </span>
+
+                    {% elif auction[10] == 'Ended' %}
+
+                        <span class="status sold">
+                            Completed
+                        </span>
+
+                    {% elif auction[10] == 'Draft' %}
+
+                        <span class="status pending">
+                            Pending
+                        </span>
+
+                    {% elif auction[10] == 'Cancelled' %}
+
+                        <span class="status expired">
+                            Cancelled
+                        </span>
+
+                    {% else %}
+
+                        <span class="status expired">
+                            {{ auction[10] }}
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+
+
+                <!-- =================================================
+                     ACTIONS
+                ================================================== -->
+
+                <td>
+
+                    <div class="action-buttons">
+
+                        <button
+                            type="button"
+                            class="view-btn"
+                            title="View Auction"
+                        >
+                            <i class="fas fa-eye"></i>
+                        </button>
+
+
+
+
+                    </div>
+
+                </td>
+
+
+            </tr>
+
+            {% endfor %}
+
+
+            <!-- NO RESULTS ROW -->
+
+            <tr
+                id="noAuctionsRow"
+                class="no-results-row"
+                style="display:none;"
+            >
+
+                <td colspan="8">
+
+                    <div class="no-results">
+
+                        <i class="fa-solid fa-box-open"></i>
+
+                        <h3>
+                            No auctions found
+                        </h3>
+
+                        <p>
+                            Try changing your search or filters.
+                        </p>
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+
             </tbody>
 
         </table>
 
-    </div>
 
-    <!-- Right Panel -->
 
-    <div class="auction-right-panel">
+        <!-- =====================================================
+             TABLE FOOTER
+        ====================================================== -->
 
-        <!-- Top Categories -->
+        <div class="table-footer">
 
-        <div class="side-card">
+            <p>
 
-            <h3>Top Categories</h3>
+                Showing
 
-            <div class="category-item">
-                <span>Rare coins</span>
-                <strong>482</strong>
-            </div>
+                <strong class="showing-count">
+                    {{ auctions|length }}
+                </strong>
 
-            <div class="category-item">
-                <span>Antique Jewellery</span>
-                <strong>274</strong>
-            </div>
+                of
 
-            <div class="category-item">
-                <span> Vintage Watches</span>
-                <strong>198</strong>
-            </div>
+                <strong class="total-count">
+                    {{ auctions|length }}
+                </strong>
 
-            <div class="category-item">
-                <span>Antique Furniture</span>
-                <strong>143</strong>
+                auctions
+
+            </p>
+
+
+            <div class="pagination">
+
+                <button
+                    type="button"
+                    class="page-btn"
+                    id="previousPage"
+                >
+
+                    <i class="fas fa-angle-left"></i>
+
+                    Previous
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="page-btn active"
+                >
+                    1
+                </button>
+
+
+                <button
+                    type="button"
+                    class="page-btn"
+                >
+                    2
+                </button>
+
+
+                <button
+                    type="button"
+                    class="page-btn"
+                >
+                    3
+                </button>
+
+
+                <span class="dots">
+                    ...
+                </span>
+
+
+                <button
+                    type="button"
+                    class="page-btn"
+                >
+                    250
+                </button>
+
+
+                <button
+                    type="button"
+                    class="page-btn"
+                    id="nextPage"
+                >
+
+                    Next
+
+                    <i class="fas fa-angle-right"></i>
+
+                </button>
+
             </div>
 
         </div>
 
-        <!-- Recent Activity -->
+    </section>
 
-        <div class="side-card">
 
-            <h3>Recent Auction Activity</h3>
 
-            <div class="activity-item">
-                <span class="dot green"></span>
-                <div>
-                    <h4>New Auction Created</h4>
-                    <p>Brass telescope</p>
-                    <small>10 mins ago</small>
-                </div>
-            </div>
+    <!-- =====================================================
+         AUCTION DETAILS PANEL
+    ====================================================== -->
 
-            <div class="activity-item">
-                <span class="dot blue"></span>
-                <div>
-                    <h4>Highest Bid Placed</h4>
-                    <p>Vintage pocket watch</p>
-                    <small>30 mins ago</small>
-                </div>
-            </div>
+    <aside class="product-details">
 
-            <div class="activity-item">
-                <span class="dot orange"></span>
-                <div>
-                    <h4>Auction Ended</h4>
-                    <p>Antique Wooden clock</p>
-                    <small>1 hour ago</small>
-                </div>
-            </div>
+
+        <!-- HEADER -->
+
+        <div class="details-header">
+
+            <h2>
+                Auction Details
+            </h2>
+
+            <button
+                type="button"
+                class="close-details"
+            >
+
+                <i class="fas fa-times"></i>
+
+            </button>
 
         </div>
 
-    </div>
 
-</section>
+
+        <!-- IMAGE -->
+
+        <div class="product-image">
+
+            <img
+                class="details-product-image"
+                src=""
+                alt="Auction Product"
+            >
+
+        </div>
+
+
+
+        <!-- BODY -->
+
+        <div class="details-body">
+
+
+            <h3 class="details-product-name">
+                Select an auction
+            </h3>
+
+
+            <span class="product-id details-product-id">
+                Auction Details
+            </span>
+
+
+            <div class="status active details-status">
+                Live
+            </div>
+
+
+
+            <!-- SELLER -->
+
+            <div class="detail-item">
+
+                <span>
+                    Seller
+                </span>
+
+                <strong class="details-seller">
+                    —
+                </strong>
+
+            </div>
+
+
+
+            <!-- CATEGORY -->
+
+            <div class="detail-item">
+
+                <span>
+                    Category
+                </span>
+
+                <strong class="details-category">
+                    —
+                </strong>
+
+            </div>
+
+
+
+            <!-- DESCRIPTION -->
+
+            <div class="detail-item">
+
+                <span>
+                    Description
+                </span>
+
+                <strong class="details-description">
+                    —
+                </strong>
+
+            </div>
+
+
+
+            <!-- START PRICE -->
+
+            <div class="detail-item">
+
+                <span>
+                    Start Price
+                </span>
+
+                <strong class="details-start-price">
+                    —
+                </strong>
+
+            </div>
+
+
+
+            <!-- CURRENT BID -->
+
+            <div class="detail-item">
+
+                <span>
+                    Current Bid
+                </span>
+
+                <strong class="current-bid details-current-bid">
+                    —
+                </strong>
+
+            </div>
+
+
+
+            <!-- AUCTION ENDS -->
+
+            <div class="detail-item">
+
+                <span>
+                    Auction Ends
+                </span>
+
+                <strong class="details-ending-date">
+                    —
+                </strong>
+
+            </div>
+
+
+
+            <!-- HIGHEST BIDDER -->
+
+            <div class="detail-item">
+
+                <span>
+                    Highest Bidder
+                </span>
+
+                <strong class="details-highest-bidder">
+                    —
+                </strong>
+
+            </div>
+
+
+        </div>
+
+
+
+
+
+    </aside>
+
+
 </main>
-<script src="{{ url_for('static', filename='js/auctions.js') }}"></script>
-</body>
-</html>
 
+
+<!-- Auction JavaScript -->
+
+<script
+    src="{{ url_for('static', filename='js/auctions.js') }}"
+></script>
+
+
+</body>
+
+</html>

@@ -388,3 +388,116 @@ width:100%;
 .profile img{
     transition:.3s;
 }
+/*view button at left*/
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.section-header .view-all {
+    color: rgb(136 136 227 / 0.67) !important;
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: auto;
+}
+
+.section-header .view-all:hover {
+    color: #7aa6cc !important;
+}
+/* ===========================
+   RECENT ACTIVITY CARD
+=========================== */
+
+.activity-card{
+    display:flex;
+    align-items:flex-start;   /* icon stays at top */
+    gap:20px;
+
+    background:#1b1d2b;
+    padding:22px 24px;
+    border-radius:18px;
+    margin-bottom:20px;
+
+    transition:all .3s ease;
+    cursor:pointer;
+}
+
+.activity-card:hover{
+    transform:translateX(8px);
+    background:#22263a;
+    box-shadow:0 10px 25px rgba(0,0,0,.35);
+}
+
+.activity-card i{
+    width:64px;
+    min-width:64px;            /* prevents shrinking */
+    height:64px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:#4f6df5;
+    color:white;
+    border-radius:18px;
+    font-size:24px;
+
+    transition:all .3s ease;
+}
+
+.activity-card:hover i{
+    transform:rotate(-8deg) scale(1.05);
+}
+
+/* text area */
+.activity-card div{
+    flex:1;                    /* take remaining width */
+    min-width:0;
+}
+
+.activity-card h4{
+    margin:0 0 10px;
+    font-size:18px;
+    line-height:1.6;           /* better readability */
+    color:#ffffff;
+    word-break:break-word;
+    transition:color .3s ease;
+}
+
+.activity-card:hover h4{
+    color:#6ea8ff;
+}
+
+.activity-card span{
+    display:block;
+    color:#94a3b8;
+    font-size:14px;
+    margin-top:4px;
+}
+
+/* ===========================
+   LIVE DATE & TIME IN TOPBAR
+=========================== */
+
+.live-datetime{
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.08);
+    padding:12px 18px;
+    border-radius:12px;
+
+    color:#dbeafe;
+    font-size:15px;
+    font-weight:500;
+
+    min-width:250px;
+    justify-content:center;
+}
+
+.live-datetime i{
+    color:#60a5fa;
+    font-size:16px;
+}

@@ -42,11 +42,18 @@
     </div>
 
 <div class="top-right">
-   <a href="{{ url_for('notifications') }}" class="notifications">
-    <i class="fa-solid fa-bell"></i>
 
-</a>
+    <!-- ADMIN NOTIFICATION BELL -->
+    <a href="{{ url_for('notifications') }}"
+       class="notifications"
+       id="adminNotificationBell">
 
+        <i class="fa-solid fa-bell"></i>
+
+        <!-- Red notification dot -->
+        <span id="notificationDot"></span>
+
+    </a>
             <div class="avatar">               <!----Admin Avtar----->
                 A
             </div>
@@ -63,17 +70,7 @@
 
         </header>
 
-        <!-- Page Title -->
-
-        <section class="page-title">
-
-            <h1>Dashboard</h1>
-
-            <p>
-                Welcome back! Here's an overview of your auction platform.
-            </p>
-
-        </section>
+        
 
 
 <!-- ================= Statistics Cards ================= -->
@@ -627,5 +624,7 @@
 
     </main>
 <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+
 </body>
 </html>

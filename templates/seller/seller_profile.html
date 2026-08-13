@@ -273,73 +273,74 @@
 
                 <div class="stats-grid">
 
-                    <!-- AUCTIONS LISTED -->
+                   <!-- AUCTIONS LISTED -->
 
-                    <div class="stat-box">
+<div class="stat-box">
 
-                        <i class="fas fa-gavel"></i>
+    <i class="fas fa-gavel"></i>
 
-                        <h2>
-                            23
-                        </h2>
+    <h2>
+        {{ seller.total_auctions }}
+    </h2>
 
-                        <p>
-                            Auctions Listed
-                        </p>
+    <p>
+        Auctions Listed
+    </p>
 
-                    </div>
+</div>
 
-                    <!-- ACTIVE AUCTIONS -->
 
-                    <div class="stat-box">
+<!-- ACTIVE AUCTIONS -->
 
-                        <i class="fas fa-tag"></i>
+<div class="stat-box">
 
-                        <h2>
-                            18
-                        </h2>
+    <i class="fas fa-tag"></i>
 
-                        <p>
-                            Active Auctions
-                        </p>
+    <h2>
+        {{ seller.active_auctions }}
+    </h2>
 
-                    </div>
+    <p>
+        Active Auctions
+    </p>
 
-                    <!-- ITEMS SOLD -->
+</div>
 
-                    <div class="stat-box">
+                    <!-- ENDED AUCTIONS -->
 
-                        <i class="fas fa-shopping-cart"></i>
+<div class="stat-box">
 
-                        <h2>
-                            152
-                        </h2>
+    <i class="fas fa-circle-check"></i>
 
-                        <p>
-                            Items Sold
-                        </p>
+    <h2>
+        {{ seller.ended_auctions }}
+    </h2>
 
-                    </div>
+    <p>
+        Ended Auctions
+    </p>
 
-                    <!-- SELLER RATING -->
+</div>
 
-                    <div class="stat-box">
+                       <!-- TOTAL BIDS -->
 
-                        <i class="fas fa-star"></i>
+<div class="stat-box">
 
-                        <h2>
-                            4.8
-                        </h2>
+    <i class="fas fa-gavel"></i>
 
-                        <p>
-                            Seller Rating
-                        </p>
+    <h2>
+        {{ seller.total_bids }}
+    </h2>
 
-                    </div>
+    <p>
+        Total Bids
+    </p>
 
-                </div>
+</div>
+  </div>
 
-            </div>
+
+
 
             <!-- =================================================
                  ACCOUNT STATUS

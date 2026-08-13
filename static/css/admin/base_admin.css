@@ -33,7 +33,7 @@ body{
     padding:25px;
     display:flex;
     flex-direction:column;
-    justify-content:space-between;
+
 }
 .sidebar{
     overflow-y:auto; /* scrollable option of side bar*/
@@ -49,11 +49,13 @@ body{
 .logo i{
     color:#7c3aed;
     font-size:28px;
+     margin-bottom:40px;
 }
 
 .logo h2{
-    font-size:24px;
+    font-size:28px;
     font-weight:600;
+    margin-bottom:40px;
 }
 
 .menu{
@@ -61,6 +63,7 @@ body{
 }
 
 .menu li{
+
     margin-bottom:8px;
 }
 
@@ -103,6 +106,7 @@ body{
     padding:14px 18px;
     border-radius:10px;
     transition:.3s;
+
 }
 
 .logout a:hover{

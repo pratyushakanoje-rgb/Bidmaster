@@ -4,422 +4,504 @@
 <head>
 
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>BidMaster | Notifications</title>
 
-    <!-- Sidebar CSS -->
+
+    <!-- =========================================
+         SIDEBAR CSS
+    ========================================== -->
+
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/bidder/sidebar.css') }}">
 
-    <!-- Notifications CSS -->
+
+    <!-- =========================================
+         NOTIFICATION CSS
+    ========================================== -->
+
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/bidder/bidder_notifications.css') }}">
 
-    <!-- Font Awesome -->
+
+    <!-- =========================================
+         FONT AWESOME
+    ========================================== -->
+
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
 
 </head>
 
+
 <body>
+
 
 <div class="dashboard">
 
+
+    <!-- =========================================
+         SIDEBAR
+    ========================================== -->
+
     {% include "bidder/sidebar.html" %}
+
+
+    <!-- =========================================
+         MAIN CONTENT
+    ========================================== -->
 
     <main class="main-content">
 
-        <!-- Header -->
+
+        <!-- =====================================
+             HEADER
+        ====================================== -->
 
         <div class="page-header">
 
             <div>
 
-                <h1>Notifications</h1>
+                <h1>
+                    Notifications
+                </h1>
 
-                <p>Stay updated with your bidding activities.</p>
+                <p>
+                    Stay updated with your bidding activities.
+                </p>
 
             </div>
 
+
             <div class="header-actions">
+
+
+                <!-- UNREAD COUNT -->
 
                 <div class="notification-count">
 
                     <i class="fa-solid fa-bell"></i>
 
-                    <span>4 Unread</span>
+                    <span>
+                        {{ unread_count }} Unread
+                    </span>
 
                 </div>
 
-                <button class="mark-btn">
+
+                <!-- MARK ALL -->
+
+                {% if unread_count > 0 %}
+
+                <form method="POST"
+                      action="{{ url_for('mark_all_bidder_notifications_read') }}">
+
+                    <button type="submit"
+                            class="mark-btn">
+
+                        <i class="fa-solid fa-check-double"></i>
+
+                        Mark All as Read
+
+                    </button>
+
+                </form>
+
+                {% else %}
+
+                <button class="mark-btn"
+                        disabled>
 
                     <i class="fa-solid fa-check-double"></i>
 
-                    Mark All as Read
+                    All Read
 
                 </button>
 
+                {% endif %}
+
+
             </div>
 
         </div>
 
-        <!-- Filter Tabs -->
+
+
+        <!-- =====================================
+             FILTER TABS
+        ====================================== -->
 
         <div class="notification-tabs">
 
-            <button class="tab-btn active">
+            <button class="tab-btn active"
+                    onclick="filterNotifications('all', this)">
+
                 All
+
             </button>
 
-            <button class="tab-btn">
+
+            <button class="tab-btn"
+                    onclick="filterNotifications('unread', this)">
+
                 Unread
-                <span>4</span>
+
+                <span>
+                    {{ unread_count }}
+                </span>
+
             </button>
 
-            <button class="tab-btn">
+
+            <button class="tab-btn"
+                    onclick="filterNotifications('read', this)">
+
                 Read
+
             </button>
 
         </div>
 
-        <!-- Notification List -->
+
+
+        <!-- =====================================
+             NOTIFICATION LIST
+        ====================================== -->
 
         <div class="notification-list">
 
-            <!-- Notification 1 -->
 
-            <div class="notification-card unread">
+            {% if notifications %}
 
-                <div class="notification-left">
 
-                    <div class="icon trophy">
-                        <i class="fa-solid fa-trophy"></i>
-                    </div>
+                {% for notification in notifications %}
 
-                    <div class="content">
 
-                        <div class="title-row">
+                <!-- =================================
+                     NOTIFICATION CARD
+                ================================== -->
 
-                            <h3>You Won Wireless Earbuds</h3>
+                <div class="notification-card
+                            {% if notification[9] == 0 %}
+                                unread
+                            {% endif %}"
 
-                            <span class="time">
-                                2 Hours Ago
-                            </span>
+                     data-status="{% if notification[9] == 0 %}unread{% else %}read{% endif %}">
 
-                        </div>
 
-                        <p>
-                            Congratulations! Your winning bid has been confirmed.
-                        </p>
+                    <!-- =================================
+                         LEFT SECTION
+                    ================================== -->
 
-                    </div>
+                    <div class="notification-left">
 
-                </div>
 
-                <div class="notification-actions">
+                        <!-- =================================
+                             ICON
+                        ================================== -->
 
-                    <button class="action-btn">
-                        <i class="fa-solid fa-check"></i>
-                    </button>
+                        <div class="icon
 
-                    <button class="action-btn delete">
-                        <i class="fa-solid fa-trash"></i>
-                    </button>
+                            {% if notification[5] == 'bid_accepted' %}
+                                trophy
 
-                </div>
+                            {% elif notification[5] == 'bid_rejected' %}
+                                bid
 
-            </div>
+                            {% elif notification[5] == 'new_bid' %}
+                                bid
 
-            <!-- Notification 2 -->
+                            {% elif notification[5] == 'payment' %}
+                                wallet
 
-            <div class="notification-card unread">
+                            {% elif notification[5] == 'auction_ended' %}
+                                success
 
-                <div class="notification-left">
+                            {% else %}
+                                info
+                            {% endif %}
 
-                    <div class="icon bid">
-                        <i class="fa-solid fa-gavel"></i>
-                    </div>
+                        ">
 
-                    <div class="content">
 
-                        <div class="title-row">
+                            {% if notification[5] == 'bid_accepted' %}
 
-                            <h3>Your Bid Was Outbid</h3>
+                                <i class="fa-solid fa-trophy"></i>
 
-                            <span class="time">
-                                5 Minutes Ago
-                            </span>
 
-                        </div>
+                            {% elif notification[5] == 'bid_rejected' %}
 
-                        <p>
-                            Someone placed a higher bid on Platinum Ring.
-                        </p>
+                                <i class="fa-solid fa-gavel"></i>
 
-                    </div>
 
-                </div>
+                            {% elif notification[5] == 'new_bid' %}
 
-                <div class="notification-actions">
+                                <i class="fa-solid fa-gavel"></i>
 
-                    <button class="action-btn">
-                        <i class="fa-solid fa-check"></i>
-                    </button>
 
-                    <button class="action-btn delete">
-                        <i class="fa-solid fa-trash"></i>
-                    </button>
+                            {% elif notification[5] == 'payment' %}
 
-                </div>
+                                <i class="fa-solid fa-wallet"></i>
 
-            </div>
-                        <!-- Notification 3 -->
 
-            <div class="notification-card">
+                            {% elif notification[5] == 'auction_ended' %}
 
-                <div class="notification-left">
+                                <i class="fa-solid fa-check"></i>
 
-                    <div class="icon wallet">
-                        <i class="fa-solid fa-wallet"></i>
-                    </div>
 
-                    <div class="content">
+                            {% else %}
 
-                        <div class="title-row">
+                                <i class="fa-solid fa-bell"></i>
 
-                            <h3>Wallet Credited ₹5,000</h3>
+                            {% endif %}
 
-                            <span class="time">
-                                Today
-                            </span>
 
                         </div>
 
-                        <p>
-                            Your wallet has been successfully credited.
-                        </p>
 
-                    </div>
 
-                </div>
+                        <!-- =================================
+                             CONTENT
+                        ================================== -->
 
-                <div class="notification-actions">
+                        <div class="content">
 
-                    <button class="action-btn delete">
-                        <i class="fa-solid fa-trash"></i>
-                    </button>
 
-                </div>
+                            <div class="title-row">
 
-            </div>
 
-            <!-- Notification 4 -->
+                                <h3>
 
-            <div class="notification-card">
+                                    {% if notification[5] == 'bid_accepted' %}
 
-                <div class="notification-left">
+                                        🎉 Bid Accepted — You Won!
 
-                    <div class="icon success">
-                        <i class="fa-solid fa-check"></i>
-                    </div>
 
-                    <div class="content">
+                                    {% elif notification[5] == 'bid_rejected' %}
 
-                        <div class="title-row">
+                                        Bid Not Accepted
 
-                            <h3>Payment Successful</h3>
 
-                            <span class="time">
-                                Yesterday
-                            </span>
+                                    {% elif notification[5] == 'new_bid' %}
 
-                        </div>
+                                        New Bid
 
-                        <p>
-                            Your auction payment has been processed.
-                        </p>
 
-                    </div>
+                                    {% elif notification[5] == 'payment' %}
 
-                </div>
+                                        Payment Notification
 
-                <div class="notification-actions">
 
-                    <button class="action-btn delete">
-                        <i class="fa-solid fa-trash"></i>
-                    </button>
+                                    {% elif notification[5] == 'auction_ended' %}
 
-                </div>
+                                        Auction Ended
 
-            </div>
 
-            <!-- Notification 5 -->
+                                    {% else %}
 
-            <div class="notification-card">
+                                        {{ notification[5].replace('_', ' ').title() }}
 
-                <div class="notification-left">
+                                    {% endif %}
 
-                    <div class="icon info">
-                        <i class="fa-solid fa-clock"></i>
-                    </div>
+                                </h3>
 
-                    <div class="content">
 
-                        <div class="title-row">
+                                <span class="time">
 
-                            <h3>Auction Ending Soon</h3>
+                                    {{ notification[10] }}
 
-                            <span class="time">
-                                Today
-                            </span>
+                                </span>
+
+
+                            </div>
+
+
+
+                            <!-- MESSAGE -->
+
+                            <p>
+
+                                {{ notification[6] }}
+
+                            </p>
+
 
                         </div>
 
-                        <p>
-                            Vintage Camera auction ends in 2 hours.
-                        </p>
 
                     </div>
 
-                </div>
 
-                <div class="notification-actions">
 
-                    <button class="action-btn delete">
-                        <i class="fa-solid fa-trash"></i>
-                    </button>
+                    <!-- =================================
+                         ACTIONS
+                    ================================== -->
 
-                </div>
+                    <div class="notification-actions">
 
-            </div>
 
-            <!-- Notification 6 -->
+                        {% if notification[9] == 0 %}
 
-            <div class="notification-card">
+                        <form method="POST"
+                              action="{{ url_for('mark_bidder_notification_read',
+                                                notification_id=notification[0]) }}">
 
-                <div class="notification-left">
+                            <button type="submit"
+                                    class="action-btn"
+                                    title="Mark as read">
 
-                    <div class="icon info">
-                        <i class="fa-solid fa-star"></i>
-                    </div>
+                                <i class="fa-solid fa-check"></i>
 
-                    <div class="content">
+                            </button>
 
-                        <div class="title-row">
+                        </form>
 
-                            <h3>New Recommended Auction</h3>
+                        {% endif %}
 
-                            <span class="time">
-                                Today
-                            </span>
 
-                        </div>
+                        <form method="POST"
+                              action="{{ url_for('delete_bidder_notification',
+                                                notification_id=notification[0]) }}">
 
-                        <p>
-                            A Luxury Watch matching your interests is now live.
-                        </p>
+                            <button type="submit"
+                                    class="action-btn delete"
+                                    title="Delete notification">
 
-                    </div>
+                                <i class="fa-solid fa-trash"></i>
 
-                </div>
+                            </button>
 
-                <div class="notification-actions">
+                        </form>
 
-                    <button class="action-btn delete">
-                        <i class="fa-solid fa-trash"></i>
-                    </button>
-
-                </div>
-
-            </div>
-                        <!-- Notification 7 -->
-
-            <div class="notification-card">
-
-                <div class="notification-left">
-
-                    <div class="icon bid">
-                        <i class="fa-solid fa-hand-holding-dollar"></i>
-                    </div>
-
-                    <div class="content">
-
-                        <div class="title-row">
-
-                            <h3>Bid Accepted</h3>
-
-                            <span class="time">
-                                1 Day Ago
-                            </span>
-
-                        </div>
-
-                        <p>
-                            Your latest bid is currently the highest bidder.
-                        </p>
 
                     </div>
 
-                </div>
-
-                <div class="notification-actions">
-
-                    <button class="action-btn delete">
-                        <i class="fa-solid fa-trash"></i>
-                    </button>
 
                 </div>
 
-            </div>
 
-            <!-- Notification 8 -->
+                {% endfor %}
 
-            <div class="notification-card">
 
-                <div class="notification-left">
+            {% else %}
 
-                    <div class="icon wallet">
-                        <i class="fa-solid fa-credit-card"></i>
-                    </div>
 
-                    <div class="content">
+                <!-- =================================
+                     EMPTY STATE
+                ================================== -->
 
-                        <div class="title-row">
+                <div class="empty-state">
 
-                            <h3>Refund Processed</h3>
+                    <i class="fa-solid fa-bell-slash"></i>
 
-                            <span class="time">
-                                2 Days Ago
-                            </span>
+                    <h2>
+                        No Notifications
+                    </h2>
 
-                        </div>
-
-                        <p>
-                            ₹2,500 has been refunded to your wallet successfully.
-                        </p>
-
-                    </div>
+                    <p>
+                        You don't have any notifications yet.
+                    </p>
 
                 </div>
 
-                <div class="notification-actions">
 
-                    <button class="action-btn delete">
-                        <i class="fa-solid fa-trash"></i>
-                    </button>
+            {% endif %}
 
-                </div>
-
-            </div>
 
         </div>
 
+
     </main>
+
 
 </div>
 
-<script src="{{ url_for('static', filename='js/bidder/bidder_notifications.js') }}"></script>
+
+
+<!-- =========================================
+     FILTER JAVASCRIPT
+========================================== -->
+
+<script>
+
+function filterNotifications(type, button) {
+
+    const buttons =
+        document.querySelectorAll(".tab-btn");
+
+    const notifications =
+        document.querySelectorAll(".notification-card");
+
+
+    // Remove active from all buttons
+
+    buttons.forEach(function(btn) {
+
+        btn.classList.remove("active");
+
+    });
+
+
+    // Add active to clicked button
+
+    button.classList.add("active");
+
+
+    // Show / hide notifications
+
+    notifications.forEach(function(notification) {
+
+        const status =
+            notification.getAttribute("data-status");
+
+
+        if (type === "all") {
+
+            notification.style.display = "flex";
+
+        }
+
+        else if (type === "unread") {
+
+            if (status === "unread") {
+
+                notification.style.display = "flex";
+
+            }
+
+            else {
+
+                notification.style.display = "none";
+
+            }
+
+        }
+
+        else if (type === "read") {
+
+            if (status === "read") {
+
+                notification.style.display = "flex";
+
+            }
+
+            else {
+
+                notification.style.display = "none";
+
+            }
+
+        }
+
+    });
+
+}
+
+</script>
+
 
 </body>
 

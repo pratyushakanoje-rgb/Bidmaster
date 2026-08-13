@@ -1,43 +1,102 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<title>Add Auction</title>
 
-<link rel="stylesheet" href="../../static/css/seller/seller_add_auctions.css">
-<link rel="stylesheet" href="../../static/css/seller/sidebar.css">
+    <meta charset="UTF-8">
 
-<link
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-    rel="stylesheet"
->
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Add Auction</title>
+
+
+    <!-- Seller Auction CSS -->
+    <link rel="stylesheet"
+          href="../../static/css/seller/seller_add_auctions.css">
+
+
+    <!-- Seller Sidebar CSS -->
+    <link rel="stylesheet"
+          href="../../static/css/seller/sidebar.css">
+
+
+    <!-- Font Awesome -->
+    <link
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+        rel="stylesheet"
+    >
+
 </head>
+
 
 <body>
 
+
 <div class="main-content">
+
 
 <div class="container">
 
-{% include "seller/seller_sidebar.html" %}
 
-    <!-- HEADER -->
-    <h1>Add New Auction</h1>
+    {% include "seller/seller_sidebar.html" %}
 
-    <p class="subtitle">
-        Fill in the details below to list your item for auction.
-    </p>
+
+    <!-- =========================================
+         PAGE HEADER
+    ========================================== -->
+
+    <div class="page-heading">
+
+        <div>
+
+            <h1>
+                Add New Auction
+            </h1>
+
+            <p class="subtitle">
+                Fill in the details below to list your item for auction.
+            </p>
+
+        </div>
+
+        <div class="heading-icon">
+            <i class="fa-solid fa-gavel"></i>
+        </div>
+
+    </div>
+
+
+    <!-- =========================================
+         ERROR MESSAGE
+    ========================================== -->
 
     {% if error %}
+
     <div class="error-message">
+
+        <i class="fa-solid fa-circle-exclamation"></i>
+
         {{ error }}
+
     </div>
+
     {% endif %}
+
+
+    <!-- =========================================
+         MAIN LAYOUT
+    ========================================== -->
 
     <div class="layout">
 
-        <!-- LEFT FORM -->
+
+        <!-- =====================================
+             LEFT SIDE - AUCTION FORM
+        ====================================== -->
+
         <div class="form-card">
+
 
             <form
                 action="{{ url_for('seller_add_auctions') }}"
@@ -45,9 +104,34 @@
                 enctype="multipart/form-data"
             >
 
-                <h3>Basic Information</h3>
+
+                <!-- =================================
+                     BASIC INFORMATION
+                ================================== -->
+
+                <div class="section-heading">
+
+                    <div class="section-icon">
+                        <i class="fa-solid fa-circle-info"></i>
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Basic Information
+                        </h3>
+
+                        <p>
+                            Tell buyers about your item
+                        </p>
+
+                    </div>
+
+                </div>
+
 
                 <div class="grid-2">
+
 
                     <input
                         type="text"
@@ -56,13 +140,18 @@
                         required
                     >
 
+
                     <select
                         name="category"
                         id="category"
                         required
                     >
 
-                        <option value="" selected disabled>
+                        <option
+                            value=""
+                            selected
+                            disabled
+                        >
                             Select a category
                         </option>
 
@@ -117,15 +206,27 @@
                 ></textarea>
 
 
-                <!-- IMAGE UPLOAD -->
+                <!-- =================================
+                     IMAGE UPLOAD
+                ================================== -->
 
                 <div class="upload-box">
+
+                    <div class="upload-icon">
+
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+
+                    </div>
 
                     <label for="auctionImage">
 
                         Click here to select image...
 
                     </label>
+
+                    <small>
+                        JPG, PNG, GIF or WEBP
+                    </small>
 
                     <input
                         type="file"
@@ -138,10 +239,33 @@
                 </div>
 
 
-                <h3>Auction Details</h3>
+                <!-- =================================
+                     AUCTION DETAILS
+                ================================== -->
+
+                <div class="section-heading">
+
+                    <div class="section-icon">
+                        <i class="fa-solid fa-gavel"></i>
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Auction Details
+                        </h3>
+
+                        <p>
+                            Set your auction pricing and schedule
+                        </p>
+
+                    </div>
+
+                </div>
 
 
                 <div class="grid-2">
+
 
                     <input
                         type="number"
@@ -151,6 +275,7 @@
                         step="0.01"
                         required
                     >
+
 
                     <input
                         type="number"
@@ -164,6 +289,7 @@
 
 
                 <div class="grid-2">
+
 
                     <div>
 
@@ -197,104 +323,311 @@
                 </div>
 
 
+                <!-- =================================
+                     BUTTONS
+                ================================== -->
+
                 <div class="buttons">
+
 
                     <button
                         type="button"
                         class="cancel"
                         onclick="window.location.href='{{ url_for('seller_my_auctions') }}'"
                     >
+
+                        <i class="fa-solid fa-xmark"></i>
+
                         Cancel
+
                     </button>
 
 
-                   
-
-
-                    <!-- REAL DATABASE INSERT -->
                     <button
                         type="submit"
                         class="publish"
                     >
-                        Publish
+
+                        <i class="fa-solid fa-paper-plane"></i>
+
+                        Publish Auction
+
                     </button>
+
 
                 </div>
 
+
             </form>
+
 
         </div>
 
 
-        <!-- RIGHT PANEL -->
+        <!-- =====================================
+             RIGHT SIDE - SELLER INFORMATION
+        ====================================== -->
 
         <div class="side-panel">
 
-            <div class="card">
 
-                <h4>
-                    Tips for a Successful Auction
-                </h4>
+            <!-- =================================
+                 AUCTION CHECKLIST
+            ================================== -->
 
-                <ul>
+            <div class="info-card checklist-card">
+
+
+                <div class="card-heading">
+
+                    <div class="card-icon purple">
+                        <i class="fa-solid fa-list-check"></i>
+                    </div>
+
+                    <div>
+
+                        <h4>
+                            Auction Checklist
+                        </h4>
+
+                        <p>
+                            Before you publish
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="check-list">
+
+
+                    <div class="check-item">
+
+                        <span class="check-circle">
+                            <i class="fa-solid fa-check"></i>
+                        </span>
+
+                        <span>
+                            Add a clear item title
+                        </span>
+
+                    </div>
+
+
+                    <div class="check-item">
+
+                        <span class="check-circle">
+                            <i class="fa-solid fa-check"></i>
+                        </span>
+
+                        <span>
+                            Select the correct category
+                        </span>
+
+                    </div>
+
+
+                    <div class="check-item">
+
+                        <span class="check-circle">
+                            <i class="fa-solid fa-check"></i>
+                        </span>
+
+                        <span>
+                            Upload a quality image
+                        </span>
+
+                    </div>
+
+
+
+
+                    <div class="check-item">
+
+                        <span class="check-circle">
+                            <i class="fa-solid fa-check"></i>
+                        </span>
+
+                        <span>
+                            Select valid starting and ending dates
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================
+                 PRICING TIPS
+            ================================== -->
+
+            <div class="info-card">
+
+
+                <div class="card-heading">
+
+                    <div class="card-icon gold">
+                        <i class="fa-solid fa-indian-rupee-sign"></i>
+                    </div>
+
+                    <div>
+
+                        <h4>
+                            Pricing Tips
+                        </h4>
+
+                        <p>
+                            Set a competitive price
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <ul class="tip-list">
 
                     <li>
-                        Use high-quality images
+                        <i class="fa-solid fa-circle-check"></i>
+                        Start with a realistic opening price.
                     </li>
 
                     <li>
-                        Write clear description
-                    </li>
-
-                    <li>
-                        Set realistic price
-                    </li>
-
-                    <li>
-                        Choose the right category
-                    </li>
-
-                    <li>
-                        add all important details
+                        <i class="fa-solid fa-circle-check"></i>
+                        Consider the item's condition and value.
                     </li>
 
                 </ul>
 
+
             </div>
 
 
-            <div class="card preview">
+            <!-- =================================
+                 AUCTION RULES
+            ================================== -->
 
-                <h4>
-                    Auction Preview
-                </h4>
+            <div class="info-card">
 
-                <div class="preview-box">
-                    No image uploaded
+
+                <div class="card-heading">
+
+                    <div class="card-icon green">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+
+                    <div>
+
+                        <h4>
+                            Auction Rules
+                        </h4>
+
+                        <p>
+                            Important things to remember
+                        </p>
+
+                    </div>
+
                 </div>
 
-                <p>
-                    <strong>Item Title:</strong>
-                    Your item title
-                </p>
 
-                <p>
-                    <strong>Starting Price:</strong>
-                    RS.0
-                </p>
+                <ul class="tip-list">
 
-                <p>
-                    <strong>Category:</strong>
-                    Not selected
-                </p>
+                    <li>
+                        <i class="fa-solid fa-circle-check"></i>
+                        Provide accurate item information.
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-circle-check"></i>
+                        Make sure your auction dates are correct.
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-circle-check"></i>
+                        Bids placed by buyers are binding.
+                    </li>
+
+                </ul>
+
 
             </div>
+
+
+            <!-- =================================
+                 SELLER TIP
+            ================================== -->
+
+            <div class="seller-tip">
+
+
+                <div class="tip-lightbulb">
+
+                    <i class="fa-solid fa-lightbulb"></i>
+
+                </div>
+
+
+                <div>
+
+                    <h4>
+                        Seller Tip
+                    </h4>
+
+                    <p>
+                        A detailed description and a good product image
+                        can help attract more bidders.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- =================================
+                 READY TO PUBLISH
+            ================================== -->
+
+            <div class="ready-card">
+
+
+                <div class="ready-icon">
+
+                    <i class="fa-solid fa-rocket"></i>
+
+                </div>
+
+
+                <div>
+
+                    <h4>
+                        Ready to Publish?
+                    </h4>
+
+                    <p>
+                        Review your information carefully before
+                        publishing your auction.
+                    </p>
+
+                </div>
+
+
+            </div>
+
 
         </div>
 
+
     </div>
 
+
 </div>
+
 
 </div>
 
@@ -302,7 +635,8 @@
 <script>
 
 /* ==========================================
-   IMAGE NAME DISPLAY
+   IMAGE UPLOAD
+   Click label OR cloud icon
 ========================================== */
 
 const auctionImage =
@@ -311,8 +645,30 @@ const auctionImage =
 const uploadBox =
     document.querySelector(".upload-box");
 
+const uploadIcon =
+    document.querySelector(".upload-icon");
+
 
 if (auctionImage && uploadBox) {
+
+    /* ==========================================
+       CLICK CLOUD ICON
+    ========================================== */
+
+    if (uploadIcon) {
+
+        uploadIcon.addEventListener("click", function () {
+
+            auctionImage.click();
+
+        });
+
+    }
+
+
+    /* ==========================================
+       IMAGE SELECTED
+    ========================================== */
 
     auctionImage.addEventListener(
         "change",
@@ -320,13 +676,17 @@ if (auctionImage && uploadBox) {
 
             if (this.files.length > 0) {
 
-                uploadBox.querySelector("label").textContent =
+                uploadBox
+                    .querySelector("label")
+                    .textContent =
                     this.files[0].name;
 
             } else {
 
-                uploadBox.querySelector("label").textContent =
-                    "Drag & Drop Images Here";
+                uploadBox
+                    .querySelector("label")
+                    .textContent =
+                    "Click here to select image...";
 
             }
 
@@ -336,6 +696,6 @@ if (auctionImage && uploadBox) {
 }
 
 </script>
-
 </body>
+
 </html>

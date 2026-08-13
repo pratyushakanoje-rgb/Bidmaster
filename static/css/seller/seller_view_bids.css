@@ -453,3 +453,155 @@ td:nth-child(5) {
     }
 
 }
+/* =========================================================
+   ACTION COLUMN
+========================================================= */
+
+.action-cell {
+    text-align: center;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   ACCEPT BUTTON
+========================================================= */
+
+.accept-btn {
+    border: none;
+    outline: none;
+
+    padding: 10px 18px;
+
+    border-radius: 8px;
+
+    background: linear-gradient(
+        135deg,
+        #4f8cff,
+        #7b3ff2
+    );
+
+    color: white;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+
+.accept-btn:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 6px 18px rgba(91, 76, 255, 0.35);
+}
+
+
+.accept-btn:active {
+    transform: translateY(0);
+}
+
+
+/* =========================================================
+   STATUS
+========================================================= */
+
+.status {
+    display: inline-block;
+
+    padding: 6px 12px;
+
+    border-radius: 20px;
+
+    font-size: 13px;
+
+    font-weight: 600;
+}
+
+
+/* PENDING */
+
+.status.pending {
+    background: rgba(255, 193, 7, 0.12);
+    color: #ffc107;
+}
+
+
+/* ACCEPTED */
+
+.status.accepted {
+    background: rgba(40, 200, 120, 0.12);
+    color: #39d98a;
+}
+
+
+/* REJECTED */
+
+.status.rejected {
+    background: rgba(255, 70, 90, 0.12);
+    color: #ff6375;
+}
+
+
+/* =========================================================
+   ACCEPTED TEXT
+========================================================= */
+
+.accepted-text {
+    color: #39d98a;
+
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   REJECTED TEXT
+========================================================= */
+
+.rejected-text {
+    color: #ff6375;
+
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   BID AMOUNT
+========================================================= */
+
+.bid-amount {
+    color: #a779ff;
+
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   TABLE
+========================================================= */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+
+/* Keep action column from becoming too narrow */
+
+th:last-child,
+td:last-child {
+    min-width: 150px;
+}

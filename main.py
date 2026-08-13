@@ -1,4 +1,4 @@
-from flask import Flask, render_template, redirect, url_for, request, session
+from flask import Flask, render_template, redirect, url_for, request, session,flash
 from flask_mysqldb import MySQL
 from werkzeug.utils import secure_filename
 
@@ -420,34 +420,133 @@ def bidder_successful():
     email = request.form["email"]
     password = request.form["password"]
 
-    cur = mysql.connection.cursor()
+    cur = None
 
-    cur.execute("""
-        INSERT INTO user_registration
-        (
+    try:
+
+        cur = mysql.connection.cursor()
+
+        # ==========================================
+        # INSERT USER
+        # ==========================================
+
+        cur.execute("""
+            INSERT INTO user_registration
+            (
+                role,
+                name,
+                mobile,
+                email,
+                password,
+                status
+            )
+            VALUES
+            (
+                %s,
+                %s,
+                %s,
+                %s,
+                %s,
+                %s
+            )
+        """, (
             role,
             name,
             mobile,
             email,
             password,
-            status
+            "Pending"
+        ))
+
+        # ==========================================
+        # GET NEW USER ID
+        # ==========================================
+
+        new_user_id = cur.lastrowid
+
+        # ==========================================
+        # GET ALL ADMINS
+        # ==========================================
+
+        cur.execute("""
+            SELECT id
+            FROM user_registration
+            WHERE role = 'admin'
+        """)
+
+        admins = cur.fetchall()
+
+        # ==========================================
+        # CREATE ADMIN NOTIFICATION
+        # ==========================================
+
+        message = (
+            f"New bidder registered: "
+            f"{name} ({email}). "
+            f"The account is currently pending approval."
         )
-        VALUES (%s, %s, %s, %s, %s, %s)
-    """, (
-        role,
-        name,
-        mobile,
-        email,
-        password,
-        "Pending"
-    ))
 
-    mysql.connection.commit()
-    cur.close()
+        for admin in admins:
 
-    return render_template("bidder_successful.html")
+            admin_id = admin[0]
 
+            cur.execute("""
+                INSERT INTO notifications
+                (
+                    recipient_id,
+                    recipient_role,
+                    sender_id,
+                    sender_role,
+                    notification_type,
+                    message,
+                    auction_id,
+                    bid_id,
+                    is_read
+                )
+                VALUES
+                (
+                    %s,
+                    'admin',
+                    %s,
+                    'bidder',
+                    'user_registered',
+                    %s,
+                    NULL,
+                    NULL,
+                    0
+                )
+            """, (
+                admin_id,
+                new_user_id,
+                message
+            ))
 
+        # ==========================================
+        # COMMIT EVERYTHING
+        # ==========================================
+
+        mysql.connection.commit()
+
+        cur.close()
+
+        return render_template(
+            "bidder_successful.html"
+        )
+
+    except Exception as e:
+
+        if cur:
+            mysql.connection.rollback()
+            cur.close()
+
+        print(
+            "Bidder Registration Error:",
+            e
+        )
+
+        return (
+            f"Registration failed: {str(e)}"
+        ), 500
 # =========================================================
 # SELLER REGISTRATION
 # =========================================================
@@ -461,34 +560,133 @@ def seller_successful():
     email = request.form["email"]
     password = request.form["password"]
 
-    cur = mysql.connection.cursor()
+    cur = None
 
-    cur.execute("""
-        INSERT INTO user_registration
-        (
+    try:
+
+        cur = mysql.connection.cursor()
+
+        # ==========================================
+        # INSERT SELLER
+        # ==========================================
+
+        cur.execute("""
+            INSERT INTO user_registration
+            (
+                role,
+                name,
+                mobile,
+                email,
+                password,
+                status
+            )
+            VALUES
+            (
+                %s,
+                %s,
+                %s,
+                %s,
+                %s,
+                %s
+            )
+        """, (
             role,
             name,
             mobile,
             email,
             password,
-            status
+            "Pending"
+        ))
+
+        # ==========================================
+        # NEW SELLER ID
+        # ==========================================
+
+        new_user_id = cur.lastrowid
+
+        # ==========================================
+        # GET ALL ADMINS
+        # ==========================================
+
+        cur.execute("""
+            SELECT id
+            FROM user_registration
+            WHERE role = 'admin'
+        """)
+
+        admins = cur.fetchall()
+
+        # ==========================================
+        # ADMIN NOTIFICATION
+        # ==========================================
+
+        message = (
+            f"New seller registered: "
+            f"{name} ({email}). "
+            f"The seller account is currently pending approval."
         )
-        VALUES (%s, %s, %s, %s, %s, %s)
-    """, (
-        role,
-        name,
-        mobile,
-        email,
-        password,
-        "Pending"
-    ))
 
-    mysql.connection.commit()
-    cur.close()
+        for admin in admins:
 
-    return render_template("seller_successful.html")
+            admin_id = admin[0]
 
+            cur.execute("""
+                INSERT INTO notifications
+                (
+                    recipient_id,
+                    recipient_role,
+                    sender_id,
+                    sender_role,
+                    notification_type,
+                    message,
+                    auction_id,
+                    bid_id,
+                    is_read
+                )
+                VALUES
+                (
+                    %s,
+                    'admin',
+                    %s,
+                    'seller',
+                    'user_registered',
+                    %s,
+                    NULL,
+                    NULL,
+                    0
+                )
+            """, (
+                admin_id,
+                new_user_id,
+                message
+            ))
 
+        # ==========================================
+        # COMMIT
+        # ==========================================
+
+        mysql.connection.commit()
+
+        cur.close()
+
+        return render_template(
+            "seller_successful.html"
+        )
+
+    except Exception as e:
+
+        if cur:
+            mysql.connection.rollback()
+            cur.close()
+
+        print(
+            "Seller Registration Error:",
+            e
+        )
+
+        return (
+            f"Registration failed: {str(e)}"
+        ), 500
 # =========================================================
 # ADMIN PAGES
 # =========================================================
@@ -709,14 +907,110 @@ def reject_user(user_id):
 # OTHER ADMIN PAGES
 # =========================================================
 
-@app.route("/auctions")
+@app.route('/auctions')
 def auctions():
-    return render_template("admin/auctions.html")
+
+    cursor = mysql.connection.cursor()
+
+    # ==========================================
+    # AUCTIONS + SELLER + CURRENT/HIGHEST BID
+    # ==========================================
+
+    cursor.execute("""
+        SELECT
+            a.auction_id,
+            a.seller_id,
+            a.title,
+            a.description,
+            a.category,
+            a.image_path,
+            a.starting_price,
+            a.reserve_price,
+            a.starting_date,
+            a.ending_date,
+            a.status,
+            a.created_at,
+
+            u.name AS seller_name,
+            u.profile_pic AS seller_pic,
+
+            (
+                SELECT MAX(b.bid_amount)
+                FROM bids b
+                WHERE b.auction_id = a.auction_id
+            ) AS current_bid,
+
+            (
+                SELECT b.bidder_id
+                FROM bids b
+                WHERE b.auction_id = a.auction_id
+                ORDER BY b.bid_amount DESC, b.created_at DESC
+                LIMIT 1
+            ) AS highest_bidder_id,
+
+            (
+                SELECT u2.name
+                FROM user_registration u2
+                WHERE u2.id = (
+                    SELECT b2.bidder_id
+                    FROM bids b2
+                    WHERE b2.auction_id = a.auction_id
+                    ORDER BY b2.bid_amount DESC, b2.created_at DESC
+                    LIMIT 1
+                )
+                LIMIT 1
+            ) AS highest_bidder_name
+
+        FROM auctions a
+
+        LEFT JOIN user_registration u
+            ON a.seller_id = u.id
+
+        ORDER BY a.created_at DESC
+    """)
+
+    auctions = cursor.fetchall()
+
+    # ==========================================
+    # STATISTICS
+    # ==========================================
+
+    cursor.execute("SELECT COUNT(*) FROM auctions")
+    total_auctions = cursor.fetchone()[0]
+
+    cursor.execute("""
+        SELECT COUNT(*)
+        FROM auctions
+        WHERE status = 'Live'
+    """)
+    live_auctions = cursor.fetchone()[0]
+
+    cursor.execute("""
+        SELECT COUNT(*)
+        FROM auctions
+        WHERE status = 'Ended'
+    """)
+    completed_auctions = cursor.fetchone()[0]
+
+    cursor.execute("""
+        SELECT COUNT(*)
+        FROM auctions
+        WHERE status = 'Draft'
+    """)
+    pending_auctions = cursor.fetchone()[0]
+
+    cursor.close()
+
+    return render_template(
+        'admin/auctions.html',
+        auctions=auctions,
+        total_auctions=total_auctions,
+        live_auctions=live_auctions,
+        completed_auctions=completed_auctions,
+        pending_auctions=pending_auctions
+    )
 
 
-@app.route("/products")
-def products():
-    return render_template("admin/products.html")
 
 
 @app.route("/payments")
@@ -729,10 +1023,241 @@ def reports():
     return render_template("admin/reports.html")
 
 
+# =========================================================
+# ADMIN NOTIFICATIONS
+# =========================================================
+
 @app.route("/notifications")
 def notifications():
-    return render_template("admin/notifications.html")
 
+    # ==========================================
+    # CHECK ADMIN LOGIN
+    # ==========================================
+
+    if "user_id" not in session:
+        return redirect(
+            url_for("login")
+        )
+
+    # ==========================================
+    # CHECK ADMIN ROLE
+    # ==========================================
+
+    if session.get("role") != "admin":
+        return redirect(
+            url_for("login")
+        )
+
+    cur = None
+
+    try:
+
+        cur = mysql.connection.cursor()
+
+        # ==========================================
+        # GET ADMIN NOTIFICATIONS
+        # ==========================================
+
+        cur.execute("""
+            SELECT
+                notification_id,
+                recipient_id,
+                recipient_role,
+                sender_id,
+                sender_role,
+                notification_type,
+                message,
+                auction_id,
+                bid_id,
+                is_read,
+                created_at
+            FROM notifications
+            WHERE recipient_id = %s
+              AND recipient_role = 'admin'
+            ORDER BY created_at DESC
+        """, (
+            session["user_id"],
+        ))
+
+        notifications = cur.fetchall()
+
+        # ==========================================
+        # GET UNREAD COUNT
+        # ==========================================
+
+        cur.execute("""
+            SELECT COUNT(*)
+            FROM notifications
+            WHERE recipient_id = %s
+              AND recipient_role = 'admin'
+              AND is_read = 0
+        """, (
+            session["user_id"],
+        ))
+
+        unread_count = cur.fetchone()[0]
+
+        cur.close()
+
+        return render_template(
+            "admin/notifications.html",
+            notifications=notifications,
+            unread_count=unread_count
+        )
+
+    except Exception as e:
+
+        if cur:
+            cur.close()
+
+        print("====================================")
+        print("ADMIN NOTIFICATION ERROR")
+        print("====================================")
+        print("ERROR:", str(e))
+        print("====================================")
+
+        return (
+            "Something went wrong while loading admin notifications."
+        ), 500
+
+
+
+# =========================================================
+# MARK ADMIN NOTIFICATION AS READ
+# =========================================================
+
+@app.route(
+    "/admin_notifications/mark-read/<int:notification_id>",
+    methods=["POST"]
+)
+def mark_admin_notification_read(notification_id):
+
+    # ==========================================
+    # CHECK LOGIN
+    # ==========================================
+
+    if "user_id" not in session:
+        return redirect(
+            url_for("login")
+        )
+
+    # ==========================================
+    # CHECK ADMIN
+    # ==========================================
+
+    if session.get("role") != "admin":
+        return redirect(
+            url_for("login")
+        )
+
+    cur = None
+
+    try:
+
+        cur = mysql.connection.cursor()
+
+        cur.execute("""
+            UPDATE notifications
+            SET is_read = 1
+            WHERE notification_id = %s
+              AND recipient_id = %s
+              AND recipient_role = 'admin'
+        """, (
+            notification_id,
+            session["user_id"]
+        ))
+
+        mysql.connection.commit()
+
+        cur.close()
+
+        return redirect(
+            url_for("notifications")
+        )
+
+    except Exception as e:
+
+        if cur:
+            mysql.connection.rollback()
+            cur.close()
+
+        print(
+            "Admin Mark Notification Read Error:",
+            e
+        )
+
+        return (
+            "Something went wrong."
+        ), 500
+
+
+
+# =========================================================
+# MARK ALL ADMIN NOTIFICATIONS AS READ
+# =========================================================
+
+@app.route(
+    "/admin_notifications/mark-all-read",
+    methods=["POST"]
+)
+def mark_all_admin_notifications_read():
+
+    # ==========================================
+    # CHECK LOGIN
+    # ==========================================
+
+    if "user_id" not in session:
+        return redirect(
+            url_for("login")
+        )
+
+    # ==========================================
+    # CHECK ADMIN
+    # ==========================================
+
+    if session.get("role") != "admin":
+        return redirect(
+            url_for("login")
+        )
+
+    cur = None
+
+    try:
+
+        cur = mysql.connection.cursor()
+
+        cur.execute("""
+            UPDATE notifications
+            SET is_read = 1
+            WHERE recipient_id = %s
+              AND recipient_role = 'admin'
+              AND is_read = 0
+        """, (
+            session["user_id"],
+        ))
+
+        mysql.connection.commit()
+
+        cur.close()
+
+        return redirect(
+            url_for("notifications")
+        )
+
+    except Exception as e:
+
+        if cur:
+            mysql.connection.rollback()
+            cur.close()
+
+        print(
+            "Admin Mark All Notifications Error:",
+            e
+        )
+
+        return (
+            "Something went wrong."
+        ), 500
 
 @app.route("/feedback")
 def feedback():
@@ -1166,29 +1691,219 @@ def bidder_dashboard():
     # ==========================================
 
     if "user_id" not in session:
-        return redirect(
-            url_for("login")
-        )
-
+        return redirect(url_for("login"))
 
     # ==========================================
     # CHECK BIDDER ROLE
     # ==========================================
 
     if session.get("role") != "Bidder":
-        return redirect(
-            url_for("login")
-        )
+        return redirect(url_for("login"))
 
+    bidder_id = session["user_id"]
 
     # ==========================================
-    # DISPLAY BIDDER DASHBOARD
+    # DATABASE
+    # ==========================================
+
+    cur = mysql.connection.cursor()
+
+    # ==========================================
+    # ACTIVE BIDS COUNT
+    # ==========================================
+
+    cur.execute("""
+        SELECT COUNT(DISTINCT auction_id)
+        FROM bids
+        WHERE bidder_id = %s
+    """, (bidder_id,))
+
+    active_bids = cur.fetchone()[0]
+
+    # ==========================================
+    # WON AUCTIONS COUNT
+    # ==========================================
+
+    cur.execute("""
+        SELECT COUNT(*)
+        FROM bids
+        WHERE bidder_id = %s
+        AND bid_status = 'Won'
+    """, (bidder_id,))
+
+    won_auctions = cur.fetchone()[0]
+
+    # ==========================================
+    # TOTAL BIDS COUNT
+    # ==========================================
+
+    cur.execute("""
+        SELECT COUNT(*)
+        FROM bids
+        WHERE bidder_id = %s
+    """, (bidder_id,))
+
+    total_bids = cur.fetchone()[0]
+
+    # ==========================================
+    # UNREAD NOTIFICATIONS COUNT
+    # ==========================================
+
+    cur.execute("""
+        SELECT COUNT(*)
+        FROM notifications
+        WHERE recipient_id = %s
+        AND recipient_role = 'bidder'
+        AND is_read = 0
+    """, (bidder_id,))
+
+    unread_notifications = cur.fetchone()[0]
+
+    # ==========================================
+    # ACTIVE BIDS TABLE
+    # ==========================================
+
+    cur.execute("""
+        SELECT
+            a.title,
+
+            COALESCE(
+                MAX(b2.bid_amount),
+                a.starting_price
+            ) AS current_bid,
+
+            b.bid_amount,
+
+            a.ending_date
+
+        FROM bids b
+
+        INNER JOIN auctions a
+            ON b.auction_id = a.auction_id
+
+        LEFT JOIN bids b2
+            ON a.auction_id = b2.auction_id
+
+        WHERE b.bidder_id = %s
+        AND a.status = 'Live'
+
+        GROUP BY
+            a.auction_id,
+            a.title,
+            b.bid_amount,
+            a.ending_date
+
+        ORDER BY a.ending_date ASC
+        LIMIT 5
+    """, (bidder_id,))
+
+    active_bid_rows = cur.fetchall()
+
+    # ==========================================
+    # RECENT ACTIVITY
+    # ==========================================
+
+    cur.execute("""
+        SELECT
+            notification_type,
+            message,
+            created_at
+
+        FROM notifications
+
+        WHERE recipient_id = %s
+        AND recipient_role = 'bidder'
+
+        ORDER BY created_at DESC
+        LIMIT 2
+    """, (bidder_id,))
+
+    recent_activity_rows = cur.fetchall()
+
+    # ==========================================
+    # GET PROFILE PICTURE
+    # ==========================================
+
+    cur.execute("""
+        SELECT profile_pic
+        FROM user_registration
+        WHERE id = %s
+    """, (bidder_id,))
+
+    profile_row = cur.fetchone()
+
+    profile_pic = None
+
+    if profile_row and profile_row[0]:
+        profile_pic = profile_row[0]
+
+    # ==========================================
+    # CONVERT ACTIVE BIDS
+    # ==========================================
+
+    active_bid_list = []
+
+    for row in active_bid_rows:
+
+        active_bid_list.append({
+
+            "title": row[0],
+
+            "current_bid": row[1],
+
+            "your_bid": row[2],
+
+            "time_left": get_time_left(row[3])
+
+        })
+
+    # ==========================================
+    # CONVERT RECENT ACTIVITIES
+    # ==========================================
+
+    recent_activities = []
+
+    for row in recent_activity_rows:
+
+        recent_activities.append({
+
+            "type": row[0],
+
+            "message": row[1],
+
+            "created_at": row[2]
+
+        })
+
+    # ==========================================
+    # CLOSE DATABASE
+    # ==========================================
+
+    cur.close()
+
+    # ==========================================
+    # DISPLAY DASHBOARD
     # ==========================================
 
     return render_template(
-        "bidder/bidder_dash.html"
-    )
+        "bidder/bidder_dash.html",
 
+        active_bids=active_bids,
+
+        won_auctions=won_auctions,
+
+        total_bids=total_bids,
+
+        unread_notifications=unread_notifications,
+
+        bidder_name=session.get("name"),
+
+        active_bid_list=active_bid_list,
+
+        recent_activities=recent_activities,
+
+        profile_pic=profile_pic
+    )
 
 # =========================================================
 # BIDDER BROWSE AUCTIONS
@@ -1308,9 +2023,7 @@ def browse_auction():
     )
 
 
-# =========================================================
-# BIDDER AUCTION DETAILS
-# =========================================================
+
 
 # =========================================================
 # BIDDER AUCTION DETAILS
@@ -1505,9 +2218,38 @@ def bidder_auction_details(auction_id):
     )
 
 # =========================================================
-# BIDDER PLACE BID
+# GET AUCTION IMAGE
 # =========================================================
 
+@app.route("/auction_image/<int:auction_id>")
+def auction_image(auction_id):
+
+    cur = mysql.connection.cursor()
+
+    cur.execute("""
+        SELECT image_path
+        FROM auctions
+        WHERE auction_id = %s
+    """, (auction_id,))
+
+    row = cur.fetchone()
+
+    cur.close()
+
+    if not row or not row[0]:
+        return redirect(
+            url_for(
+                "static",
+                filename="image/default-auction.png"
+            )
+        )
+
+    return redirect(
+        url_for(
+            "static",
+            filename=row[0]
+        )
+    )
 @app.route("/place_bid/<int:auction_id>", methods=["POST"])
 def place_bid(auction_id):
 
@@ -1592,6 +2334,7 @@ def place_bid(auction_id):
             SELECT
                 auction_id,
                 seller_id,
+                title,
                 starting_price,
                 reserve_price,
                 starting_date,
@@ -1616,9 +2359,10 @@ def place_bid(auction_id):
             )
 
         seller_id = auction[1]
-        starting_price = auction[2]
-        ending_date = auction[5]
-        auction_status = auction[6]
+        auction_title = auction[2]
+        starting_price = auction[3]
+        ending_date = auction[6]
+        auction_status = auction[7]
 
         # ==========================================
         # SELLER CANNOT BID ON OWN AUCTION
@@ -1743,6 +2487,55 @@ def place_bid(auction_id):
         ))
 
         # ==========================================
+        # GET NEW BID ID
+        # ==========================================
+
+        bid_id = cur.lastrowid
+
+        # ==========================================
+        # CREATE SELLER NOTIFICATION
+        # ==========================================
+
+        seller_message = (
+            f'New bid of ₹{bid_amount:,.2f} has been placed '
+            f'on your auction "{auction_title}".'
+        )
+
+        cur.execute("""
+            INSERT INTO notifications
+            (
+                recipient_id,
+                recipient_role,
+                sender_id,
+                sender_role,
+                notification_type,
+                message,
+                auction_id,
+                bid_id,
+                is_read
+            )
+            VALUES
+            (
+                %s,
+                'seller',
+                %s,
+                'bidder',
+                %s,
+                %s,
+                %s,
+                %s,
+                0
+            )
+        """, (
+            seller_id,
+            bidder_id,
+            "new_bid",
+            seller_message,
+            auction_id,
+            bid_id
+        ))
+
+        # ==========================================
         # SAVE BID
         # ==========================================
 
@@ -1771,7 +2564,6 @@ def place_bid(auction_id):
 # =========================================================
 # BIDDER MY BIDS
 # =========================================================
-
 @app.route("/bidder_mybids")
 def bidder_mybids():
 
@@ -1802,7 +2594,8 @@ def bidder_mybids():
     cur = mysql.connection.cursor()
 
     # ==========================================
-    # GET ALL BIDS OF LOGGED-IN BIDDER
+    # GET ONLY HIGHEST BID OF BIDDER
+    # FOR EACH AUCTION
     # ==========================================
 
     cur.execute("""
@@ -1831,10 +2624,27 @@ def bidder_mybids():
         INNER JOIN auctions a
             ON b.auction_id = a.auction_id
 
+        INNER JOIN (
+            SELECT
+                auction_id,
+                MAX(bid_amount) AS max_bid
+
+            FROM bids
+
+            WHERE bidder_id = %s
+
+            GROUP BY auction_id
+
+        ) highest
+
+            ON b.auction_id = highest.auction_id
+            AND b.bid_amount = highest.max_bid
+
         WHERE b.bidder_id = %s
 
         ORDER BY b.created_at DESC, b.bid_id DESC
-    """, (bidder_id,))
+
+    """, (bidder_id, bidder_id))
 
     bid_rows = cur.fetchall()
 
@@ -1874,7 +2684,7 @@ def bidder_mybids():
         auction_created_at = row[16]
 
         # ==========================================
-        # GET HIGHEST BID
+        # GET CURRENT HIGHEST BID
         # ==========================================
 
         cur.execute("""
@@ -1884,13 +2694,18 @@ def bidder_mybids():
                 bid_amount,
                 bid_status,
                 created_at
+
             FROM bids
+
             WHERE auction_id = %s
+
             ORDER BY
                 bid_amount DESC,
                 created_at ASC,
                 bid_id ASC
+
             LIMIT 1
+
         """, (auction_id,))
 
         highest_bid_row = cur.fetchone()
@@ -1940,29 +2755,17 @@ def bidder_mybids():
         auction = {
 
             "auction_id": auction_id,
-
             "seller_id": seller_id,
-
             "title": title,
-
             "description": description,
-
             "category": category,
-
             "image_path": image_path,
-
             "starting_price": starting_price,
-
             "reserve_price": reserve_price,
-
             "starting_date": starting_date,
-
             "ending_date": ending_date,
-
             "status": auction_status,
-
             "created_at": auction_created_at,
-
             "current_bid": current_bid
 
         }
@@ -1974,15 +2777,10 @@ def bidder_mybids():
         bid = {
 
             "bid_id": bid_id,
-
             "auction_id": auction_id,
-
             "bidder_id": bid_bidder_id,
-
             "bid_amount": bid_amount,
-
             "bid_status": bid_status,
-
             "created_at": bid_created_at
 
         }
@@ -1994,15 +2792,10 @@ def bidder_mybids():
         bid_data.append({
 
             "bid": bid,
-
             "auction": auction,
-
             "bid_amount": bid_amount,
-
             "current_bid": current_bid,
-
             "is_highest_bidder": is_highest_bidder,
-
             "time_left": time_left
 
         })
@@ -2029,69 +2822,451 @@ def bidder_mybids():
 @app.route("/bidder_watchlist")
 def bidder_watchlist():
 
+    # ==========================================
+    # CHECK LOGIN
+    # ==========================================
+
     if "user_id" not in session:
         return redirect(
             url_for("login")
         )
 
+    # ==========================================
+    # CHECK BIDDER ROLE
+    # ==========================================
+
     if session.get("role") != "Bidder":
         return redirect(
             url_for("login")
         )
+
+    # ==========================================
+    # DISPLAY WATCHLIST PAGE
+    # ==========================================
 
     return render_template(
         "bidder/bidder_watchlist.html"
     )
-
-
 # =========================================================
-# BIDDER FEEDBACK
+# BIDDER FEEDBACK PAGE
 # =========================================================
 
-@app.route("/bidder_feedback")
+@app.route("/bidder_feedback", methods=["GET", "POST"])
 def bidder_feedback():
 
+    # ------------------------------
+    # LOGIN CHECK
+    # ------------------------------
     if "user_id" not in session:
-        return redirect(
-            url_for("login")
-        )
+        return redirect(url_for("login"))
 
     if session.get("role") != "Bidder":
-        return redirect(
-            url_for("login")
-        )
+        return redirect(url_for("login"))
 
-    return render_template(
-        "bidder/bidder_feedback.html"
+    bidder_id = session["user_id"]
+
+    cur = mysql.connection.cursor()
+
+    # =====================================================
+    # SUBMIT REVIEW
+    # =====================================================
+    if request.method == "POST":
+
+        auction_id = request.form.get("auction_id")
+        rating = request.form.get("rating")
+        review_text = request.form.get("review_text")
+
+        # Selected auction
+        cur.execute("""
+            SELECT seller_id, title
+            FROM auctions
+            WHERE auction_id = %s
+        """, (auction_id,))
+
+        auction = cur.fetchone()
+
+        if auction:
+            seller_id = auction[0]
+            auction_title = auction[1]
+
+            # seller_reviews table मध्ये save करा
+            cur.execute("""
+                INSERT INTO seller_reviews
+                (seller_id, bidder_id, auction_title, rating, review_text)
+                VALUES (%s, %s, %s, %s, %s)
+            """, (
+                seller_id,
+                bidder_id,
+                auction_title,
+                rating,
+                review_text
+            ))
+
+            mysql.connection.commit()
+            flash("Review submitted successfully!", "success")
+
+        return redirect(url_for("bidder_feedback"))
+
+    # =====================================================
+    # DROPDOWN
+    # =====================================================
+    cur.execute("""
+        SELECT DISTINCT
+            a.auction_id,
+            a.title
+        FROM bids b
+        JOIN auctions a
+            ON b.auction_id = a.auction_id
+        WHERE b.bidder_id = %s
+        ORDER BY a.title ASC
+    """, (bidder_id,))
+
+    auctions = cur.fetchall()
+
+    # =====================================================
+    # COMMUNITY REVIEWS
+    # =====================================================
+    cur.execute("""
+        SELECT
+            u.name,
+            sr.auction_title,
+            sr.rating,
+            sr.review_text,
+            sr.created_at
+        FROM seller_reviews sr
+        JOIN user_registration u
+            ON sr.bidder_id = u.id
+        ORDER BY sr.created_at DESC
+    """)
+
+    reviews = cur.fetchall()
+
+    # =====================================================
+    # SUMMARY STATS
+    # =====================================================
+    cur.execute("""
+        SELECT AVG(rating), COUNT(*)
+        FROM seller_reviews
+    """)
+
+    stats = cur.fetchone()
+
+    average_rating = round(stats[0], 1) if stats[0] else 0
+    total_reviews = stats[1] if stats[1] else 0
+
+    cur.execute("""
+        SELECT COUNT(*)
+        FROM seller_reviews
+        WHERE rating >= 4
+    """)
+
+    positive = cur.fetchone()[0]
+
+    positive_feedback = (
+        int((positive / total_reviews) * 100)
+        if total_reviews else 0
     )
 
+    cur.close()
 
+    return render_template(
+        "bidder/bidder_feedback.html",
+        auctions=auctions,
+        reviews=reviews,
+        average_rating=average_rating,
+        total_reviews=total_reviews,
+        positive_feedback=positive_feedback
+    )
 # =========================================================
 # BIDDER NOTIFICATIONS
 # =========================================================
-
 @app.route("/bidder_notifications")
 def bidder_notifications():
 
+    # =====================================================
+    # CHECK LOGIN
+    # =====================================================
+
     if "user_id" not in session:
-        return redirect(
-            url_for("login")
-        )
+        return redirect(url_for("login"))
+
+    # =====================================================
+    # CHECK ROLE
+    # =====================================================
 
     if session.get("role") != "Bidder":
-        return redirect(
-            url_for("login")
+        return redirect(url_for("login"))
+
+    bidder_id = session["user_id"]
+
+    cur = None
+
+    try:
+
+        cur = mysql.connection.cursor()
+
+        print("====================================")
+        print("BIDDER NOTIFICATION DEBUG")
+        print("Logged-in bidder ID:", bidder_id)
+        print("Logged-in role:", session.get("role"))
+        print("====================================")
+
+        # =================================================
+        # GET NOTIFICATIONS
+        # =================================================
+
+        cur.execute("""
+            SELECT
+                notification_id,
+                recipient_id,
+                recipient_role,
+                sender_id,
+                sender_role,
+                notification_type,
+                message,
+                auction_id,
+                bid_id,
+                is_read,
+                created_at
+            FROM notifications
+            WHERE recipient_id = %s
+              AND recipient_role = 'bidder'
+            ORDER BY created_at DESC
+        """, (bidder_id,))
+
+        notifications = cur.fetchall()
+
+        print("Notifications found:", len(notifications))
+        print("Notification data:", notifications)
+
+        # =================================================
+        # GET UNREAD COUNT
+        # =================================================
+
+        cur.execute("""
+            SELECT COUNT(*)
+            FROM notifications
+            WHERE recipient_id = %s
+              AND recipient_role = 'bidder'
+              AND is_read = 0
+        """, (bidder_id,))
+
+        result = cur.fetchone()
+
+        print("Unread query result:", result)
+
+        unread_count = result[0] if result else 0
+
+        print("Unread count:", unread_count)
+
+        # =================================================
+        # CLOSE
+        # =================================================
+
+        cur.close()
+
+        # =================================================
+        # SEND TO TEMPLATE
+        # =================================================
+
+        return render_template(
+            "bidder/bidder_notifications.html",
+            notifications=notifications,
+            unread_count=unread_count
         )
 
-    return render_template(
-        "bidder/bidder_notifications.html"
-    )
+    except Exception as e:
+
+        print("====================================")
+        print("BIDDER NOTIFICATION ERROR")
+        print(type(e).__name__)
+        print(str(e))
+        print("====================================")
+
+        if cur:
+            cur.close()
+
+        return (
+            "Bidder notification database error: "
+            + str(e)
+        ), 500
 
 
 # =========================================================
-# BIDDER PROFILE
+# BIDDER mark-notification
+# =========================================================
+@app.route(
+        "/mark-bidder-notification-read/<int:notification_id>",
+        methods=["POST"]
+ )
+def mark_bidder_notification_read(notification_id):
+
+        # -----------------------------------------------------
+        # CHECK LOGIN
+        # -----------------------------------------------------
+
+        if "user_id" not in session:
+            return redirect(url_for("login"))
+
+        # -----------------------------------------------------
+        # CHECK ROLE
+        # -----------------------------------------------------
+
+        if session.get("role") != "Bidder":
+            return redirect(url_for("login"))
+
+        bidder_id = session["user_id"]
+
+        cur = None
+
+        try:
+
+            cur = mysql.connection.cursor()
+
+            # -------------------------------------------------
+            # MARK ONLY THIS BIDDER'S NOTIFICATION AS READ
+            # -------------------------------------------------
+
+            cur.execute("""
+                UPDATE notifications
+                SET is_read = 1
+                WHERE notification_id = %s
+                  AND recipient_id = %s
+                  AND recipient_role = 'bidder'
+            """, (
+                notification_id,
+                bidder_id
+            ))
+
+            mysql.connection.commit()
+
+            cur.close()
+
+            # -------------------------------------------------
+            # RETURN TO NOTIFICATIONS
+            # -------------------------------------------------
+
+            return redirect(
+                url_for("bidder_notifications")
+            )
+
+        except Exception as e:
+
+            if cur:
+                mysql.connection.rollback()
+                cur.close()
+
+            print("Mark Bidder Notification Read Error:", e)
+
+            return (
+                "Something went wrong while marking notification as read."
+            ), 500
+# =========================================================
+# MARK ALL BIDDER NOTIFICATIONS AS READ
 # =========================================================
 
+@app.route(
+    "/bidder_notifications/mark-all-read",
+    methods=["POST"]
+)
+def mark_all_bidder_notifications_read():
+
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+
+    if session.get("role") != "Bidder":
+        return redirect(url_for("login"))
+
+    bidder_id = session["user_id"]
+
+    cur = mysql.connection.cursor()
+
+    try:
+
+        cur.execute("""
+            UPDATE notifications
+
+            SET is_read = 1
+
+            WHERE recipient_id = %s
+            AND recipient_role = 'bidder'
+            AND is_read = 0
+        """, (bidder_id,))
+
+        mysql.connection.commit()
+
+        cur.close()
+
+        return redirect(
+            url_for("bidder_notifications")
+        )
+
+    except Exception as e:
+
+        mysql.connection.rollback()
+
+        cur.close()
+
+        print(
+            "Mark All Notifications Error:",
+            e
+        )
+
+        return "Something went wrong.", 500
+
+# =========================================================
+    # DELETE BIDDER NOTIFICATION
+    # =========================================================
+
+@app.route(
+        "/bidder_notifications/delete/<int:notification_id>",
+        methods=["POST"]
+)
+def delete_bidder_notification(notification_id):
+
+        if "user_id" not in session:
+            return redirect(url_for("login"))
+
+        if session.get("role") != "Bidder":
+            return redirect(url_for("login"))
+
+        bidder_id = session["user_id"]
+
+        cur = mysql.connection.cursor()
+
+        try:
+
+            cur.execute("""
+                DELETE FROM notifications
+
+                WHERE notification_id = %s
+                AND recipient_id = %s
+                AND recipient_role = 'bidder'
+            """, (
+                notification_id,
+                bidder_id
+            ))
+
+            mysql.connection.commit()
+
+            cur.close()
+
+            return redirect(
+                url_for("bidder_notifications")
+            )
+
+        except Exception as e:
+
+            mysql.connection.rollback()
+
+            cur.close()
+
+            print(
+                "Delete Notification Error:",
+                e
+            )
+
+            return "Something went wrong.", 500
 # =========================================================
 # BIDDER PROFILE
 # =========================================================
@@ -2352,6 +3527,7 @@ def seller_dashboard():
 # SELLER MY AUCTIONS
 # =========================================================
 
+
 @app.route("/seller_my_auctions")
 def seller_my_auctions():
 
@@ -2426,7 +3602,6 @@ def seller_my_auctions():
         "seller/seller_my_auctions.html",
         auctions=auctions
     )
-
 
 # =========================================================
 # SELLER ADD AUCTION
@@ -2767,6 +3942,69 @@ def seller_add_auctions():
         "Live"
     ))
 
+    # ==========================================
+    # GET NEW AUCTION ID
+    # ==========================================
+
+    auction_id = cur.lastrowid
+
+    # ==========================================
+    # GET ALL ADMINS
+    # ==========================================
+
+    cur.execute("""
+        SELECT id
+        FROM user_registration
+        WHERE role = 'admin'
+    """)
+
+    admins = cur.fetchall()
+
+    # ==========================================
+    # ADMIN AUCTION NOTIFICATION
+    # ==========================================
+
+    message = (
+        f'New auction "{title}" has been added '
+        f'by seller {session.get("name", "Unknown")}. '
+        f'Starting price: ₹{starting_price_value:,.2f}.'
+    )
+
+    for admin in admins:
+        admin_id = admin[0]
+
+        cur.execute("""
+            INSERT INTO notifications
+            (
+                recipient_id,
+                recipient_role,
+                sender_id,
+                sender_role,
+                notification_type,
+                message,
+                auction_id,
+                bid_id,
+                is_read
+            )
+            VALUES
+            (
+                %s,
+                'admin',
+                %s,
+                'seller',
+                'auction_added',
+                %s,
+                %s,
+                NULL,
+                0
+            )
+        """, (
+            admin_id,
+            seller_id,
+            message,
+            auction_id
+        ))
+
 
     # ==========================================
     # SAVE
@@ -2784,14 +4022,10 @@ def seller_add_auctions():
     return redirect(
         url_for("seller_my_auctions")
     )
-
-
 # =========================================================
 # SELLER OTHER PAGES
 # =========================================================
-# =========================================================
-# SELLER BIDS
-# =========================================================
+
 # =========================================================
 # SELLER BIDS
 # =========================================================
@@ -2889,10 +4123,88 @@ def seller_bids():
         "seller/seller_bids.html",
         auctions=auctions
     )
+# =========================================================
+# SELLER REVIEWS
+# =========================================================
+
 @app.route("/seller_reviews")
 def seller_reviews():
+
+    # ------------------------------------------
+    # LOGIN CHECK
+    # ------------------------------------------
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+
+    # ------------------------------------------
+    # ROLE CHECK
+    # ------------------------------------------
+    if session.get("role") != "Seller":
+        return redirect(url_for("login"))
+
+    seller_id = session["user_id"]
+
+    cur = mysql.connection.cursor()
+
+    # ------------------------------------------
+    # GET ALL REVIEWS OF THIS SELLER
+    # ------------------------------------------
+    cur.execute("""
+        SELECT
+            sr.review_id,
+            u.name,
+            sr.auction_title,
+            sr.rating,
+            sr.review_text,
+            sr.created_at
+        FROM seller_reviews sr
+        JOIN user_registration u
+            ON sr.bidder_id = u.id
+        WHERE sr.seller_id = %s
+        ORDER BY sr.created_at DESC
+    """, (seller_id,))
+
+    review_rows = cur.fetchall()
+
+    # ------------------------------------------
+    # AVERAGE RATING
+    # ------------------------------------------
+    cur.execute("""
+        SELECT AVG(rating), COUNT(*)
+        FROM seller_reviews
+        WHERE seller_id = %s
+    """, (seller_id,))
+
+    stats = cur.fetchone()
+
+    average_rating = round(stats[0], 1) if stats[0] else 0
+    total_reviews = stats[1] if stats[1] else 0
+
+    # ------------------------------------------
+    # POSITIVE FEEDBACK %
+    # ------------------------------------------
+    cur.execute("""
+        SELECT COUNT(*)
+        FROM seller_reviews
+        WHERE seller_id = %s
+        AND rating >= 4
+    """, (seller_id,))
+
+    positive_count = cur.fetchone()[0]
+
+    if total_reviews > 0:
+        positive_feedback = int((positive_count / total_reviews) * 100)
+    else:
+        positive_feedback = 0
+
+    cur.close()
+
     return render_template(
-        "seller/seller_reviews.html"
+        "seller/seller_reviews.html",
+        reviews=review_rows,
+        average_rating=average_rating,
+        total_reviews=total_reviews,
+        positive_feedback=positive_feedback
     )
 
 
@@ -3021,6 +4333,59 @@ def seller_profile():
     """, (user_id,))
 
     user = cur.fetchone()
+
+    # =====================================================
+    # GET TOTAL AUCTIONS LISTED BY THIS SELLER
+    # =====================================================
+
+    cur.execute("""
+        SELECT COUNT(*)
+        FROM auctions
+        WHERE seller_id = %s
+    """, (user_id,))
+
+    total_auctions = cur.fetchone()[0]
+
+    # =====================================================
+    # GET TOTAL ACTIVE / LIVE AUCTIONS
+    # =====================================================
+
+    cur.execute("""
+        SELECT COUNT(*)
+        FROM auctions
+        WHERE seller_id = %s
+        AND status = 'Live'
+    """, (user_id,))
+
+    active_auctions = cur.fetchone()[0]
+
+    # =====================================================
+    # GET TOTAL ENDED / CLOSED AUCTIONS
+    # =====================================================
+
+    cur.execute("""
+        SELECT COUNT(*)
+        FROM auctions
+        WHERE seller_id = %s
+        AND status = 'ended'
+    """, (user_id,))
+
+    ended_auctions = cur.fetchone()[0]
+
+    # =====================================================
+    # GET TOTAL BIDS ON ALL AUCTIONS OF THIS SELLER
+    # =====================================================
+
+    cur.execute("""
+        SELECT COUNT(*)
+        FROM bids b
+        INNER JOIN auctions a
+            ON b.auction_id = a.auction_id
+        WHERE a.seller_id = %s
+    """, (user_id,))
+
+    total_bids = cur.fetchone()[0]
+
     cur.close()
 
     seller = {
@@ -3032,24 +4397,104 @@ def seller_profile():
         "address": user[5],
         "created_at": user[6],
         "status": user[7],
-        "profile_pic": user[8]
+        "profile_pic": user[8],
+
+        "total_auctions": total_auctions,
+        "active_auctions": active_auctions,
+        "ended_auctions": ended_auctions,
+        "total_bids": total_bids
     }
 
     return render_template(
         "seller/seller_profile.html",
         seller=seller
     )
-
 # =========================================================
 # SELLER NOTIFICATIONS
 # =========================================================
-
 @app.route("/seller_notifications")
 def seller_notifications():
 
-    return render_template(
-        "seller/seller_notification.html"
-    )
+    # ==========================================
+    # CHECK LOGIN
+    # ==========================================
+
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+
+    # ==========================================
+    # CHECK SELLER ROLE
+    # ==========================================
+
+    if session.get("role") != "Seller":
+        return redirect(url_for("login"))
+
+    seller_id = session["user_id"]
+
+    cur = mysql.connection.cursor()
+
+    try:
+
+        # ==========================================
+        # GET SELLER NOTIFICATIONS
+        # ==========================================
+
+        cur.execute("""
+            SELECT
+                notification_id,
+                notification_type,
+                message,
+                auction_id,
+                bid_id,
+                is_read,
+                created_at
+
+            FROM notifications
+
+            WHERE recipient_id = %s
+            AND recipient_role = 'seller'
+
+            ORDER BY created_at DESC
+        """, (seller_id,))
+
+        notifications = cur.fetchall()
+
+
+        # ==========================================
+        # UNREAD COUNT
+        # ==========================================
+
+        cur.execute("""
+            SELECT COUNT(*)
+            FROM notifications
+            WHERE recipient_id = %s
+            AND recipient_role = 'seller'
+            AND is_read = 0
+        """, (seller_id,))
+
+        unread_count = cur.fetchone()[0]
+
+
+        cur.close()
+
+
+        return render_template(
+            "seller/seller_notification.html",
+            notifications=notifications,
+            unread_count=unread_count
+        )
+
+
+    except Exception as e:
+
+        if cur:
+            cur.close()
+
+        print("Seller Notification Error:", e)
+
+        return (
+            "Something went wrong while loading seller notifications."
+        ), 500
 
 
 # =========================================================
@@ -3553,7 +4998,6 @@ def seller_view_bids(auction_id):
         bids=bids
     )
 
-
 # =========================================================
 # SELLER LIVE AUCTIONS
 # =========================================================
@@ -3565,6 +5009,758 @@ def seller_live_auctions():
         "seller/seller_live_auctions.html"
     )
 
+@app.route('/accept-bid/<int:bid_id>', methods=['POST'])
+def accept_bid(bid_id):
+
+    cur = None
+
+    try:
+
+        # =====================================================
+        # CHECK SELLER LOGIN
+        # =====================================================
+
+        if "user_id" not in session:
+            return redirect(url_for("login"))
+
+        if session.get("role") != "Seller":
+            return redirect(url_for("login"))
+
+        seller_id = session["user_id"]
+
+
+        # =====================================================
+        # DATABASE CURSOR
+        # =====================================================
+
+        cur = mysql.connection.cursor()
+
+
+        # =====================================================
+        # GET BID + AUCTION INFORMATION
+        # =====================================================
+
+        cur.execute("""
+            SELECT
+                b.bid_id,
+                b.auction_id,
+                b.bidder_id,
+                b.bid_amount,
+                b.bid_status,
+
+                a.title,
+                a.status,
+                a.seller_id
+
+            FROM bids b
+
+            INNER JOIN auctions a
+                ON b.auction_id = a.auction_id
+
+            WHERE b.bid_id = %s
+
+            FOR UPDATE
+        """, (bid_id,))
+
+        bid = cur.fetchone()
+
+
+        # =====================================================
+        # BID NOT FOUND
+        # =====================================================
+
+        if not bid:
+
+            cur.close()
+
+            return "Bid not found", 404
+
+
+        # =====================================================
+        # GET DATA
+        # =====================================================
+
+        selected_bid_id = bid[0]
+        auction_id = bid[1]
+        winner_bidder_id = bid[2]
+        bid_amount = bid[3]
+        current_bid_status = bid[4]
+
+        auction_title = bid[5]
+        auction_status = bid[6]
+        auction_seller_id = bid[7]
+
+
+        # =====================================================
+        # SECURITY CHECK
+        # SELLER MUST OWN THE AUCTION
+        # =====================================================
+
+        if auction_seller_id != seller_id:
+
+            cur.close()
+
+            return "Unauthorized", 403
+
+
+        # =====================================================
+        # AUCTION MUST BE LIVE
+        # =====================================================
+
+        if auction_status != "Live":
+
+            cur.close()
+
+            return (
+                "This auction is no longer live. "
+                "A bid cannot be accepted."
+            ), 400
+
+
+        # =====================================================
+        # BID MUST BE PENDING
+        # =====================================================
+
+        if current_bid_status != "Pending":
+
+            cur.close()
+
+            return (
+                "This bid has already been processed."
+            ), 400
+
+
+        # =====================================================
+        # 1. ACCEPT SELECTED BID
+        # =====================================================
+
+        cur.execute("""
+            UPDATE bids
+
+            SET bid_status = 'won'
+
+            WHERE bid_id = %s
+        """, (selected_bid_id,))
+
+
+        # =====================================================
+        # 2. GET ALL OTHER BIDDERS
+        # =====================================================
+
+        cur.execute("""
+            SELECT
+                bid_id,
+                bidder_id
+
+            FROM bids
+
+            WHERE auction_id = %s
+            AND bid_id != %s
+        """, (
+            auction_id,
+            selected_bid_id
+        ))
+
+        other_bids = cur.fetchall()
+
+
+        # =====================================================
+        # 3. REJECT ALL OTHER BIDS
+        # =====================================================
+
+        cur.execute("""
+            UPDATE bids
+
+            SET bid_status = 'Lost'
+
+            WHERE auction_id = %s
+            AND bid_id != %s
+        """, (
+            auction_id,
+            selected_bid_id
+        ))
+
+
+        # =====================================================
+        # 4. END AUCTION
+        # =====================================================
+
+        cur.execute("""
+            UPDATE auctions
+
+            SET status = 'Ended'
+
+            WHERE auction_id = %s
+        """, (auction_id,))
+
+
+        # =====================================================
+        # 5. NOTIFICATION FOR WINNING BIDDER
+        # =====================================================
+
+        winner_message = (
+            f"Congratulations! Your bid of "
+            f"₹{float(bid_amount):,.2f} for "
+            f"'{auction_title}' has been accepted. "
+            f"You are the winner!"
+        )
+
+
+        cur.execute("""
+            INSERT INTO notifications
+            (
+                recipient_id,
+                recipient_role,
+                sender_id,
+                sender_role,
+                notification_type,
+                message,
+                auction_id,
+                bid_id,
+                is_read
+            )
+
+            VALUES
+            (
+                %s,
+                'bidder',
+                %s,
+                'seller',
+                %s,
+                %s,
+                %s,
+                %s,
+                0
+            )
+        """, (
+            winner_bidder_id,
+            seller_id,
+            "bid_accepted",
+            winner_message,
+            auction_id,
+            selected_bid_id
+        ))
+
+
+        # =====================================================
+        # 6. NOTIFICATION FOR OTHER BIDDERS
+        # =====================================================
+
+        for other_bid in other_bids:
+
+            other_bid_id = other_bid[0]
+            other_bidder_id = other_bid[1]
+
+
+            rejected_message = (
+                f"Your bid for '{auction_title}' "
+                f"was not accepted. "
+                f"Another bidder has won this auction."
+            )
+
+
+            cur.execute("""
+                INSERT INTO notifications
+                (
+                    recipient_id,
+                    recipient_role,
+                    sender_id,
+                    sender_role,
+                    notification_type,
+                    message,
+                    auction_id,
+                    bid_id,
+                    is_read
+                )
+
+                VALUES
+                (
+                    %s,
+                    'bidder',
+                    %s,
+                    'seller',
+                    %s,
+                    %s,
+                    %s,
+                    %s,
+                    0
+                )
+            """, (
+                other_bidder_id,
+                seller_id,
+                "bid_rejected",
+                rejected_message,
+                auction_id,
+                other_bid_id
+            ))
+
+
+        # =====================================================
+        # COMMIT EVERYTHING
+        # =====================================================
+
+        mysql.connection.commit()
+
+
+        # =====================================================
+        # CLOSE CURSOR
+        # =====================================================
+
+        cur.close()
+
+
+        # =====================================================
+        # RETURN TO VIEW BIDS
+        # =====================================================
+
+        return redirect(
+            url_for(
+                "seller_view_bids",
+                auction_id=auction_id
+            )
+        )
+
+
+
+    except Exception as e:
+
+        if cur:
+
+            try:
+
+                mysql.connection.rollback()
+
+            except:
+
+                pass
+
+            try:
+
+                cur.close()
+
+            except:
+
+                pass
+
+        print("\n==========================================")
+
+        print("ACCEPT BID ERROR")
+
+        print("==========================================")
+
+        print("ERROR TYPE:", type(e).__name__)
+
+        print("ERROR:", str(e))
+
+        print("==========================================\n")
+
+        return f"Accept Bid Error: {str(e)}", 500
+
+def check_auction_notifications():
+
+        cur = mysql.connection.cursor()
+
+        try:
+
+            # =====================================================
+            # GET ALL LIVE AUCTIONS
+            # =====================================================
+
+            cur.execute("""
+                SELECT
+                    auction_id,
+                    seller_id,
+                    title,
+                    ending_date
+                FROM auctions
+                WHERE status = 'Live'
+            """)
+
+            auctions = cur.fetchall()
+
+            now = datetime.now()
+
+            for auction in auctions:
+
+                auction_id = auction[0]
+                seller_id = auction[1]
+                auction_title = auction[2]
+                ending_date = auction[3]
+
+                # =================================================
+                # TIME REMAINING
+                # =================================================
+
+                time_remaining = ending_date - now
+
+                # =================================================
+                # AUCTION ENDED
+                # =================================================
+
+                if time_remaining.total_seconds() <= 0:
+
+                    # ==========================================
+                    # FIND HIGHEST BID
+                    # ==========================================
+
+                    cur.execute("""
+                        SELECT
+                            b.bid_id,
+                            b.bidder_id,
+                            b.bid_amount,
+                            u.name,
+                            u.email
+                        FROM bids b
+                        INNER JOIN user_registration u
+                            ON b.bidder_id = u.id
+                        WHERE b.auction_id = %s
+                        ORDER BY
+                            b.bid_amount DESC,
+                            b.created_at ASC,
+                            b.bid_id ASC
+                        LIMIT 1
+                    """, (
+                        auction_id,
+                    ))
+
+                    winner = cur.fetchone()
+
+                    # ==========================================
+                    # WINNER INFORMATION
+                    # ==========================================
+
+                    winner_bid_id = None
+                    winner_bidder_id = None
+                    winner_name = "No winner"
+                    winner_email = ""
+                    winning_amount = None
+
+                    if winner:
+                        winner_bid_id = winner[0]
+                        winner_bidder_id = winner[1]
+                        winning_amount = winner[2]
+                        winner_name = winner[3]
+                        winner_email = winner[4]
+
+                    # ==========================================
+                    # MARK WINNING BID
+                    # ==========================================
+
+                    if winner_bid_id:
+                        cur.execute("""
+                            UPDATE bids
+                            SET bid_status = 'Won'
+                            WHERE bid_id = %s
+                        """, (
+                            winner_bid_id,
+                        ))
+
+                        cur.execute("""
+                            UPDATE bids
+                            SET bid_status = 'Lost'
+                            WHERE auction_id = %s
+                              AND bid_id != %s
+                        """, (
+                            auction_id,
+                            winner_bid_id
+                        ))
+
+                        # ==========================================
+                        # ADMIN AUCTION ENDED NOTIFICATION
+                        # ==========================================
+
+                        if winner:
+
+                            admin_message = (
+                                f'Auction "{auction_title}" has ended. '
+                                f'Winner: {winner_name}. '
+                                f'Winning bid: ₹{float(winning_amount):,.2f}.'
+                            )
+
+                        else:
+
+                            admin_message = (
+                                f'Auction "{auction_title}" has ended '
+                                f'with no bids.'
+                            )
+
+                        # ==========================================
+                        # GET ALL ADMINS
+                        # ==========================================
+
+                        cur.execute("""
+                            SELECT id
+                            FROM user_registration
+                            WHERE role = 'admin'
+                        """)
+
+                        admins = cur.fetchall()
+
+                        # ==========================================
+                        # CREATE ADMIN NOTIFICATION
+                        # ==========================================
+
+                        for admin in admins:
+
+                            admin_id = admin[0]
+
+                            # ------------------------------------------
+                            # PREVENT DUPLICATE
+                            # ------------------------------------------
+
+                            cur.execute("""
+                                SELECT notification_id
+                                FROM notifications
+                                WHERE recipient_id = %s
+                                  AND recipient_role = 'admin'
+                                  AND auction_id = %s
+                                  AND notification_type = 'auction_ended'
+                                LIMIT 1
+                            """, (
+                                admin_id,
+                                auction_id
+                            ))
+
+                            already_exists = cur.fetchone()
+
+                            if not already_exists:
+                                cur.execute("""
+                                    INSERT INTO notifications
+                                    (
+                                        recipient_id,
+                                        recipient_role,
+                                        sender_id,
+                                        sender_role,
+                                        notification_type,
+                                        message,
+                                        auction_id,
+                                        bid_id,
+                                        is_read,
+                                        created_at
+                                    )
+                                    VALUES
+                                    (
+                                        %s,
+                                        'admin',
+                                        NULL,
+                                        'system',
+                                        'auction_ended',
+                                        %s,
+                                        %s,
+                                        %s,
+                                        0,
+                                        NOW()
+                                    )
+                                """, (
+                                    admin_id,
+                                    admin_message,
+                                    auction_id,
+                                    winner_bid_id
+                                ))
+
+                    # ---------------------------------------------
+                    # CHANGE STATUS TO ENDED
+                    # ---------------------------------------------
+
+                    cur.execute("""
+                        UPDATE auctions
+                        SET status = 'Ended'
+                        WHERE auction_id = %s
+                        AND status = 'Live'
+                    """, (
+                        auction_id,
+                    ))
+
+                    # ---------------------------------------------
+                    # CHECK IF END NOTIFICATION ALREADY EXISTS
+                    # ---------------------------------------------
+
+                    cur.execute("""
+                        SELECT notification_id
+                        FROM notifications
+                        WHERE recipient_id = %s
+                        AND recipient_role = 'seller'
+                        AND auction_id = %s
+                        AND notification_type = 'auction_ended'
+                        LIMIT 1
+                    """, (
+                        seller_id,
+                        auction_id
+                    ))
+
+                    existing_notification = cur.fetchone()
+
+                    # ---------------------------------------------
+                    # CREATE END NOTIFICATION
+                    # ---------------------------------------------
+
+                    if not existing_notification:
+                        message = (
+                            f'Your auction "{auction_title}" '
+                            f'has ended.'
+                        )
+
+                        cur.execute("""
+                            INSERT INTO notifications
+                            (
+                                recipient_id,
+                                recipient_role,
+                                sender_id,
+                                sender_role,
+                                notification_type,
+                                message,
+                                auction_id,
+                                bid_id,
+                                is_read,
+                                created_at
+                            )
+                            VALUES
+                            (
+                                %s,
+                                'seller',
+                                NULL,
+                                'system',
+                                'auction_ended',
+                                %s,
+                                %s,
+                                NULL,
+                                0,
+                                NOW()
+                            )
+                        """, (
+                            seller_id,
+                            message,
+                            auction_id
+                        ))
+
+
+                # =================================================
+                # AUCTION ENDING SOON
+                # =================================================
+
+                elif time_remaining <= timedelta(minutes=10):
+
+                    # ---------------------------------------------
+                    # CHECK IF ENDING SOON NOTIFICATION EXISTS
+                    # ---------------------------------------------
+
+                    cur.execute("""
+                        SELECT notification_id
+                        FROM notifications
+                        WHERE recipient_id = %s
+                        AND recipient_role = 'seller'
+                        AND auction_id = %s
+                        AND notification_type = 'auction_ending'
+                        LIMIT 1
+                    """, (
+                        seller_id,
+                        auction_id
+                    ))
+
+                    existing_notification = cur.fetchone()
+
+                    # ---------------------------------------------
+                    # CREATE ENDING SOON NOTIFICATION
+                    # ---------------------------------------------
+
+                    if not existing_notification:
+                        minutes_left = max(
+                            1,
+                            int(
+                                time_remaining.total_seconds() // 60
+                            )
+                        )
+
+                        message = (
+                            f'Your auction "{auction_title}" '
+                            f'is ending soon. '
+                            f'Only {minutes_left} minute(s) remaining.'
+                        )
+
+                        cur.execute("""
+                            INSERT INTO notifications
+                            (
+                                recipient_id,
+                                recipient_role,
+                                sender_id,
+                                sender_role,
+                                notification_type,
+                                message,
+                                auction_id,
+                                bid_id,
+                                is_read,
+                                created_at
+                            )
+                            VALUES
+                            (
+                                %s,
+                                'seller',
+                                NULL,
+                                'system',
+                                'auction_ending',
+                                %s,
+                                %s,
+                                NULL,
+                                0,
+                                NOW()
+                            )
+                        """, (
+                            seller_id,
+                            message,
+                            auction_id
+                        ))
+
+            # =====================================================
+            # SAVE CHANGES
+            # =====================================================
+
+            mysql.connection.commit()
+
+        except Exception as e:
+
+            mysql.connection.rollback()
+
+            print(
+                "Auction Notification Checker Error:",
+                e
+            )
+
+        finally:
+
+            cur.close()
+
+@app.route("/admin/notification-status")
+def admin_notification_status():
+
+    if "user_id" not in session:
+        return {
+            "unread": False
+        }
+
+    if session.get("role") != "admin":
+        return {
+            "unread": False
+        }
+
+    cur = mysql.connection.cursor()
+
+    cur.execute("""
+        SELECT COUNT(*)
+        FROM notifications
+        WHERE recipient_id = %s
+        AND recipient_role = 'admin'
+        AND is_read = 0
+    """, (
+        session["user_id"],
+    ))
+
+    count = cur.fetchone()[0]
+
+    cur.close()
+
+    return {
+        "unread": count > 0
+    }
 
 # =========================================================
 # RUN APPLICATION

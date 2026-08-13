@@ -855,34 +855,34 @@ body{
 
 }
 
-
-
-
-
-@media(max-width:1200px){
-
-    .dashboard-bottom{
-
-        grid-template-columns:1fr;
-
-    }
-
+#adminNotificationBell {
+    position: relative;
 }
 
-@media(max-width:768px){
+#notificationDot {
+    display: none;
 
-    .topbar{
-        flex-direction:column;
-        gap:20px;
-    }
+    position: absolute;
+    top: 3px;
+    right: 3px;
 
-    .search-box{
-        width:100%;
-    }
+    width: 11px;
+    height: 11px;
 
-    .top-right{
-        width:100%;
-        justify-content:flex-end;
-    }
+    background: radial-gradient(
+        circle at 35% 35%,
+        #ff6b6b,
+        #ff3b30 55%,
+        #dc2626
+    );
 
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 6px rgba(255, 59, 48, 0.8),
+        0 0 12px rgba(255, 59, 48, 0.35);
+
+    z-index: 9999;
+
+    pointer-events: none;
 }

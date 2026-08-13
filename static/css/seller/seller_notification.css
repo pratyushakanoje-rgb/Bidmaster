@@ -142,10 +142,12 @@ body {
 }
 
 /* RIGHT SIDE */
+/* RIGHT SIDE - FILTER */
 .right-side {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
+    display: block;
+    align-self: start;
+    position: sticky;
+    top: 30px;
 }
 
 /* FILTER */
@@ -167,9 +169,10 @@ body {
     background: #6366f1;
 }
 
-/* SUMMARY */
-.summary {
-    text-align: center;
+/* FILTER CARD */
+.filter-card {
+    width: 100%;
+    box-sizing: border-box;
 }
 
 /* BUTTON */
@@ -199,59 +202,6 @@ button {
 
 .mark-read:hover {
     background: #6366f1;
-}
-
-/* DONUT CHART */
-.summary-chart {
-    position: relative;
-    width: 180px;
-    margin: auto;
-}
-
-/* CENTER TEXT */
-.center-text {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    text-align: center;
-}
-
-.center-text h2 {
-    margin: 0;
-    font-size: 28px;
-    font-weight: bold;
-}
-
-.center-text p {
-    font-size: 13px;
-    color: #94a3b8;
-}
-
-/* LEGEND */
-.legend {
-    margin-top: 15px;
-    font-size: 13px;
-}
-
-.legend p {
-    display: flex;
-    justify-content: space-between;
-    margin: 5px 0;
-}
-
-/* DOT STYLE */
-.dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    display: inline-block;
-    margin-right: 8px;
-}
-
-/* NEW COLOR (MISSING IN YOUR CSS) */
-.gray {
-    background: #64748b;
 }
 /* UNREAD NOTIFICATION */
 .notification.unread {
@@ -285,25 +235,16 @@ button {
     color: white;
 }
 
-.manage-preferences-btn {
-    display: inline-block;
-    width: auto;
-    padding: 8px 16px;
-    background: transparent;
-    border: 1px solid #6366f1;
-    color: white;
-    border-radius: 8px;
-    cursor: pointer;
-    text-align: center;
-    text-decoration: none;
-    font-size: 13px;
-}
-
-.manage-preferences-btn:hover {
-    background: #6366f1;
-    color: white;
-}
 /* Center the button */
 .card {
     text-align: center;
+}
+/* NOTIFICATION CARD */
+.notification-card {
+    min-width: 0;
+}
+
+/* NOTIFICATION LIST */
+.notification-list {
+    width: 100%;
 }

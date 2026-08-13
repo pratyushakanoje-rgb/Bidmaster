@@ -160,3 +160,30 @@ h1{
 .review-card:nth-child(4){ animation-delay:0.4s; }
 .review-card:nth-child(5){ animation-delay:0.5s; }
 .review-card:nth-child(6){ animation-delay:0.6s; }
+
+/* ===== REVIEW TEXT & DATE SPACING ===== */
+.review-text{
+    margin-bottom: 14px;   /* sentence and date distance */
+    line-height: 1.6;
+}
+
+.review-date{
+    color: #aaa;
+    font-size: 13px;
+    margin-top: 8px;       /* extra spacing */
+    display: block;
+}
+/* ===== REVIEW AVATAR ===== */
+.review-avatar{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    background:#1e2a5a;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+    font-size:18px;
+    box-shadow: 0 0 10px rgba(0, 153, 255, 0.4);
+    flex-shrink:0;
+}

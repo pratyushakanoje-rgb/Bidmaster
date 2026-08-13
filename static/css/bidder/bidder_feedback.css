@@ -566,3 +566,20 @@ textarea::placeholder{
 ::-webkit-scrollbar-thumb:hover{
     background:#3b82f6;
 }
+
+/* =========================
+   REVIEW AVATAR
+========================= */
+.review-avatar{
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    background:#1e293b;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+    font-size:22px;
+    border:2px solid #2563eb;
+    flex-shrink:0;
+}

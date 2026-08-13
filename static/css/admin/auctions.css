@@ -2,7 +2,10 @@
    AUCTION MANAGEMENT PAGE
 ====================================== */
 
-/* Page Title */
+
+/* ======================================
+   PAGE TITLE
+====================================== */
 
 .page-title{
     margin:30px 0 25px;
@@ -19,19 +22,21 @@
     color:#94a3b8;
     font-size:15px;
 }
-/* ===========================
+
+
+/* ======================================
    EMPTY SECTIONS
-=========================== */
+====================================== */
 
 .stats,
 .charts,
 .dashboard-tables{
     width:100%;
-
     border-radius:15px;
     margin-bottom:25px;
     padding:20px;
 }
+
 
 /* ======================================
    SEARCH & FILTER
@@ -45,16 +50,22 @@
     flex-wrap:wrap;
 }
 
-/* Search Box */
+
+/* SEARCH */
 
 .search-auction{
     flex:1;
     min-width:340px;
+
     display:flex;
     align-items:center;
+
     background:#1e293b;
+
     border:1px solid rgba(255,255,255,.08);
+
     border-radius:14px;
+
     padding:14px 18px;
 }
 
@@ -65,11 +76,16 @@
 
 .search-auction input{
     width:100%;
+
     margin-left:12px;
+
     border:none;
     outline:none;
+
     background:transparent;
+
     color:#ffffff;
+
     font-size:15px;
 }
 
@@ -77,16 +93,24 @@
     color:#94a3b8;
 }
 
-/* Dropdown */
+
+/* DROPDOWNS */
 
 .auction-toolbar select{
     background:#1e293b;
+
     color:#ffffff;
+
     border:1px solid rgba(255,255,255,.08);
+
     border-radius:12px;
+
     padding:14px 18px;
+
     font-size:14px;
+
     cursor:pointer;
+
     transition:.3s;
 }
 
@@ -98,184 +122,701 @@
     outline:none;
     border-color:#7c3aed;
 }
+
+
 /* ======================================
-   ACTIVE AUCTIONS TABLE
+   TABLE
 ====================================== */
 
-.auction-table-section{
+.products-table-container{
     background:#1e293b;
+
+    border:1px solid #334155;
+
     border-radius:18px;
-    padding:25px;
-    margin-top:25px;
-    border:1px solid rgba(255,255,255,.05);
+
+    overflow-x:auto;
+    overflow-y:hidden;
+
+    margin-bottom:30px;
 }
 
-.table-header{
-    margin-bottom:20px;
-}
-
-.table-header h2{
-    font-size:22px;
-    color:#fff;
-}
-
-.auction-table{
+.products-table{
     width:100%;
+
+    min-width:1200px;
+
     border-collapse:collapse;
 }
 
-.auction-table th{
+.products-table thead{
+    background:#111827;
+}
+
+.products-table th{
+    padding:18px;
+
     text-align:left;
-    padding:16px;
-    color:#94a3b8;
-    border-bottom:1px solid rgba(255,255,255,.08);
+
+    color:#cbd5e1;
+
+    font-size:14px;
+
+    font-weight:600;
+
+    border-bottom:1px solid #334155;
+
+    white-space:nowrap;
 }
 
-.auction-table td{
-    padding:16px;
-    color:#fff;
-    border-bottom:1px solid rgba(255,255,255,.05);
+.products-table td{
+    padding:18px;
+
+    border-bottom:1px solid rgba(255,255,255,.06);
+
+    color:#e2e8f0;
+
+    font-size:14px;
+
+    vertical-align:middle;
 }
 
-.auction-table tr:hover{
-    background:#273449;
-}
-
-/* Status */
-
-.status{
-    padding:6px 12px;
-    border-radius:20px;
-    font-size:13px;
-    font-weight:500;
-}
-
-.status.live{
-    background:#064e3b;
-    color:#34d399;
-}
-
-.status.pending{
-    background:#78350f;
-    color:#fbbf24;
-}
-
-.status.completed{
-    background:#1e3a8a;
-    color:#93c5fd;
-}
-
-/* Button */
-
-.view-btn{
-    background:#7c3aed;
-    color:#fff;
-    border:none;
-    padding:8px 18px;
-    border-radius:8px;
-    cursor:pointer;
+.products-table tbody tr{
     transition:.3s;
 }
 
-.view-btn:hover{
-    background:#6d28d9;
+.products-table tbody tr:hover{
+    background:#273449;
 }
+
 
 /* ======================================
-   AUCTION BOTTOM LAYOUT
+   PRODUCT INFO
 ====================================== */
 
-.auction-bottom{
-    display:grid;
-    grid-template-columns:2fr 1fr;
-    gap:20px;
-    margin-top:25px;
-    align-items: start;
-}
-
-.completed-auctions{
-    background:#1e293b;
-    padding:25px;
-    border-radius:18px;
-    border:1px solid rgba(255,255,255,.05);
-}
-
-/* Right Panel */
-
-.auction-right-panel{
+.product-info{
     display:flex;
-    flex-direction:column;
-    gap:20px;
+
+    align-items:center;
+
+    gap:15px;
 }
 
-.side-card{
+.product-info img{
+    width:60px;
+    height:60px;
+
+    border-radius:12px;
+
+    object-fit:cover;
+
+    border:2px solid #334155;
+
+    background:#111827;
+
+    transition:.3s;
+}
+
+.product-info h4{
+    font-size:15px;
+
+    color:#ffffff;
+
+    margin-bottom:4px;
+}
+
+.product-info span{
+    color:#94a3b8;
+
+    font-size:13px;
+}
+
+
+/* ======================================
+   SELLER INFO
+====================================== */
+
+.seller-info{
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+}
+
+.seller-info img{
+    width:42px;
+    height:42px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    border:2px solid #3b82f6;
+
+    background:#111827;
+
+    transition:.3s;
+}
+
+.seller-info span{
+    font-weight:500;
+
+    color:#ffffff;
+}
+
+
+/* ======================================
+   CURRENT BID
+====================================== */
+
+.current-bid{
+    color:#22c55e;
+
+    font-weight:700;
+}
+
+
+/* ======================================
+   STATUS BADGES
+====================================== */
+
+.status{
+    display:inline-block;
+
+    padding:6px 14px;
+
+    border-radius:20px;
+
+    font-size:12px;
+
+    font-weight:600;
+}
+
+.status.active{
+    background:rgba(34,197,94,.15);
+
+    color:#22c55e;
+}
+
+.status.pending{
+    background:rgba(245,158,11,.15);
+
+    color:#f59e0b;
+}
+
+.status.sold{
+    background:rgba(59,130,246,.15);
+
+    color:#60a5fa;
+}
+
+.status.expired{
+    background:rgba(239,68,68,.15);
+
+    color:#ef4444;
+}
+
+
+/* ======================================
+   ACTION BUTTONS
+====================================== */
+
+.products-table td:last-child{
+    min-width:180px;
+
+    text-align:center;
+}
+
+.action-buttons{
+    display:inline-flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:10px;
+
+    flex-direction:row;
+
+    white-space:nowrap;
+}
+
+.view-btn,
+.edit-btn,
+.delete-btn{
+
+    width:42px;
+    height:42px;
+
+    border:none;
+
+    border-radius:12px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    color:#ffffff;
+
+    font-size:15px;
+}
+
+.view-btn{
+    background:#2563eb;
+}
+
+.view-btn:hover{
+    background:#1d4ed8;
+
+    transform:translateY(-2px);
+}
+
+
+
+
+
+/* ======================================
+   TABLE SCROLLBAR
+====================================== */
+
+.products-table-container::-webkit-scrollbar{
+    height:8px;
+}
+
+.products-table-container::-webkit-scrollbar-thumb{
+    background:#475569;
+
+    border-radius:10px;
+}
+
+.products-table-container::-webkit-scrollbar-track{
     background:#1e293b;
-    padding:20px;
-    border-radius:18px;
-    border:1px solid rgba(255,255,255,.05);
 }
 
-.side-card h3{
-    margin-bottom:20px;
-    color:#fff;
+
+/* ======================================
+   TABLE FOOTER
+====================================== */
+
+.table-footer{
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:20px 25px;
+
+    border-top:1px solid #334155;
+
+    flex-wrap:wrap;
+
+    gap:15px;
+}
+
+.table-footer p{
+    color:#94a3b8;
+
+    font-size:14px;
+}
+
+
+/* ======================================
+   PAGINATION
+====================================== */
+
+.pagination{
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+}
+
+.page-btn{
+    padding:10px 16px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#334155;
+
+    color:#ffffff;
+
+    cursor:pointer;
+
+    font-size:14px;
+
+    transition:.3s;
+}
+
+.page-btn:hover{
+    background:#2563eb;
+}
+
+.page-btn.active{
+    background:#2563eb;
+}
+
+.dots{
+    color:#94a3b8;
+
     font-size:18px;
 }
 
-.category-item{
-    display:flex;
-    justify-content:space-between;
-    padding:12px 0;
-    border-bottom:1px solid rgba(255,255,255,.08);
+
+/* ======================================
+   NO RESULTS
+====================================== */
+
+.no-results-row td{
+    padding:50px 20px !important;
+
+    text-align:center;
 }
 
-.category-item:last-child{
-    border-bottom:none;
-}
-
-.activity-item{
-    display:flex;
-    gap:12px;
-    margin-bottom:18px;
-}
-
-.dot{
-    width:12px;
-    height:12px;
-    border-radius:50%;
-    margin-top:6px;
-}
-
-.green{background:#10b981;}
-.blue{background:#3b82f6;}
-.orange{background:#f59e0b;}
-
-.activity-item h4{
-    font-size:14px;
-    color:#fff;
-}
-
-.activity-item p{
-    font-size:13px;
+.no-results{
     color:#94a3b8;
 }
 
-.activity-item small{
-    color:#64748b;
+.no-results i{
+    font-size:35px;
+
+    margin-bottom:12px;
 }
 
-@media(max-width:1100px){
+.no-results h3{
+    color:#ffffff;
 
-    .auction-bottom{
-        grid-template-columns:1fr;
+    font-size:18px;
+
+    margin-bottom:6px;
+}
+
+.no-results p{
+    font-size:14px;
+}
+
+
+/* ======================================
+   DETAILS PANEL
+====================================== */
+
+.product-details{
+
+    position:fixed;
+
+    top:0;
+
+    right:-420px;
+
+    width:420px;
+
+    height:100vh;
+
+    background:#1e293b;
+
+    border-left:1px solid #334155;
+
+    box-shadow:-8px 0 25px rgba(0,0,0,.35);
+
+    transition:right .35s ease;
+
+    z-index:999;
+
+    display:flex;
+
+    flex-direction:column;
+}
+
+.product-details.active{
+    right:0;
+}
+
+
+/* ======================================
+   DETAILS HEADER
+====================================== */
+
+.details-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:20px 24px;
+
+    border-bottom:1px solid #334155;
+}
+
+.details-header h2{
+    color:#ffffff;
+
+    font-size:22px;
+}
+
+.close-details{
+
+    width:42px;
+    height:42px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:#334155;
+
+    color:#ffffff;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.close-details:hover{
+    background:#ef4444;
+}
+
+
+/* ======================================
+   DETAILS IMAGE
+====================================== */
+
+.product-image{
+    padding:20px;
+}
+
+.product-image img{
+
+    width:100%;
+
+    height:230px;
+
+    object-fit:contain;
+
+    border-radius:16px;
+
+    background:#111827;
+
+    border:1px solid #334155;
+}
+
+
+/* ======================================
+   DETAILS BODY
+====================================== */
+
+.details-body{
+
+    flex:1;
+
+    padding:0 20px 20px;
+
+    overflow-y:auto;
+}
+
+.details-body h3{
+
+    color:#ffffff;
+
+    font-size:24px;
+
+    margin-bottom:8px;
+}
+
+.product-id{
+
+    color:#94a3b8;
+
+    display:block;
+
+    margin-bottom:20px;
+}
+
+.detail-item{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:flex-start;
+
+    gap:15px;
+
+    padding:14px 0;
+
+    border-bottom:1px solid rgba(255,255,255,.06);
+}
+
+.detail-item:last-child{
+    border-bottom:none;
+}
+
+.detail-item span{
+
+    color:#94a3b8;
+
+    font-size:14px;
+
+    flex-shrink:0;
+}
+
+.detail-item strong{
+
+    color:#ffffff;
+
+    text-align:right;
+
+    max-width:220px;
+
+    word-break:break-word;
+}
+
+
+/* ======================================
+   DETAILS FOOTER
+====================================== */
+
+.details-footer{
+
+    padding:20px;
+
+    border-top:1px solid #334155;
+}
+
+.history-btn{
+
+    width:100%;
+
+    height:50px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#2563eb;
+
+    color:#ffffff;
+
+    font-size:15px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.history-btn i{
+    margin-right:8px;
+}
+
+.history-btn:hover{
+
+    background:#1d4ed8;
+
+    transform:translateY(-2px);
+}
+
+
+/* ======================================
+   DETAILS SCROLLBAR
+====================================== */
+
+.details-body::-webkit-scrollbar{
+    width:8px;
+}
+
+.details-body::-webkit-scrollbar-track{
+    background:#1e293b;
+}
+
+.details-body::-webkit-scrollbar-thumb{
+    background:#475569;
+
+    border-radius:10px;
+}
+
+.details-body::-webkit-scrollbar-thumb:hover{
+    background:#64748b;
+}
+
+
+/* ======================================
+   ANIMATIONS
+====================================== */
+
+@keyframes fadeUp{
+
+    from{
+        opacity:0;
+
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+
+        transform:translateY(0);
     }
 
 }
-/* Responsive */
 
-@media(max-width:768px){
+.products-table-container,
+.product-details{
+    animation:fadeUp .5s ease;
+}
+
+
+/* ======================================
+   HOVER IMAGE
+====================================== */
+
+.products-table tbody tr:hover
+.product-info img{
+
+    transform:scale(1.05);
+}
+
+.products-table tbody tr:hover
+.seller-info img{
+
+    transform:scale(1.05);
+}
+
+
+/* ======================================
+   RESPONSIVE
+====================================== */
+
+@media (max-width:1100px){
+
+    .product-details{
+        width:360px;
+    }
+
+}
+
+
+@media (max-width:768px){
+
+    .main-content{
+        padding:20px;
+    }
 
     .auction-toolbar{
         flex-direction:column;
+
         align-items:stretch;
     }
 
@@ -285,6 +826,259 @@
 
     .auction-toolbar select{
         width:100%;
+    }
+
+    .table-footer{
+        flex-direction:column;
+
+        align-items:flex-start;
+    }
+
+    .pagination{
+        flex-wrap:wrap;
+    }
+
+    .product-details{
+        width:100%;
+
+        right:-100%;
+    }
+
+    .product-details.active{
+        right:0;
+    }
+
+}
+
+
+@media (max-width:480px){
+
+    .page-title h1{
+        font-size:24px;
+    }
+
+    .details-body h3{
+        font-size:21px;
+    }
+
+}
+/* =========================================================
+   AUCTION STATISTICS - FINAL FIX
+   Matches the ACTUAL HTML classes
+   ========================================================= */
+
+/* Main statistics row */
+.stats {
+    width: 100% !important;
+
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+
+    gap: 20px !important;
+
+    margin: 30px 0 35px !important;
+    padding: 0 !important;
+
+    box-sizing: border-box !important;
+}
+
+
+/* =========================================================
+   STATISTIC CARDS
+   ========================================================= */
+
+.stats .card {
+    width: 100% !important;
+    min-height: 145px !important;
+
+    padding: 24px !important;
+
+    border-radius: 18px !important;
+
+    display: flex !important;
+    align-items: flex-start !important;
+
+    gap: 18px !important;
+
+    box-sizing: border-box !important;
+
+    border: 1px solid rgba(255,255,255,0.06) !important;
+
+    transition: transform 0.25s ease,
+                border-color 0.25s ease !important;
+}
+
+
+/* =========================================================
+   CARD BACKGROUNDS
+   ========================================================= */
+
+.stats .card.auctions {
+    background: #1e243d !important;
+}
+
+.stats .card.users {
+    background: #1e243d !important;
+}
+
+.stats .card.revenue {
+    background: #1e243d !important;
+}
+
+.stats .card.pending {
+    background: #1e243d !important;
+}
+
+
+/* Hover */
+.stats .card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(124,58,237,0.4) !important;
+}
+
+
+/* =========================================================
+   ICON CIRCLES
+   ========================================================= */
+
+.stats .card .icon {
+    width: 52px !important;
+    height: 52px !important;
+
+    min-width: 52px !important;
+
+    border-radius: 50% !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    color: #ffffff !important;
+
+    font-size: 20px !important;
+
+    flex-shrink: 0 !important;
+}
+
+
+/* Total Auctions */
+.stats .card.auctions .icon {
+    background: #d6a637 !important;
+}
+
+
+/* Live Auctions */
+.stats .card.users .icon {
+    background: #6366f1 !important;
+}
+
+
+/* Completed Auctions */
+.stats .card.revenue .icon {
+    background: #57a66d !important;
+}
+
+
+/* Pending Approval */
+.stats .card.pending .icon {
+    background: #8b5cf6 !important;
+}
+
+
+/* =========================================================
+   CARD DETAILS
+   ========================================================= */
+
+.stats .card .details {
+    flex: 1 !important;
+    min-width: 0 !important;
+}
+
+
+/* Card title */
+.stats .card .details p {
+    margin: 0 0 8px !important;
+
+    color: #cbd5e1 !important;
+
+    font-size: 14px !important;
+
+    font-weight: 500 !important;
+}
+
+
+/* Number */
+.stats .card .details h2 {
+    margin: 0 0 8px !important;
+
+    color: #ffffff !important;
+
+    font-size: 30px !important;
+
+    line-height: 1 !important;
+
+    font-weight: 700 !important;
+}
+
+
+/* =========================================================
+   GREEN CHANGE TEXT
+   ========================================================= */
+
+.stats .card .details .up {
+    display: block !important;
+
+    margin: 0 !important;
+
+    color: #4ade80 !important;
+
+    font-size: 13px !important;
+
+    line-height: 1.5 !important;
+}
+
+
+/* =========================================================
+   PENDING TEXT
+   ========================================================= */
+
+.stats .card .details .down {
+    display: block !important;
+
+    margin: 0 !important;
+
+    color: #f59e0b !important;
+
+    font-size: 13px !important;
+
+    line-height: 1.5 !important;
+}
+
+
+/* Icons inside change text */
+.stats .card .details .up i,
+.stats .card .details .down i {
+    margin-right: 4px !important;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1200px) {
+
+    .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+}
+
+
+@media (max-width: 700px) {
+
+    .stats {
+        grid-template-columns: 1fr !important;
     }
 
 }

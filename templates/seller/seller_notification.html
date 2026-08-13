@@ -1,359 +1,713 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Notifications</title>
 
+
     <!-- FONT AWESOME -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-      <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <!-- CSS -->
-    <link rel="stylesheet" href="../../static/css/seller/seller_notification.css">
-    <link rel="stylesheet" href="../../static/css/seller/sidebar.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+    <!-- SELLER NOTIFICATION CSS -->
+    <link rel="stylesheet"
+          href="../../static/css/seller/seller_notification.css">
+
+
+    <!-- SIDEBAR CSS -->
+    <link rel="stylesheet"
+          href="../../static/css/seller/sidebar.css">
+
 </head>
+
 
 <body>
 
-<div class="main-content">
-   {% include "seller/seller_sidebar.html" %}
 
-    <!-- TOP BAR -->
+<div class="main-content">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    {% include "seller/seller_sidebar.html" %}
+
+
+
+    <!-- =====================================================
+         TOP BAR
+    ====================================================== -->
+
     <div class="topbar">
-       <input type="text" id="searchBar" placeholder="Search notifications...">
+
+        <input
+            type="text"
+            id="searchBar"
+            placeholder="Search notifications..."
+        >
+
     </div>
 
-    <!-- TITLE -->
+
+
+    <!-- =====================================================
+         PAGE TITLE
+    ====================================================== -->
+
     <div class="page-title">
 
         <h1>Notifications</h1>
 
     </div>
 
-    <!-- GRID -->
+
+
+    <!-- =====================================================
+         MAIN NOTIFICATION + FILTER GRID
+    ====================================================== -->
+
     <div class="content-grid">
 
-        <!-- LEFT -->
-        <div class="card">
 
-            <!-- TABS -->
+        <!-- =================================================
+             LEFT SIDE - NOTIFICATIONS
+        ================================================== -->
+
+        <div class="notification-card card">
+
+
+            <!-- TABS / HEADER -->
+
             <div class="tabs">
-                <span class="active">All</span>
+
+                <span class="active">
+                    All
+                </span>
 
 
-               <button type="button" class="mark-read" id="markAllRead">Mark all as read</button>
-            </div>
-
-            <!-- NOTIFICATION LIST -->
-            <div class="notification unread" data-type="bids">
-
-                <div class="icon blue"><i class="fas fa-gavel"></i></div>
-                <div class="text">
-                    <h4>New bid placed on "Vintage Royal Clock"</h4>
-                    <p>A new bid of ₹12,500 has been placed.</p>
-                </div>
-                <span class="time">2m ago</span>
+                <button
+                    type="button"
+                    class="mark-read"
+                    id="markAllRead"
+                >
+                    Mark all as read
+                </button>
 
             </div>
 
-            <div class="notification unread" data-type="auctions">
-                <div class="icon green"><i class="fas fa-arrow-trend-up"></i></div>
-                <div class="text">
-                    <h4>Your auction "Classic Motorcycle" is trending!</h4>
-                    <p>Your auction is getting more views and bids.</p>
-                </div>
-                <span class="time">15m ago</span>
+
+
+            <!-- =================================================
+                 NOTIFICATION LIST
+            ================================================== -->
+
+            <div class="notification-list">
+
+
+                {% if notifications %}
+
+
+                    {% for notification in notifications %}
+
+
+                        {% set notification_type = notification[1] %}
+                        {% set message = notification[2] %}
+                        {% set auction_id = notification[3] %}
+                        {% set bid_id = notification[4] %}
+                        {% set is_read = notification[5] %}
+                        {% set created_at = notification[6] %}
+
+
+
+                        <!-- =====================================
+                             DETERMINE NOTIFICATION CATEGORY
+                        ====================================== -->
+
+                        {% if notification_type in
+                            ['new_bid', 'bid_accepted', 'bid_rejected'] %}
+
+
+                            {% set category = 'bids' %}
+                            {% set icon_class = 'blue' %}
+                            {% set icon = 'fa-gavel' %}
+
+
+                        {% elif notification_type in
+                            ['auction_ending',
+                             'auction_ended',
+                             'auction_trending'] %}
+
+
+                            {% set category = 'auctions' %}
+                            {% set icon_class = 'green' %}
+
+
+                            {% if notification_type == 'auction_ending' %}
+
+                                {% set icon = 'fa-hourglass-half' %}
+
+                            {% elif notification_type == 'auction_ended' %}
+
+                                {% set icon = 'fa-hourglass-end' %}
+
+                            {% else %}
+
+                                {% set icon = 'fa-chart-line' %}
+
+                            {% endif %}
+
+
+                        {% elif notification_type in
+                            ['payment_received',
+                             'item_sold',
+                             'order_created',
+                             'order_shipped'] %}
+
+
+                            {% set category = 'orders' %}
+                            {% set icon_class = 'orange' %}
+                            {% set icon = 'fa-cart-shopping' %}
+
+
+                        {% elif notification_type in
+                            ['message', 'buyer_message'] %}
+
+
+                            {% set category = 'messages' %}
+                            {% set icon_class = 'purple' %}
+                            {% set icon = 'fa-message' %}
+
+
+                        {% else %}
+
+
+                            {% set category = 'system' %}
+                            {% set icon_class = 'green' %}
+                            {% set icon = 'fa-bell' %}
+
+
+                        {% endif %}
+
+
+
+                        <!-- =====================================
+                             NOTIFICATION CARD
+                        ====================================== -->
+
+                        <div
+                            class="notification {% if is_read == 0 %}unread{% endif %}"
+                            data-type="{{ category }}"
+                            data-notification-id="{{ notification[0] }}"
+                        >
+
+
+                            <!-- ICON -->
+
+                            <div class="icon {{ icon_class }}">
+
+                                <i class="fas {{ icon }}"></i>
+
+                            </div>
+
+
+
+                            <!-- TEXT -->
+
+                            <div class="text">
+
+
+                                <h4>
+                                    {{ message }}
+                                </h4>
+
+
+                                <p>
+
+
+                                    {% if notification_type == 'new_bid' %}
+
+                                        A new bid has been placed on your auction.
+
+
+                                    {% elif notification_type == 'auction_ending' %}
+
+                                        Your auction is ending soon.
+
+
+                                    {% elif notification_type == 'auction_ended' %}
+
+                                        Your auction has ended.
+
+
+                                    {% elif notification_type == 'auction_trending' %}
+
+                                        Your auction is getting more views and bids.
+
+
+
+
+
+                                    {% elif notification_type == 'item_sold' %}
+
+                                        Your item has been sold successfully.
+
+
+
+                                    {% elif notification_type in ['message', 'buyer_message'] %}
+
+                                        You received a new message.
+
+
+                                    {% else %}
+
+                                        {{ message }}
+
+
+                                    {% endif %}
+
+
+                                </p>
+
+
+                            </div>
+
+
+
+                            <!-- TIME -->
+
+                            <span class="time">
+
+                                {{ created_at.strftime('%d %b %Y, %I:%M %p')
+                                   if created_at else '' }}
+
+                            </span>
+
+
+                        </div>
+
+
+                    {% endfor %}
+
+
+
+                {% else %}
+
+
+                    <!-- NO NOTIFICATIONS -->
+
+                    <div class="no-notifications">
+
+                        <i class="fas fa-bell-slash"></i>
+
+                        <h3>
+                            No notifications
+                        </h3>
+
+                        <p>
+                            You don't have any notifications yet.
+                        </p>
+
+                    </div>
+
+
+                {% endif %}
+
+
             </div>
 
-            <div class="notification unread" data-type="orders">
-                <div class="icon orange"><i class="fas fa-cart-shopping"></i></div>
-                <div class="text">
-                    <h4>Item sold successfully!</h4>
-                    <p>Your item "Antique Vase" has been sold.</p>
-                </div>
-                <span class="time">1h ago</span>
-            </div>
-
-          <div class="notification unread" data-type="messages">
-                <div class="icon purple"><i class="fas fa-message"></i></div>
-                <div class="text">
-                    <h4>New message from buyer</h4>
-                    <p>You received a new message.</p>
-                </div>
-                <span class="time">2h ago</span>
-            </div>
-
-            <div class="notification unread" data-type="system">
-                <div class="icon green"><i class="fas fa-shield"></i></div>
-                <div class="text">
-                    <h4>Payment received</h4>
-                    <p>You received a payment.</p>
-                </div>
-                <span class="time">3h ago</span>
-            </div>
-
-            <!-- NEW NOTIFICATIONS -->
-
-<div class="notification unread" data-type="bids">
-    <div class="icon blue"><i class="fas fa-gavel"></i></div>
-    <div class="text">
-        <h4>New bid on "Antique Watch"</h4>
-        <p>₹9,000 bid placed by Rahul.</p>
-    </div>
-    <span class="time">5m ago</span>
-</div>
-
-<div class="notification unread" data-type="orders">
-    <div class="icon orange"><i class="fas fa-box"></i></div>
-    <div class="text">
-        <h4>Order packed</h4>
-        <p>Your item is ready for shipping.</p>
-    </div>
-    <span class="time">20m ago</span>
-</div>
-
-<div class="notification unread" data-type="system">
-    <div class="icon green"><i class="fas fa-shield"></i></div>
-    <div class="text">
-        <h4>Password updated</h4>
-        <p>Your account password was changed successfully.</p>
-    </div>
-    <span class="time">1h ago</span>
-</div>
-
-<div class="notification unread" data-type="messages">
-    <div class="icon purple"><i class="fas fa-envelope"></i></div>
-    <div class="text">
-        <h4>New buyer message</h4>
-        <p>You received a question about your product.</p>
-    </div>
-    <span class="time">3h ago</span>
-</div>
-
-<div class="notification unread" data-type="auctions">
-    <div class="icon blue"><i class="fas fa-chart-line"></i></div>
-    <div class="text">
-        <h4>Auction ending soon</h4>
-        <p>Your auction "Vintage Vase" ends in 2 hours.</p>
-    </div>
-    <span class="time">Just now</span>
-</div>
-
-            <div class="notification unread" data-type="orders">
-    <div class="icon orange"><i class="fas fa-truck"></i></div>
-    <div class="text">
-        <h4>Order shipped</h4>
-        <p>Your order has been dispatched successfully.</p>
-    </div>
-    <span class="time">10m ago</span>
-</div>
-
-<div class="notification unread" data-type="bids">
-    <div class="icon blue"><i class="fas fa-gavel"></i></div>
-    <div class="text">
-        <h4>You’ve been outbid</h4>
-        <p>Someone placed a higher bid on your item.</p>
-    </div>
-    <span class="time">25m ago</span>
-</div>
-
-<div class="notification unread" data-type="messages">
-    <div class="icon purple"><i class="fas fa-comments"></i></div>
-    <div class="text">
-        <h4>New chat message</h4>
-        <p>You received a new message from a buyer.</p>
-    </div>
-    <span class="time">45m ago</span>
-</div>
-
-<div class="notification unread" data-type="system">
-    <div class="icon green"><i class="fas fa-bell"></i></div>
-    <div class="text">
-        <h4>System update</h4>
-        <p>New features have been added to your dashboard.</p>
-    </div>
-    <span class="time">2h ago</span>
-</div>
-
-<div class="notification unread" data-type="auctions">
-    <div class="icon blue"><i class="fas fa-hourglass-end"></i></div>
-    <div class="text">
-        <h4>Auction closed</h4>
-        <p>Your auction has successfully ended.</p>
-    </div>
-    <span class="time">Today</span>
-</div>
 
         </div>
 
-        <!-- RIGHT -->
+
+
+        <!-- =================================================
+             RIGHT SIDE - FILTER
+        ================================================== -->
+
         <div class="right-side">
 
-            <!-- FILTER -->
-            <div class="card">
-                <h3>Filters</h3>
+
+            <div class="filter-card card">
+
+
+                <h3>
+                    Filters
+                </h3>
+
+
+
                 <ul class="filters">
-    <li class="active" data-filter="all">All Notifications <span>32</span></li>
-    <li data-filter="unread">Unread <span>12</span></li>
-    <li data-filter="bids">Bids <span>8</span></li>
-    <li data-filter="auctions">Auctions <span>7</span></li>
-    <li data-filter="orders">Orders <span>4</span></li>
-    <li data-filter="messages">Messages <span>1</span></li>
-    <li data-filter="system">System <span>0</span></li>
-</ul>
+
+
+                    <!-- ALL -->
+
+                    <li
+                        class="active"
+                        data-filter="all"
+                    >
+
+                        <span>
+                            All Notifications
+                        </span>
+
+                        <span>
+                            {{ notifications|length }}
+                        </span>
+
+                    </li>
+
+
+
+                    <!-- UNREAD -->
+
+                    <li
+                        data-filter="unread"
+                    >
+
+                        <span>
+                            Unread
+                        </span>
+
+                        <span>
+                            {{ unread_count }}
+                        </span>
+
+                    </li>
+
+
+
+                    <!-- BIDS -->
+
+                    <li
+                        data-filter="bids"
+                    >
+
+                        <span>
+                            Bids
+                        </span>
+
+                        <span>
+
+                            {{
+                                notifications
+                                |selectattr(
+                                    '1',
+                                    'in',
+                                    [
+                                        'new_bid',
+                                        'bid_accepted',
+                                        'bid_rejected'
+                                    ]
+                                )
+                                |list
+                                |length
+                            }}
+
+                        </span>
+
+                    </li>
+
+
+
+                    <!-- AUCTIONS -->
+
+                    <li
+                        data-filter="auctions"
+                    >
+
+                        <span>
+                            Auctions
+                        </span>
+
+                        <span>
+
+                            {{
+                                notifications
+                                |selectattr(
+                                    '1',
+                                    'in',
+                                    [
+                                        'auction_ending',
+                                        'auction_ended',
+                                        'auction_trending'
+                                    ]
+                                )
+                                |list
+                                |length
+                            }}
+
+                        </span>
+
+                    </li>
+
+
+
+
+
+                    </li>
+
+
+
+                    <!-- MESSAGES -->
+
+                    <li
+                        data-filter="messages"
+                    >
+
+                        <span>
+                            Messages
+                        </span>
+
+                        <span>
+
+                            {{
+                                notifications
+                                |selectattr(
+                                    '1',
+                                    'in',
+                                    [
+                                        'message',
+                                        'buyer_message'
+                                    ]
+                                )
+                                |list
+                                |length
+                            }}
+
+                        </span>
+
+                    </li>
+
+
+
+
+                    </li>
+
+
+                </ul>
+
+
             </div>
 
-            <!-- SUMMARY -->
-            <div class="card">
-                <h3>Notification Summary</h3>
-               <div class="summary-chart">
-    <canvas id="notifChart"></canvas>
-
-    <div class="center-text">
-        <h2>32</h2>
-        <p>Total</p>
-    </div>
-</div>
-
-<div class="legend">
-    <p><span class="dot purple"></span> Bids 8</p>
-    <p><span class="dot blue"></span> Auctions 7</p>
-    <p><span class="dot green"></span> Orders 4</p>
-    <p><span class="dot orange"></span> Messages 1</p>
-    <p><span class="dot gray"></span> System 12</p>
-</div>
-            </div>
-
-            <!-- PREFERENCES -->
-            <div class="card">
-                <h3>Preferences</h3>
-                <p>Manage what notifications you want to receive.</p>
-                <a href="{{ url_for('settings') }}" class="manage-preferences-btn">Manage Preferences</a>
-            </div>
 
         </div>
 
+
     </div>
+
 
 </div>
 
 
-<script>
-const ctx = document.getElementById('notifChart');
 
-new Chart(ctx, {
-    type: 'doughnut',
-    data: {
-        labels: ['Bids', 'Auctions', 'Orders', 'Messages', 'System'],
-        datasets: [{
-            data: [8, 7, 4, 1, 12],
-            backgroundColor: [
-                '#7c3aed',  // purple
-                '#2563eb',  // blue
-                '#16a34a',  // green
-                '#ea580c',  // orange
-                '#64748b'   // gray
-            ],
-            borderWidth: 0
-        }]
-    },
-    options: {
-        cutout: '70%',
-        plugins: {
-            legend: {
-                display: false
-            }
-        }
-    }
-});
-</script>
+<!-- =========================================================
+     NOTIFICATION CLICK
+========================================================== -->
 
 <script>
+
 document.querySelectorAll('.notification').forEach(item => {
+
     item.addEventListener('click', () => {
+
         item.classList.remove('unread');
+
     });
+
 });
+
 </script>
 
+
+
+<!-- =========================================================
+     FILTER
+========================================================== -->
+
 <script>
-const filters = document.querySelectorAll('.filters li');
-const notifications = document.querySelectorAll('.notification');
+
+const filters =
+    document.querySelectorAll('.filters li');
+
+const notifications =
+    document.querySelectorAll('.notification');
+
 
 filters.forEach(filter => {
+
     filter.addEventListener('click', () => {
 
-        // active UI
-        filters.forEach(f => f.classList.remove('active'));
+
+        /* REMOVE ACTIVE FROM ALL FILTERS */
+
+        filters.forEach(f => {
+
+            f.classList.remove('active');
+
+        });
+
+
+        /* ADD ACTIVE TO CLICKED FILTER */
+
         filter.classList.add('active');
 
-        const type = filter.getAttribute('data-filter');
 
-        notifications.forEach(n => {
-            const nType = n.getAttribute('data-type');
+        const type =
+            filter.getAttribute('data-filter');
+
+
+        /* FILTER NOTIFICATIONS */
+
+        notifications.forEach(notification => {
+
+
+            const notificationType =
+                notification.getAttribute('data-type');
+
 
             if (type === 'all') {
-                n.style.display = 'flex';
+
+                notification.style.display = 'flex';
+
             }
+
+
             else if (type === 'unread') {
-                n.style.display = n.classList.contains('unread') ? 'flex' : 'none';
+
+                notification.style.display =
+                    notification.classList.contains('unread')
+                        ? 'flex'
+                        : 'none';
+
             }
+
+
             else {
-                n.style.display = (nType === type) ? 'flex' : 'none';
+
+                notification.style.display =
+                    notificationType === type
+                        ? 'flex'
+                        : 'none';
+
             }
+
         });
+
     });
+
 });
+
 </script>
 
 
+
+<!-- =========================================================
+     SEARCH
+========================================================== -->
+
 <script>
-const searchBar = document.getElementById('searchBar');
+
+const searchBar =
+    document.getElementById('searchBar');
+
 
 searchBar.addEventListener('keyup', function () {
 
-    const searchText = this.value.toLowerCase();
 
-    document.querySelectorAll('.notification').forEach(function (notif) {
-
-        const text = notif.innerText.toLowerCase();
-
-        if (text.includes(searchText)) {
-            notif.style.display = 'flex';
-        } else {
-            notif.style.display = 'none';
-        }
-
-    });
-
-});
-</script>
+    const searchText =
+        this.value.toLowerCase();
 
 
-<script>
-document.addEventListener("DOMContentLoaded", function () {
+    document
+        .querySelectorAll('.notification')
+        .forEach(function (notification) {
 
-    const markAllReadBtn = document.getElementById("markAllRead");
 
-    markAllReadBtn.addEventListener("click", function () {
+            const text =
+                notification.innerText.toLowerCase();
 
-        const unreadNotifications =
-            document.querySelectorAll(".notification.unread");
 
-        unreadNotifications.forEach(function (notification) {
+            if (text.includes(searchText)) {
 
-            notification.classList.remove("unread");
+                notification.style.display = 'flex';
+
+            }
+
+            else {
+
+                notification.style.display = 'none';
+
+            }
 
         });
 
-        // Change button text after clicking
-        markAllReadBtn.textContent = "All notifications read";
-
-        // Disable button
-        markAllReadBtn.disabled = true;
-
-    });
-
 });
+
 </script>
+
+
+
+<!-- =========================================================
+     MARK ALL AS READ
+========================================================== -->
+
+<script>
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+
+        const markAllReadBtn =
+            document.getElementById("markAllRead");
+
+
+        markAllReadBtn.addEventListener(
+            "click",
+            function () {
+
+
+                const unreadNotifications =
+                    document.querySelectorAll(
+                        ".notification.unread"
+                    );
+
+
+                unreadNotifications.forEach(
+                    function (notification) {
+
+                        notification.classList.remove(
+                            "unread"
+                        );
+
+                    }
+                );
+
+
+                markAllReadBtn.textContent =
+                    "All notifications read";
+
+
+                markAllReadBtn.disabled = true;
+
+
+            }
+        );
+
+
+    }
+);
+
+</script>
+
+
 </body>
+
 </html>
