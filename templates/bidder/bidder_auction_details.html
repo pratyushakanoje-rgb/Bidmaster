@@ -1,0 +1,1870 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ auction.title }} | BidMaster</title>
+
+    <style>
+
+        /* =========================
+           RESET
+        ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        /* =========================
+           BODY
+        ========================= */
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #0f172a;
+            color: #f8fafc;
+            min-height: 100vh;
+        }
+
+
+        /* =========================
+           PAGE CONTAINER
+        ========================= */
+
+        .page-container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 50px auto;
+        }
+
+
+        /* =========================
+           PAGE TITLE
+        ========================= */
+
+        .page-title {
+            margin-bottom: 30px;
+        }
+
+        .page-title h1 {
+            font-size: 36px;
+            margin-bottom: 8px;
+            color: #ffffff;
+        }
+
+        .page-title p {
+            color: #94a3b8;
+            font-size: 15px;
+        }
+
+
+        /* =========================
+           MAIN AUCTION CARD
+        ========================= */
+
+        .auction-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 25px;
+            padding: 35px;
+
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+
+            overflow: hidden;
+
+            transition: all 0.3s ease;
+        }
+
+        .auction-card:hover {
+            border-color: rgba(56, 189, 248, 0.25);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.45);
+        }
+
+
+        /* =========================
+           AUCTION HEADER
+        ========================= */
+
+        .auction-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+
+            gap: 25px;
+
+            padding-bottom: 25px;
+
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+
+        .auction-heading {
+            flex: 1;
+        }
+
+
+        .auction-label {
+            display: inline-block;
+
+            color: #38bdf8;
+
+            font-size: 11px;
+            font-weight: 700;
+
+            letter-spacing: 2px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .auction-header h2 {
+            font-size: 32px;
+            line-height: 1.3;
+
+            color: #ffffff;
+
+            margin-bottom: 8px;
+        }
+
+
+        .auction-id {
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+
+        /* =========================
+           STATUS
+        ========================= */
+
+        .status {
+            display: inline-flex;
+
+            align-items: center;
+            justify-content: center;
+
+            padding: 9px 18px;
+
+            border-radius: 25px;
+
+            background: rgba(34, 197, 94, 0.12);
+
+            border: 1px solid rgba(34, 197, 94, 0.30);
+
+            color: #4ade80;
+
+            font-size: 13px;
+            font-weight: 600;
+
+            white-space: nowrap;
+        }
+
+
+        /* =========================
+           STATUS DOT
+        ========================= */
+
+        .status::before {
+            content: "";
+
+            width: 7px;
+            height: 7px;
+
+            background: #4ade80;
+
+            border-radius: 50%;
+
+            margin-right: 8px;
+        }
+
+
+        /* =========================
+           AUCTION CONTENT
+        ========================= */
+
+        .auction-content {
+            display: grid;
+
+            grid-template-columns: 1fr 1.2fr;
+
+            gap: 35px;
+
+            margin-top: 30px;
+        }
+
+
+        /* =========================
+           IMAGE SECTION
+        ========================= */
+
+        .auction-image-section {
+            background: #0f172a;
+
+            border: 1px solid rgba(255, 255, 255, 0.08);
+
+            border-radius: 20px;
+
+            padding: 15px;
+
+            min-height: 330px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            overflow: hidden;
+        }
+
+
+        .auction-image {
+            width: 100%;
+            height: 330px;
+
+            object-fit: cover;
+
+            border-radius: 15px;
+
+            transition: transform 0.4s ease;
+        }
+
+
+        .auction-image:hover {
+            transform: scale(1.03);
+        }
+
+
+        /* =========================
+           IMAGE NOT AVAILABLE
+        ========================= */
+
+        .no-image {
+            width: 100%;
+            height: 330px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            flex-direction: column;
+
+            color: #64748b;
+
+            text-align: center;
+        }
+
+
+        .no-image i {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+
+        .no-image span {
+            font-size: 14px;
+        }
+
+
+        /* =========================
+           DETAILS SECTION
+        ========================= */
+
+        .auction-details {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 20px;
+        }
+
+
+        /* =========================
+           PRICE SECTION
+        ========================= */
+
+        .price-section {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 18px;
+        }
+
+
+        .price-box {
+            padding: 22px;
+
+            background: #111827;
+
+            border: 1px solid rgba(255, 255, 255, 0.08);
+
+            border-radius: 18px;
+
+            transition: all 0.3s ease;
+        }
+
+
+        .price-box:hover {
+            transform: translateY(-4px);
+
+            border-color: rgba(56, 189, 248, 0.30);
+        }
+
+
+        .price-box span {
+            display: block;
+
+            margin-bottom: 10px;
+
+            color: #94a3b8;
+
+            font-size: 13px;
+        }
+
+
+        .price-box strong {
+            font-size: 25px;
+
+            color: #ffffff;
+        }
+
+
+        .starting-price strong {
+            color: #ffffff;
+        }
+
+
+        .reserve-price {
+            border-color: rgba(56, 189, 248, 0.25);
+        }
+
+
+        .reserve-price strong {
+            color: #38bdf8;
+        }
+
+
+        /* =========================
+           INFORMATION
+        ========================= */
+
+        .information {
+            background: #111827;
+
+            border: 1px solid rgba(255, 255, 255, 0.08);
+
+            border-radius: 18px;
+
+            overflow: hidden;
+        }
+
+
+        .info-row {
+            display: grid;
+
+            grid-template-columns: 150px 1fr;
+
+            gap: 20px;
+
+            padding: 17px 20px;
+
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+
+        .info-label {
+            color: #94a3b8;
+
+            font-size: 13px;
+
+            font-weight: 600;
+        }
+
+
+        .info-value {
+            color: #e2e8f0;
+
+            font-size: 14px;
+
+            word-break: break-word;
+        }
+
+
+        .description {
+            line-height: 1.7;
+        }
+
+
+        /* =========================
+           CATEGORY BADGE
+        ========================= */
+
+        .category-badge {
+            display: inline-block;
+
+            padding: 6px 12px;
+
+            border-radius: 8px;
+
+            background: rgba(37, 99, 235, 0.15);
+
+            color: #60a5fa;
+
+            font-size: 13px;
+
+            font-weight: 600;
+        }
+
+
+        /* =========================
+           ACTIONS
+        ========================= */
+
+        .actions {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 20px;
+
+            margin-top: 30px;
+
+            padding-top: 25px;
+
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+
+        /* =========================
+           BACK BUTTON
+        ========================= */
+
+        .back-btn {
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            padding: 13px 22px;
+
+            border-radius: 10px;
+
+            color: #cbd5e1;
+
+            background: rgba(255, 255, 255, 0.05);
+
+            border: 1px solid rgba(255, 255, 255, 0.08);
+
+            text-decoration: none;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            transition: all 0.3s ease;
+        }
+
+
+        .back-btn:hover {
+            background: rgba(37, 99, 235, 0.12);
+
+            color: #ffffff;
+
+            border-color: rgba(37, 99, 235, 0.40);
+
+            transform: translateX(-4px);
+        }
+
+
+        /* =========================
+           BID BUTTON
+        ========================= */
+
+        .bid-btn {
+            display: inline-flex;
+
+            align-items: center;
+            justify-content: center;
+
+            gap: 8px;
+
+            padding: 14px 28px;
+
+            border-radius: 10px;
+
+            background: #2563eb;
+
+            color: #ffffff;
+
+            text-decoration: none;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+
+            transition: all 0.3s ease;
+
+            border: none;
+
+            cursor: pointer;
+        }
+
+
+        .bid-btn:hover {
+            background: #1d4ed8;
+
+            transform: translateY(-3px);
+
+            box-shadow: 0 12px 25px rgba(37, 99, 235, 0.35);
+        }
+
+
+        /* =========================
+           FOOTER NOTE
+        ========================= */
+
+        .auction-note {
+            margin-top: 20px;
+
+            padding: 15px 18px;
+
+            background: rgba(56, 189, 248, 0.05);
+
+            border: 1px solid rgba(56, 189, 248, 0.10);
+
+            border-radius: 12px;
+
+            color: #94a3b8;
+
+            font-size: 12px;
+
+            line-height: 1.6;
+        }
+
+
+        /* =====================================================
+           MY BID
+        ===================================================== */
+
+        .my-bid {
+            margin-top: 20px;
+
+            padding: 18px 20px;
+
+            background: rgba(37, 99, 235, 0.06);
+
+            border: 1px solid rgba(37, 99, 235, 0.15);
+
+            border-radius: 15px;
+        }
+
+
+        .my-bid h3 {
+            color: #ffffff;
+
+            font-size: 16px;
+
+            margin-bottom: 12px;
+        }
+
+
+        .my-bid p {
+            color: #94a3b8;
+
+            font-size: 13px;
+
+            margin-bottom: 7px;
+        }
+
+
+        .my-bid p:last-child {
+            margin-bottom: 0;
+        }
+
+
+        .my-bid strong {
+            color: #cbd5e1;
+        }
+
+
+        /* =====================================================
+           BID POPUP / MODAL
+        ===================================================== */
+
+        .bid-modal {
+            display: none;
+
+            position: fixed;
+
+            inset: 0;
+
+            z-index: 9999;
+
+            background: rgba(2, 6, 23, 0.78);
+
+            backdrop-filter: blur(8px);
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 20px;
+        }
+
+
+        .bid-modal.show {
+            display: flex;
+        }
+
+
+        /* =========================
+           BID POPUP BOX
+        ========================= */
+
+        .bid-modal-content {
+            width: 100%;
+
+            max-width: 480px;
+
+            background: #111827;
+
+            border: 1px solid rgba(255, 255, 255, 0.10);
+
+            border-radius: 22px;
+
+            padding: 30px;
+
+            box-shadow:
+                0 25px 70px rgba(0, 0, 0, 0.55),
+                0 0 40px rgba(37, 99, 235, 0.08);
+
+            position: relative;
+
+            animation: bidModalIn 0.25s ease;
+        }
+
+
+        @keyframes bidModalIn {
+
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.97);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+
+        }
+
+
+        /* =========================
+           POPUP CLOSE BUTTON
+        ========================= */
+
+        .bid-close {
+            position: absolute;
+
+            top: 16px;
+            right: 18px;
+
+            width: 38px;
+            height: 38px;
+
+            border-radius: 50%;
+
+            border: 1px solid rgba(255, 255, 255, 0.08);
+
+            background: rgba(255, 255, 255, 0.05);
+
+            color: #94a3b8;
+
+            font-size: 22px;
+
+            cursor: pointer;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            transition: all 0.25s ease;
+        }
+
+
+        .bid-close:hover {
+            background: rgba(239, 68, 68, 0.12);
+
+            color: #f87171;
+
+            transform: rotate(90deg);
+        }
+
+
+        /* =========================
+           POPUP HEADER
+        ========================= */
+
+        .bid-modal-header {
+            padding-right: 40px;
+
+            margin-bottom: 25px;
+        }
+
+
+        .bid-modal-header span {
+            display: block;
+
+            color: #38bdf8;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            letter-spacing: 2px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .bid-modal-header h2 {
+            color: #ffffff;
+
+            font-size: 25px;
+
+            margin-bottom: 7px;
+        }
+
+
+        .bid-modal-header p {
+            color: #94a3b8;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+        }
+
+
+        /* =========================
+           CURRENT BID BOX
+        ========================= */
+
+        .current-bid-box {
+            padding: 20px;
+
+            background: rgba(37, 99, 235, 0.08);
+
+            border: 1px solid rgba(37, 99, 235, 0.20);
+
+            border-radius: 15px;
+
+            margin-bottom: 22px;
+        }
+
+
+        .current-bid-box span {
+            display: block;
+
+            color: #94a3b8;
+
+            font-size: 13px;
+
+            margin-bottom: 7px;
+        }
+
+
+        .current-bid-box strong {
+            display: block;
+
+            color: #60a5fa;
+
+            font-size: 29px;
+        }
+
+
+        /* =========================
+           BID FORM
+        ========================= */
+
+        .bid-form label {
+            display: block;
+
+            color: #cbd5e1;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            margin-bottom: 9px;
+        }
+
+
+        .bid-input-wrapper {
+            position: relative;
+        }
+
+
+        .currency-symbol {
+            position: absolute;
+
+            left: 16px;
+
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            color: #94a3b8;
+
+            font-size: 16px;
+
+            font-weight: 600;
+        }
+
+
+        .bid-input {
+            width: 100%;
+
+            padding: 15px 16px 15px 35px;
+
+            background: #0f172a;
+
+            border: 1px solid rgba(255, 255, 255, 0.10);
+
+            border-radius: 12px;
+
+            color: #ffffff;
+
+            font-size: 16px;
+
+            outline: none;
+
+            transition: all 0.25s ease;
+        }
+
+
+        .bid-input:focus {
+            border-color: #2563eb;
+
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+
+        .bid-input::placeholder {
+            color: #64748b;
+        }
+
+
+        /* =========================
+           MINIMUM BID TEXT
+        ========================= */
+
+        .minimum-bid {
+            margin-top: 9px;
+
+            color: #64748b;
+
+            font-size: 12px;
+        }
+
+
+        .minimum-bid strong {
+            color: #94a3b8;
+        }
+
+
+        /* =========================
+           BID ERROR
+        ========================= */
+
+        .bid-error {
+            display: none;
+
+            margin-top: 10px;
+
+            padding: 10px 12px;
+
+            border-radius: 9px;
+
+            background: rgba(239, 68, 68, 0.08);
+
+            border: 1px solid rgba(239, 68, 68, 0.20);
+
+            color: #f87171;
+
+            font-size: 12px;
+        }
+
+
+        .bid-error.show {
+            display: block;
+        }
+
+
+        /* =========================
+           POPUP ACTIONS
+        ========================= */
+
+        .bid-modal-actions {
+            display: grid;
+
+            grid-template-columns: 1fr 1.4fr;
+
+            gap: 12px;
+
+            margin-top: 25px;
+        }
+
+
+        .cancel-bid-btn,
+        .confirm-bid-btn {
+            padding: 13px 18px;
+
+            border-radius: 10px;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: all 0.25s ease;
+        }
+
+
+        .cancel-bid-btn {
+            background: rgba(255, 255, 255, 0.05);
+
+            border: 1px solid rgba(255, 255, 255, 0.08);
+
+            color: #cbd5e1;
+        }
+
+
+        .cancel-bid-btn:hover {
+            background: rgba(255, 255, 255, 0.09);
+
+            color: #ffffff;
+        }
+
+
+        .confirm-bid-btn {
+            background: #2563eb;
+
+            border: 1px solid #2563eb;
+
+            color: #ffffff;
+
+            box-shadow: 0 7px 18px rgba(37, 99, 235, 0.20);
+        }
+
+
+        .confirm-bid-btn:hover {
+            background: #1d4ed8;
+
+            transform: translateY(-2px);
+
+            box-shadow: 0 10px 22px rgba(37, 99, 235, 0.30);
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 900px) {
+
+            .auction-content {
+                grid-template-columns: 1fr;
+            }
+
+            .auction-image-section {
+                min-height: 300px;
+            }
+
+            .auction-image {
+                height: 300px;
+            }
+
+        }
+
+
+        @media (max-width: 650px) {
+
+            .page-container {
+                width: 94%;
+
+                margin: 30px auto;
+            }
+
+
+            .page-title h1 {
+                font-size: 28px;
+            }
+
+
+            .auction-card {
+                padding: 22px;
+
+                border-radius: 20px;
+            }
+
+
+            .auction-header {
+                flex-direction: column;
+            }
+
+
+            .auction-header h2 {
+                font-size: 25px;
+            }
+
+
+            .status {
+                align-self: flex-start;
+            }
+
+
+            .price-section {
+                grid-template-columns: 1fr;
+            }
+
+
+            .info-row {
+                grid-template-columns: 1fr;
+
+                gap: 7px;
+            }
+
+
+            .auction-image-section {
+                min-height: 250px;
+            }
+
+
+            .auction-image {
+                height: 250px;
+            }
+
+
+            .actions {
+                flex-direction: column-reverse;
+
+                align-items: stretch;
+            }
+
+
+            .back-btn,
+            .bid-btn {
+                width: 100%;
+
+                justify-content: center;
+
+                text-align: center;
+            }
+
+
+            /* BID MODAL MOBILE */
+
+            .bid-modal-content {
+                padding: 24px;
+
+                border-radius: 18px;
+            }
+
+
+            .bid-modal-header h2 {
+                font-size: 22px;
+            }
+
+
+            .bid-modal-actions {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+
+        @media (max-width: 400px) {
+
+            .page-container {
+                width: 95%;
+            }
+
+
+            .auction-card {
+                padding: 17px;
+            }
+
+
+            .auction-header h2 {
+                font-size: 22px;
+            }
+
+
+            .price-box {
+                padding: 18px;
+            }
+
+
+            .price-box strong {
+                font-size: 22px;
+            }
+
+
+            .bid-modal-content {
+                padding: 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         PAGE CONTENT
+    ========================= -->
+
+    <main class="page-container">
+
+
+        <!-- =========================
+             PAGE TITLE
+        ========================= -->
+
+        <div class="page-title">
+
+            <h1>Auction Details</h1>
+
+            <p>
+                View complete information about this auction
+            </p>
+
+        </div>
+
+
+
+        <!-- =========================
+             AUCTION CARD
+        ========================= -->
+
+        <div class="auction-card">
+
+
+            <!-- =========================
+                 HEADER
+            ========================= -->
+
+            <div class="auction-header">
+
+                <div class="auction-heading">
+
+                    <span class="auction-label">
+                        AUCTION ITEM
+                    </span>
+
+                    <h2>
+                        {{ auction.title }}
+                    </h2>
+
+                    <span class="auction-id">
+                        Auction ID: #{{ auction.auction_id }}
+                    </span>
+
+                </div>
+
+
+                <span class="status">
+                    {{ auction.status }}
+                </span>
+
+            </div>
+
+
+
+            <!-- =========================
+                 CONTENT
+            ========================= -->
+
+            <div class="auction-content">
+
+
+                <!-- =========================
+                     IMAGE
+                ========================= -->
+
+                <div class="auction-image-section">
+
+                    {% if auction.image_path %}
+
+                        <img
+                            src="{{ url_for('static', filename=auction.image_path) }}"
+                            alt="{{ auction.title }}"
+                            class="auction-image"
+                        >
+
+                    {% else %}
+
+                        <div class="no-image">
+
+                            <div>
+                                📷
+                            </div>
+
+                            <span>
+                                No image available
+                            </span>
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+
+
+                <!-- =========================
+                     DETAILS
+                ========================= -->
+
+                <div class="auction-details">
+
+
+                    <!-- =========================
+                         PRICES
+                    ========================= -->
+
+                    <div class="price-section">
+
+
+                        <div class="price-box starting-price">
+
+                            <span>
+                                Starting Price
+                            </span>
+
+                            <strong>
+                                ₹{{ "%.2f"|format(auction.starting_price) }}
+                            </strong>
+
+                        </div>
+
+
+                        <div class="price-box reserve-price">
+
+                            <span>
+                                Reserve Price
+                            </span>
+
+                            {% if auction.reserve_price is not none %}
+
+                                <strong>
+                                    ₹{{ "%.2f"|format(auction.reserve_price) }}
+                                </strong>
+
+                            {% else %}
+
+                                <strong>
+                                    —
+                                </strong>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- =========================
+                         INFORMATION
+                    ========================= -->
+
+                    <div class="information">
+
+
+                        <!-- CATEGORY -->
+
+                        <div class="info-row">
+
+                            <span class="info-label">
+                                Category
+                            </span>
+
+                            <span class="info-value">
+
+                                <span class="category-badge">
+                                    {{ auction.category }}
+                                </span>
+
+                            </span>
+
+                        </div>
+
+
+
+                        <!-- CURRENT HIGHEST BID -->
+
+                        <div class="info-row">
+
+                            <span class="info-label">
+                                Current Highest Bid
+                            </span>
+
+                            <span class="info-value">
+
+                                {% if auction.current_bid is not none %}
+
+                                    ₹{{ "%.2f"|format(auction.current_bid) }}
+
+                                {% else %}
+
+                                    No bids yet
+
+                                {% endif %}
+
+                            </span>
+
+                        </div>
+
+
+
+                        <!-- START DATE -->
+
+                        <div class="info-row">
+
+                            <span class="info-label">
+                                Starts At
+                            </span>
+
+                            <span class="info-value">
+                                {{ auction.starting_date }}
+                            </span>
+
+                        </div>
+
+
+
+                        <!-- END DATE -->
+
+                        <div class="info-row">
+
+                            <span class="info-label">
+                                Ends At
+                            </span>
+
+                            <span class="info-value">
+                                {{ auction.ending_date }}
+                            </span>
+
+                        </div>
+
+
+
+                        <!-- STATUS -->
+
+                        <div class="info-row">
+
+                            <span class="info-label">
+                                Status
+                            </span>
+
+                            <span class="info-value">
+                                {{ auction.status }}
+                            </span>
+
+                        </div>
+
+
+
+                        <!-- DESCRIPTION -->
+
+                        <div class="info-row">
+
+                            <span class="info-label">
+                                Description
+                            </span>
+
+                            <span class="info-value description">
+
+                                {% if auction.description %}
+
+                                    {{ auction.description }}
+
+                                {% else %}
+
+                                    No description available.
+
+                                {% endif %}
+
+                            </span>
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =========================
+                 MY CURRENT BID
+            ========================= -->
+
+            {% if my_bid %}
+
+            <div class="my-bid">
+
+                <h3>
+                    My Latest Bid
+                </h3>
+
+                <p>
+                    <strong>Amount:</strong>
+                    ₹{{ "%.2f"|format(my_bid.bid_amount) }}
+                </p>
+
+                <p>
+                    <strong>Status:</strong>
+                    {{ my_bid.bid_status }}
+                </p>
+
+                <p>
+                    <strong>Date:</strong>
+                    {{ my_bid.created_at }}
+                </p>
+
+            </div>
+
+            {% endif %}
+
+
+
+            <!-- =========================
+                 NOTE
+            ========================= -->
+
+            <div class="auction-note">
+
+                Please review all auction information carefully
+                before placing your bid.
+
+            </div>
+
+
+
+            <!-- =========================
+                 ACTIONS
+            ========================= -->
+
+            <div class="actions">
+
+
+                <a
+                    href="{{ url_for('browse_auction') }}"
+                    class="back-btn"
+                >
+
+                    ← Back to Browse
+
+                </a>
+
+
+                {% if auction.status == "Live" %}
+
+                <button
+                    type="button"
+                    class="bid-btn"
+                    onclick="openBidModal()"
+                >
+
+                    Place a Bid →
+
+                </button>
+
+                {% else %}
+
+                <button
+                    type="button"
+                    class="bid-btn"
+                    disabled
+                    style="opacity: 0.5; cursor: not-allowed;"
+                >
+
+                    Auction {{ auction.status }}
+
+                </button>
+
+                {% endif %}
+
+
+            </div>
+
+
+        </div>
+
+
+    </main>
+
+
+
+    <!-- =====================================================
+         BID POPUP
+    ===================================================== -->
+
+    <div
+        class="bid-modal"
+        id="bidModal"
+    >
+
+
+        <div class="bid-modal-content">
+
+
+            <!-- CLOSE -->
+
+            <button
+                type="button"
+                class="bid-close"
+                onclick="closeBidModal()"
+            >
+                ×
+            </button>
+
+
+
+            <!-- HEADER -->
+
+            <div class="bid-modal-header">
+
+                <span>
+                    PLACE YOUR BID
+                </span>
+
+                <h2>
+                    {{ auction.title }}
+                </h2>
+
+                <p>
+                    Enter an amount higher than the current highest bid.
+                </p>
+
+            </div>
+
+
+
+            <!-- CURRENT HIGHEST BID -->
+
+            <div class="current-bid-box">
+
+                <span>
+                    Current Highest Bid
+                </span>
+
+                <strong>
+
+                    ₹<span id="currentBidDisplay">
+
+                        {% if auction.current_bid is not none %}
+
+                            {{ "%.2f"|format(auction.current_bid) }}
+
+                        {% else %}
+
+                            {{ "%.2f"|format(auction.starting_price) }}
+
+                        {% endif %}
+
+                    </span>
+
+                </strong>
+
+            </div>
+
+
+
+            <!-- BID FORM -->
+
+            <form
+                class="bid-form"
+                id="bidForm"
+                method="POST"
+                action="{{ url_for('place_bid', auction_id=auction.auction_id) }}"
+                onsubmit="return validateBid()"
+            >
+
+
+                <label for="bidAmount">
+                    Your Bid Amount
+                </label>
+
+
+                <div class="bid-input-wrapper">
+
+                    <span class="currency-symbol">
+                        ₹
+                    </span>
+
+                    <input
+                        type="number"
+                        id="bidAmount"
+                        name="bid_amount"
+                        class="bid-input"
+                        placeholder="Enter your bid"
+                        min="{{ minimum_bid }}"
+                        step="0.01"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="minimum-bid">
+
+                    Minimum acceptable bid:
+
+                    <strong>
+
+                        ₹<span id="minimumBidDisplay">
+                            {{ "%.2f"|format(minimum_bid) }}
+                        </span>
+
+                    </strong>
+
+                </div>
+
+
+                <!-- ERROR -->
+
+                <div
+                    class="bid-error"
+                    id="bidError"
+                >
+                    Your bid must be higher than the current highest bid.
+                </div>
+
+
+
+                <!-- ACTIONS -->
+
+                <div class="bid-modal-actions">
+
+
+                    <button
+                        type="button"
+                        class="cancel-bid-btn"
+                        onclick="closeBidModal()"
+                    >
+                        Cancel
+                    </button>
+
+
+                    <button
+                        type="submit"
+                        class="confirm-bid-btn"
+                    >
+                        Place Bid →
+                    </button>
+
+
+                </div>
+
+
+            </form>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         BID MODAL JAVASCRIPT
+    ===================================================== -->
+
+    <script>
+
+        /* =========================
+           GET CURRENT BID
+        ========================= */
+
+        const currentBid = Number(
+            "{{ auction.current_bid if auction.current_bid is not none else auction.starting_price }}"
+        );
+
+
+        /* =========================
+           MINIMUM BID
+        ========================= */
+
+        const minimumBid = Number(
+            "{{ minimum_bid }}"
+        );
+
+
+        /* =========================
+           OPEN MODAL
+        ========================= */
+
+        function openBidModal() {
+
+            const modal = document.getElementById("bidModal");
+
+            modal.classList.add("show");
+
+            document.body.style.overflow = "hidden";
+
+            setTimeout(function () {
+
+                document.getElementById("bidAmount").focus();
+
+            }, 150);
+        }
+
+
+        /* =========================
+           CLOSE MODAL
+        ========================= */
+
+        function closeBidModal() {
+
+            const modal = document.getElementById("bidModal");
+
+            modal.classList.remove("show");
+
+            document.body.style.overflow = "";
+
+            document.getElementById("bidError")
+                .classList.remove("show");
+
+        }
+
+
+        /* =========================
+           VALIDATE BID
+        ========================= */
+
+        function validateBid() {
+
+            const bidInput =
+                document.getElementById("bidAmount");
+
+            const errorBox =
+                document.getElementById("bidError");
+
+            const enteredBid =
+                Number(bidInput.value);
+
+
+            if (
+                !enteredBid ||
+                enteredBid < minimumBid
+            ) {
+
+                errorBox.classList.add("show");
+
+                bidInput.focus();
+
+                return false;
+
+            }
+
+
+            errorBox.classList.remove("show");
+
+            return true;
+        }
+
+
+        /* =========================
+           CLOSE WHEN CLICKING
+           OUTSIDE POPUP
+        ========================= */
+
+        document.getElementById("bidModal").addEventListener(
+            "click",
+            function(event) {
+
+                if (event.target === this) {
+
+                    closeBidModal();
+
+                }
+
+            }
+        );
+
+
+        /* =========================
+           ESC KEY CLOSE
+        ========================= */
+
+        document.addEventListener(
+            "keydown",
+            function(event) {
+
+                if (event.key === "Escape") {
+
+                    closeBidModal();
+
+                }
+
+            }
+        );
+
+
+        /* =========================
+           LIVE BID VALIDATION
+        ========================= */
+
+        document.getElementById("bidAmount").addEventListener(
+            "input",
+            function() {
+
+                const errorBox =
+                    document.getElementById("bidError");
+
+                const enteredBid =
+                    Number(this.value);
+
+
+                if (enteredBid >= minimumBid) {
+
+                    errorBox.classList.remove("show");
+
+                }
+
+            }
+        );
+
+    </script>
+
+
+</body>
+
+</html>

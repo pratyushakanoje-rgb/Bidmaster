@@ -6,216 +6,34 @@ html,
 body {
     height: 100%;
     margin: 0;
-    overflow: hidden;
 }
 
 body {
     font-family: 'Segoe UI', sans-serif;
-    background: linear-gradient(135deg, #0f172a, #020617);
-    color: white;
+
+    background: linear-gradient(
+        135deg,
+        #080c1c,
+        #0b1020
+    );
+
+    color: #f1f5f9;
 }
 
 
 /* =========================================
    MAIN CONTAINER
-   THIS IS IMPORTANT
 ========================================= */
 
 .container {
-    height: 100vh;
+    min-height: 100vh;
+
     box-sizing: border-box;
 
     padding: 10px 40px 30px;
 
     display: flex;
     flex-direction: column;
-
-    overflow: hidden;
-}
-
-
-/* =========================================
-   FIXED TOP SECTION
-========================================= */
-
-.fixed-top {
-    flex-shrink: 0;
-}
-
-h1 {
-    margin-top: 5px;
-    margin-bottom: 20px;
-    font-size: 28px;
-}
-
-
-/* =========================================
-   HIGHEST BID
-========================================= */
-
-.top-bid {
-    background: linear-gradient(45deg, gold, orange);
-
-    padding: 20px;
-    border-radius: 12px;
-
-    margin-bottom: 25px;
-
-    color: black;
-    font-weight: bold;
-
-    flex-shrink: 0;
-}
-
-.top-bid h2 {
-    margin-top: 0;
-}
-
-
-/* =========================================
-   SCROLLABLE BIDS AREA
-========================================= */
-
-.scrollable-bids {
-    flex: 1;
-
-    min-height: 0;
-
-    overflow-y: auto;
-    overflow-x: hidden;
-
-    padding-right: 5px;
-}
-
-
-/* =========================================
-   BID LIST
-========================================= */
-
-.bids-list {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-
-/* =========================================
-   BID CARD
-========================================= */
-
-.bid-card {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    background: #1e293b;
-
-    padding: 18px;
-
-    border-radius: 12px;
-
-    transition: 0.3s;
-
-    position: relative;
-
-    flex-shrink: 0;
-}
-
-
-/* =========================================
-   HOVER
-========================================= */
-
-.bid-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 0 15px rgba(124, 58, 237, 0.5);
-}
-
-
-/* =========================================
-   HIGHEST BID CARD
-========================================= */
-
-.bid-card.top {
-    border: 2px solid gold;
-    box-shadow: 0 0 20px gold;
-}
-
-
-/* =========================================
-   RANK
-========================================= */
-
-.rank {
-    font-size: 20px;
-    font-weight: bold;
-
-    margin-right: 15px;
-
-    color: #a78bfa;
-}
-
-
-/* =========================================
-   DETAILS
-========================================= */
-
-.details h3 {
-    margin: 0;
-}
-
-.details p {
-    margin: 5px 0 0;
-
-    color: #cbd5f5;
-}
-
-
-/* =========================================
-   BUTTON
-========================================= */
-
-.action-btn {
-    background: linear-gradient(45deg, #7c3aed, #6366f1);
-
-    border: none;
-
-    padding: 10px 18px;
-
-    color: white;
-
-    border-radius: 8px;
-
-    cursor: pointer;
-
-    transition: 0.3s;
-}
-
-.action-btn:hover {
-    transform: scale(1.1);
-}
-
-
-/* =========================================
-   SCROLLBAR
-========================================= */
-
-.scrollable-bids::-webkit-scrollbar {
-    width: 8px;
-}
-
-.scrollable-bids::-webkit-scrollbar-track {
-    background: #0f172a;
-    border-radius: 10px;
-}
-
-.scrollable-bids::-webkit-scrollbar-thumb {
-    background: #7c3aed;
-    border-radius: 10px;
-}
-
-.scrollable-bids::-webkit-scrollbar-thumb:hover {
-    background: #8b5cf6;
 }
 
 
@@ -225,25 +43,413 @@ h1 {
 
 .top-bar {
     display: flex;
-    justify-content: flex-end;
+
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 20px;
 }
 
 
 /* =========================================
-   CLOSE BUTTON
+   PAGE TITLE
 ========================================= */
 
-.close-btn {
-    font-size: 18px;
-    text-decoration: none;
-    color: white;
-    background: #1e293b;
-    padding: 3px 8px;
-    border-radius: 6px;
+h1 {
+    margin: 5px 0 20px;
+
+    font-size: 28px;
+
+    color: #f1f5f9;
+
+    font-weight: 700;
+}
+
+
+/* =========================================
+   AUCTION INFORMATION
+========================================= */
+
+.auction-information {
+    background: #171c2b;
+
+    padding: 20px;
+
+    border-radius: 12px;
+
+    margin-bottom: 25px;
+
+    color: #f1f5f9;
+
+    font-weight: 600;
+
+    border: 1px solid #252c3d;
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+
+/* =========================================
+   AUCTION TITLE
+========================================= */
+
+.auction-information h2 {
+    margin: 0 0 10px;
+
+    font-size: 24px;
+
+    color: #ffffff;
+}
+
+
+/* =========================================
+   AUCTION STATUS
+========================================= */
+
+.auction-information p {
+    margin: 5px 0;
+
+    font-size: 16px;
+
+    color: #9ca3af;
+}
+
+
+/* =========================================
+   STATUS VALUE
+========================================= */
+
+.auction-information p strong {
+    color: #a78bfa;
+}
+
+
+/* =========================================
+   BIDS SECTION
+========================================= */
+
+.bids-section {
+    flex: 1;
+
+    min-height: 0;
+}
+
+
+/* =========================================
+   TABLE CONTAINER
+========================================= */
+
+.table-container {
+    width: 100%;
+
+    overflow-x: auto;
+
+    border-radius: 12px;
+
+    background: #171c2b;
+}
+
+
+/* =========================================
+   BIDS TABLE
+========================================= */
+
+table {
+    width: 100%;
+
+    border-collapse: separate;
+
+    border-spacing: 0;
+
+    background: #171c2b;
+
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+
+/* =========================================
+   TABLE HEADER
+========================================= */
+
+thead {
+    background: linear-gradient(
+        90deg,
+        #4f7ff7,
+        #7c4dff
+    );
+}
+
+
+th {
+    padding: 16px;
+
+    text-align: left;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    color: #ffffff;
+
+    border: none;
+}
+
+
+/* =========================================
+   TABLE ROW
+========================================= */
+
+tbody tr {
+    background: #171c2b;
+
     transition: 0.3s;
 }
 
-.close-btn:hover {
-    background: crimson;
-    transform: scale(1.1);
+
+/* =========================================
+   ROW HOVER
+========================================= */
+
+tbody tr:hover {
+    background: #1c2233;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 0 15px rgba(124, 77, 255, 0.25);
+}
+
+
+/* =========================================
+   TABLE CELLS
+========================================= */
+
+td {
+    padding: 16px;
+
+    border-top: 1px solid #252c3d;
+
+    color: #e2e8f0;
+
+    font-size: 15px;
+}
+
+
+/* =========================================
+   BIDDER NAME
+========================================= */
+
+td:first-child {
+    font-weight: 600;
+
+    color: #f1f5f9;
+}
+
+
+/* =========================================
+   EMAIL
+========================================= */
+
+td:nth-child(2) {
+    color: #9ca3af;
+}
+
+
+/* =========================================
+   BID AMOUNT
+========================================= */
+
+td:nth-child(3) {
+    color: #a78bfa;
+
+    font-weight: bold;
+
+    font-size: 16px;
+}
+
+
+/* =========================================
+   STATUS
+========================================= */
+
+td:nth-child(4) {
+    font-weight: 600;
+
+    color: #cbd5e1;
+}
+
+
+/* =========================================
+   DATE
+========================================= */
+
+td:nth-child(5) {
+    color: #94a3b8;
+}
+
+
+/* =========================================
+   NO BIDS MESSAGE
+========================================= */
+
+.no-bids {
+    background: #171c2b;
+
+    padding: 30px;
+
+    border-radius: 12px;
+
+    text-align: center;
+
+    color: #9ca3af;
+
+    border: 1px solid #252c3d;
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+
+/* =========================================
+   BACK BUTTON
+========================================= */
+
+.back-btn {
+    display: inline-block;
+
+    margin-top: 25px;
+
+    background: linear-gradient(
+        90deg,
+        #4f7ff7,
+        #7c4dff
+    );
+
+    border: none;
+
+    padding: 10px 18px;
+
+    color: white;
+
+    border-radius: 8px;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+    font-weight: 600;
+
+    box-shadow:
+        0 5px 15px rgba(79, 127, 247, 0.2);
+}
+
+
+/* =========================================
+   BACK BUTTON HOVER
+========================================= */
+
+.back-btn:hover {
+    transform: scale(1.05);
+
+    box-shadow:
+        0 8px 20px rgba(124, 77, 255, 0.4);
+}
+
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+.table-container::-webkit-scrollbar {
+    width: 8px;
+
+    height: 8px;
+}
+
+.table-container::-webkit-scrollbar-track {
+    background: #0b1020;
+
+    border-radius: 10px;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+    background: linear-gradient(
+        180deg,
+        #4f7ff7,
+        #7c4dff
+    );
+
+    border-radius: 10px;
+}
+
+.table-container::-webkit-scrollbar-thumb:hover {
+    background: #8b6cff;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .container {
+        padding: 10px 20px 25px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    .auction-information {
+        padding: 16px;
+    }
+
+    .auction-information h2 {
+        font-size: 20px;
+    }
+
+    th,
+    td {
+        padding: 12px;
+
+        font-size: 14px;
+    }
+
+}
+
+
+/* =========================================
+   SMALL SCREENS
+========================================= */
+
+@media (max-width: 500px) {
+
+    .container {
+        padding: 10px 12px 20px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    .auction-information h2 {
+        font-size: 18px;
+    }
+
+    th,
+    td {
+        padding: 10px;
+
+        font-size: 13px;
+    }
+
 }

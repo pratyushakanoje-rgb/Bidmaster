@@ -32,13 +32,11 @@
 
     {% include "bidder/sidebar.html" %}
 
-
     <!-- =====================================================
          MAIN CONTENT
     ====================================================== -->
 
     <main class="main-content">
-
 
         <!-- =================================================
              TOPBAR
@@ -61,13 +59,11 @@
 
         </header>
 
-
         <!-- =================================================
              PROFILE CONTENT
         ================================================== -->
 
         <section class="profile-container">
-
 
             <!-- =================================================
                  PROFILE CARD
@@ -75,24 +71,20 @@
 
             <div class="profile-card">
 
-
                 <!-- COVER -->
-                <div class="profile-banner">
-
-
-
-                </div>
-
+                <div class="profile-banner"></div>
 
                 <!-- PROFILE IMAGE -->
                 <div class="profile-image">
 
-                    <img src="../../static/image/user.png"
-                    >
+                    <img src="{{ url_for('static', filename=bidder.profile_pic if bidder.profile_pic else 'image/user.png') }}"
+                         alt="Profile Photo"
+                         id="profilePreview">
 
                     <button class="change-photo"
                             type="button"
-                            title="Change Profile Photo">
+                            title="Change Profile Photo"
+                            onclick="document.getElementById('profilePicInput').click()">
 
                         <i class="fa-solid fa-camera"></i>
 
@@ -100,15 +92,11 @@
 
                 </div>
 
-
                 <!-- NAME -->
 
                 <h1 id="profileName">
                     {{ bidder.name }}
                 </h1>
-
-
-
 
                 <!-- BADGES -->
 
@@ -126,11 +114,7 @@
 
                     {% endif %}
 
-
-                  
-
                 </div>
-
 
                 <!-- ACTION BUTTONS -->
 
@@ -146,7 +130,6 @@
 
                     </button>
 
-
                     <a href="{{ url_for('bidder_logout') }}"
                        class="logout-btn">
 
@@ -157,12 +140,10 @@
                     </a>
 
                 </div>
+                <br>
+              <font color="#808080">Warning: After uploading profile image save changes in edit profile</font>
 
             </div>
-
-
-
-
 
             <!-- =================================================
                  PERSONAL INFORMATION
@@ -178,9 +159,7 @@
 
                 </h2>
 
-
                 <div class="info-grid">
-
 
                     <!-- EMAIL -->
 
@@ -200,7 +179,6 @@
 
                     </div>
 
-
                     <!-- PHONE -->
 
                     <div class="info-box">
@@ -218,7 +196,6 @@
                         </div>
 
                     </div>
-
 
                     <!-- ADDRESS -->
 
@@ -248,7 +225,6 @@
 
                     </div>
 
-
                     <!-- MEMBER SINCE -->
 
                     <div class="info-box">
@@ -277,80 +253,14 @@
 
                     </div>
 
-
                 </div>
 
             </div>
-
 
             <!-- =================================================
                  USER STATISTICS
             ================================================== -->
 
-            <div class="profile-stats">
-
-
-                <div class="profile-stat-card">
-
-                    <i class="fa-solid fa-gavel"></i>
-
-                    <h2>24</h2>
-
-                    <p>Total Bids</p>
-
-                    <span class="stat-extra">
-                        +5 This Month
-                    </span>
-
-                </div>
-
-
-                <div class="profile-stat-card">
-
-                    <i class="fa-solid fa-trophy"></i>
-
-                    <h2>8</h2>
-
-                    <p>Won Auctions</p>
-
-                    <span class="stat-extra">
-                        33% Success Rate
-                    </span>
-
-                </div>
-
-
-                <div class="profile-stat-card">
-
-                    <i class="fa-solid fa-wallet"></i>
-
-                    <h2>₹12,450</h2>
-
-                    <p>Wallet Balance</p>
-
-                    <span class="stat-extra">
-                        Active Wallet
-                    </span>
-
-                </div>
-
-
-                <div class="profile-stat-card">
-
-                    <i class="fa-solid fa-star"></i>
-
-                    <h2>Premium</h2>
-
-                    <p>Account Type</p>
-
-                    <span class="stat-extra">
-                        Verified Member
-                    </span>
-
-                </div>
-
-
-            </div>
 
 
         </section>
@@ -359,7 +269,6 @@
 
 </div>
 
-
 <!-- =========================================================
      EDIT PROFILE OVERLAY
 ========================================================== -->
@@ -367,9 +276,7 @@
 <div class="edit-overlay"
      id="editOverlay">
 
-
     <div class="edit-panel">
-
 
         <!-- =================================================
              PANEL HEADER
@@ -385,7 +292,6 @@
 
             </h2>
 
-
             <button class="close-panel"
                     type="button"
                     id="closePanel">
@@ -396,15 +302,21 @@
 
         </div>
 
-
         <!-- =================================================
              EDIT FORM
         ================================================== -->
 
         <form class="edit-form"
               method="POST"
+              enctype="multipart/form-data"
               action="{{ url_for('bidder_profile') }}">
 
+            <!-- HIDDEN FILE INPUT -->
+            <input type="file"
+                   id="profilePicInput"
+                   name="profile_pic"
+                   accept="image/*"
+                   style="display:none;">
 
             <!-- FULL NAME -->
 
@@ -423,23 +335,7 @@
 
             </div>
 
-
             <!-- EMAIL -->
-
-            <div class="form-group">
-
-                <label for="editEmail">
-                    Email
-                </label>
-
-                <input
-                    type="email"
-                    id="editEmail"
-                    name="email"
-                    value="{{ bidder.email }}"
-                    required>
-
-            </div>
 
 
             <!-- PHONE -->
@@ -459,7 +355,6 @@
 
             </div>
 
-
             <!-- ADDRESS -->
 
             <div class="form-group">
@@ -475,9 +370,6 @@
 
             </div>
 
-
-
-
             <!-- BUTTONS -->
 
             <div class="panel-actions">
@@ -492,7 +384,6 @@
 
                 </button>
 
-
                 <button
                     type="button"
                     class="cancel-btn"
@@ -503,7 +394,12 @@
                 </button>
 
             </div>
-
+            <!-- DELETE BUTTON -->
+                <div class="delete-section">
+                    <button type="button" class="simple-delete-btn">
+                        Delete Account
+                    </button>
+                </div>
 
         </form>
 
@@ -511,12 +407,46 @@
 
 </div>
 
-
 <!-- =========================================================
      PROFILE JS
 ========================================================== -->
 
 <script src="../../static/js/bidder/bidder_prf.js"></script>
+
+<!-- PROFILE IMAGE PREVIEW -->
+
+<script>
+
+document.addEventListener('DOMContentLoaded', function () {
+
+    const profileInput = document.getElementById('profilePicInput');
+    const profilePreview = document.getElementById('profilePreview');
+
+    if (profileInput && profilePreview) {
+
+        profileInput.addEventListener('change', function () {
+
+            const file = this.files[0];
+
+            if (file) {
+
+                const reader = new FileReader();
+
+                reader.onload = function (e) {
+                    profilePreview.src = e.target.result;
+                };
+
+                reader.readAsDataURL(file);
+
+            }
+
+        });
+
+    }
+
+});
+
+</script>
 
 </body>
 

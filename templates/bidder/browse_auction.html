@@ -55,19 +55,7 @@
             <h2>Browse Auctions</h2>
 
 
-            <!-- SEARCH -->
 
-            <div class="search-box">
-
-                <i class="fa-solid fa-magnifying-glass"></i>
-
-                <input
-                    type="text"
-                    id="auction-search"
-                    placeholder="Search luxury auctions..."
-                    autocomplete="off">
-
-            </div>
 
 
             <!-- TOP ICONS -->
@@ -134,24 +122,17 @@
             </div>
 
 
-            <!-- LIVE AUCTIONS -->
+            <!-- SEARCH -->
 
-            <div class="stat-card">
+            <div class="search-box">
 
-                <h3>Live Auctions</h3>
+                <i class="fa-solid fa-magnifying-glass"></i>
 
-                <h1>{{ live_auctions }}</h1>
-
-            </div>
-
-
-            <!-- ENDING TODAY -->
-
-            <div class="stat-card">
-
-                <h3>Ending Today</h3>
-
-                <h1>{{ ending_today }}</h1>
+                <input
+                    type="text"
+                    id="auction-search"
+                    placeholder="Search luxury auctions..."
+                    autocomplete="off">
 
             </div>
 
@@ -162,7 +143,7 @@
 
                 <h3>Categories</h3>
 
-                <h1>{{ total_categories }}</h1>
+                <h1>10</h1>
 
             </div>
 
@@ -189,112 +170,81 @@
 
                 <!-- CATEGORIES -->
 
-                <div class="filter-group">
+               <div class="filter-section">
 
-                    <h3>Categories</h3>
+    <h3>Categories</h3>
 
+    <label>
+        <input type="checkbox"
+               class="category-filter"
+               value="antiques">
+        Antiques
+    </label>
 
-                    <label>
-                        <input
-                            type="checkbox"
-                            value="Luxury Watch"
-                            class="category-filter">
+    <label>
+        <input type="checkbox"
+               class="category-filter"
+               value="fashion">
+        Fashion
+    </label>
 
-                        Luxury Watches
-                    </label>
+    <label>
+        <input type="checkbox"
+               class="category-filter"
+               value="paintings">
+        Paintings
+    </label>
 
+    <label>
+        <input type="checkbox"
+               class="category-filter"
+               value="sculptures">
+        Sculptures
+    </label>
 
-                    <label>
-                        <input
-                            type="checkbox"
-                            value="Classic Car"
-                            class="category-filter">
+    <label>
+        <input type="checkbox"
+               class="category-filter"
+               value="jewellery">
+        Jewellery
+    </label>
 
-                        Classic Cars
-                    </label>
+    <label>
+        <input type="checkbox"
+               class="category-filter"
+               value="electronics">
+        Electronics
+    </label>
 
+    <label>
+        <input type="checkbox"
+               class="category-filter"
+               value="furniture">
+        Furniture
+    </label>
 
-                    <label>
-                        <input
-                            type="checkbox"
-                            value="Fine Art"
-                            class="category-filter">
+    <label>
+        <input type="checkbox"
+               class="category-filter"
+               value="collectibles">
+        Collectibles
+    </label>
 
-                        Fine Art
-                    </label>
+    <label>
+        <input type="checkbox"
+               class="category-filter"
+               value="art">
+        Art
+    </label>
 
+    <label>
+        <input type="checkbox"
+               class="category-filter"
+               value="other">
+        Other
+    </label>
 
-                    <label>
-                        <input
-                            type="checkbox"
-                            value="Jewelry"
-                            class="category-filter">
-
-                        Jewelry
-                    </label>
-
-
-                    <label>
-                        <input
-                            type="checkbox"
-                            value="Sculpture"
-                            class="category-filter">
-
-                        Sculptures
-                    </label>
-
-
-                    <label>
-                        <input
-                            type="checkbox"
-                            value="Collectibles"
-                            class="category-filter">
-
-                        Rare Coins
-                    </label>
-
-
-                    <label>
-                        <input
-                            type="checkbox"
-                            value="Memorabilia"
-                            class="category-filter">
-
-                        Memorabilia
-                    </label>
-
-
-                    <label>
-                        <input
-                            type="checkbox"
-                            value="Real Estate"
-                            class="category-filter">
-
-                        Real Estate
-                    </label>
-
-
-                    <label>
-                        <input
-                            type="checkbox"
-                            value="Rare Books"
-                            class="category-filter">
-
-                        Rare Books
-                    </label>
-
-
-                    <label>
-                        <input
-                            type="checkbox"
-                            value="Wine"
-                            class="category-filter">
-
-                        Wine Collection
-                    </label>
-
-                </div>
-
+</div>
 
 
                 <!-- STATUS -->
@@ -328,16 +278,7 @@
                     </label>
 
 
-                    <label>
 
-                        <input
-                            type="radio"
-                            name="status"
-                            value="Upcoming">
-
-                        Upcoming
-
-                    </label>
 
                 </div>
 
@@ -482,21 +423,7 @@
 
 
 
-                            <!-- STATUS BADGE -->
 
-                            {% if auction.status|lower == "live" %}
-
-                            <span class="badge">
-                                LIVE
-                            </span>
-
-                            {% elif auction.status|lower == "upcoming" %}
-
-                            <span class="badge">
-                                UPCOMING
-                            </span>
-
-                            {% endif %}
 
 
 
@@ -528,13 +455,6 @@
                         <!-- =================================================
                              CATEGORY
                         ================================================== -->
-
-                        <p class="category">
-
-                            {{ auction.category }}
-
-                        </p>
-
 
 
                         <!-- =================================================
@@ -572,6 +492,7 @@
                             {% endif %}
 
                         </p>
+                        <br>
 
 
 
@@ -579,13 +500,8 @@
                              BIDS
                         ================================================== -->
 
-                        <p>
+                        
 
-                            <i class="fa-solid fa-gavel"></i>
-
-                            {{ auction.bids }} Bids
-
-                        </p>
 
 
 

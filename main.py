@@ -5,6 +5,110 @@ from werkzeug.utils import secure_filename
 import os
 import uuid
 from datetime import datetime,timedelta
+# =========================================================
+# TIME LEFT HELPER
+# =========================================================
+
+def get_time_left(ending_date):
+
+    # No ending date
+    if ending_date is None:
+        return "Unknown"
+
+    # ==========================================
+    # CONVERT STRING TO DATETIME
+    # ==========================================
+
+    if isinstance(ending_date, str):
+
+        try:
+            ending_date = datetime.strptime(
+                ending_date,
+                "%Y-%m-%d %H:%M:%S"
+            )
+
+        except ValueError:
+
+            try:
+                ending_date = datetime.strptime(
+                    ending_date,
+                    "%Y-%m-%d %H:%M"
+                )
+
+            except ValueError:
+                return "Unknown"
+
+    # ==========================================
+    # CALCULATE REMAINING TIME
+    # ==========================================
+
+    now = datetime.now()
+
+    if ending_date <= now:
+        return "Ended"
+
+    difference = ending_date - now
+
+    total_seconds = int(
+        difference.total_seconds()
+    )
+
+    # ==========================================
+    # DAYS
+    # ==========================================
+
+    days = total_seconds // 86400
+
+    # ==========================================
+    # HOURS
+    # ==========================================
+
+    remaining = total_seconds % 86400
+
+    hours = remaining // 3600
+
+    # ==========================================
+    # MINUTES
+    # ==========================================
+
+    remaining = remaining % 3600
+
+    minutes = remaining // 60
+
+    # ==========================================
+    # SECONDS
+    # ==========================================
+
+    seconds = remaining % 60
+
+    # ==========================================
+    # FORMAT RESULT
+    # ==========================================
+
+    if days > 0:
+
+        return (
+            f"{days}d "
+            f"{hours}h "
+            f"{minutes}m"
+        )
+
+    if hours > 0:
+
+        return (
+            f"{hours}h "
+            f"{minutes}m "
+            f"{seconds}s"
+        )
+
+    if minutes > 0:
+
+        return (
+            f"{minutes}m "
+            f"{seconds}s"
+        )
+
+    return f"{seconds}s"
 
 
 app = Flask(__name__)
@@ -615,11 +719,6 @@ def products():
     return render_template("admin/products.html")
 
 
-@app.route("/bids")
-def bids():
-    return render_template("admin/bids.html")
-
-
 @app.route("/payments")
 def payments():
     return render_template("admin/payments.html")
@@ -1145,6 +1244,19 @@ def browse_auction():
 
     rows = cur.fetchall()
 
+
+    # ==========================================
+    # GET TOTAL AUCTIONS
+    # ==========================================
+
+    cur.execute("""
+        SELECT COUNT(*)
+        FROM auctions
+        WHERE status = 'Live'
+    """)
+
+    total_auctions = cur.fetchone()[0]
+
     cur.close()
 
 
@@ -1191,9 +1303,14 @@ def browse_auction():
 
     return render_template(
         "bidder/browse_auction.html",
-        auctions=auctions
+        auctions=auctions,
+        total_auctions=total_auctions
     )
 
+
+# =========================================================
+# BIDDER AUCTION DETAILS
+# =========================================================
 
 # =========================================================
 # BIDDER AUCTION DETAILS
@@ -1211,7 +1328,6 @@ def bidder_auction_details(auction_id):
             url_for("login")
         )
 
-
     # ==========================================
     # CHECK BIDDER ROLE
     # ==========================================
@@ -1221,12 +1337,27 @@ def bidder_auction_details(auction_id):
             url_for("login")
         )
 
+    bidder_id = session["user_id"]
+
+    cur = mysql.connection.cursor()
+
+    # ==========================================
+    # UPDATE EXPIRED AUCTION
+    # ==========================================
+
+    cur.execute("""
+        UPDATE auctions
+        SET status = 'Ended'
+        WHERE auction_id = %s
+        AND status = 'Live'
+        AND ending_date <= NOW()
+    """, (auction_id,))
+
+    mysql.connection.commit()
 
     # ==========================================
     # GET AUCTION
     # ==========================================
-
-    cur = mysql.connection.cursor()
 
     cur.execute("""
         SELECT
@@ -1248,22 +1379,56 @@ def bidder_auction_details(auction_id):
 
     row = cur.fetchone()
 
-    cur.close()
+    # ==========================================
+    # GET CURRENT HIGHEST BID
+    # ==========================================
 
+    cur.execute("""
+        SELECT
+            MAX(bid_amount)
+        FROM bids
+        WHERE auction_id = %s
+    """, (auction_id,))
+
+    highest_bid_row = cur.fetchone()
+
+    current_bid = highest_bid_row[0]
+
+    # ==========================================
+    # GET LOGGED-IN BIDDER'S LATEST BID
+    # ==========================================
+
+    cur.execute("""
+        SELECT
+            bid_id,
+            bid_amount,
+            bid_status,
+            created_at
+        FROM bids
+        WHERE auction_id = %s
+        AND bidder_id = %s
+        ORDER BY created_at DESC, bid_id DESC
+        LIMIT 1
+    """, (
+        auction_id,
+        bidder_id
+    ))
+
+    bidder_bid = cur.fetchone()
+
+    cur.close()
 
     # ==========================================
     # AUCTION NOT FOUND
     # ==========================================
 
     if not row:
-
         return redirect(
             url_for("browse_auction")
         )
 
-
     # ==========================================
-    # CONVERT DATABASE ROW TO DICTIONARY
+    # CONVERT AUCTION TO DICTIONARY
     # ==========================================
 
     auction = {
@@ -1290,10 +1455,43 @@ def bidder_auction_details(auction_id):
 
         "status": row[10],
 
-        "created_at": row[11]
+        "created_at": row[11],
+
+        "current_bid": current_bid
 
     }
 
+    # ==========================================
+    # BIDDER'S BID
+    # ==========================================
+
+    my_bid = None
+
+    if bidder_bid:
+
+        my_bid = {
+
+            "bid_id": bidder_bid[0],
+
+            "bid_amount": bidder_bid[1],
+
+            "bid_status": bidder_bid[2],
+
+            "created_at": bidder_bid[3]
+
+        }
+
+    # ==========================================
+    # MINIMUM NEXT BID
+    # ==========================================
+
+    if current_bid is not None:
+
+        minimum_bid = float(current_bid) + 1
+
+    else:
+
+        minimum_bid = float(row[6])
 
     # ==========================================
     # DISPLAY DETAILS
@@ -1301,10 +1499,275 @@ def bidder_auction_details(auction_id):
 
     return render_template(
         "bidder/bidder_auction_details.html",
-        auction=auction
+        auction=auction,
+        my_bid=my_bid,
+        minimum_bid=minimum_bid
     )
 
+# =========================================================
+# BIDDER PLACE BID
+# =========================================================
 
+@app.route("/place_bid/<int:auction_id>", methods=["POST"])
+def place_bid(auction_id):
+
+    # ==========================================
+    # CHECK LOGIN
+    # ==========================================
+
+    if "user_id" not in session:
+        return redirect(
+            url_for("login")
+        )
+
+    # ==========================================
+    # CHECK BIDDER ROLE
+    # ==========================================
+
+    if session.get("role") != "Bidder":
+        return redirect(
+            url_for("login")
+        )
+
+    bidder_id = session["user_id"]
+
+    # ==========================================
+    # GET BID AMOUNT
+    # ==========================================
+
+    bid_amount_text = request.form.get(
+        "bid_amount",
+        ""
+    ).strip()
+
+    if not bid_amount_text:
+        return redirect(
+            url_for(
+                "bidder_auction_details",
+                auction_id=auction_id
+            )
+        )
+
+    # ==========================================
+    # CONVERT BID AMOUNT
+    # ==========================================
+
+    try:
+
+        bid_amount = float(
+            bid_amount_text
+        )
+
+    except ValueError:
+
+        return redirect(
+            url_for(
+                "bidder_auction_details",
+                auction_id=auction_id
+            )
+        )
+
+    # ==========================================
+    # BID MUST BE POSITIVE
+    # ==========================================
+
+    if bid_amount <= 0:
+
+        return redirect(
+            url_for(
+                "bidder_auction_details",
+                auction_id=auction_id
+            )
+        )
+
+    cur = mysql.connection.cursor()
+
+    try:
+
+        # ==========================================
+        # GET AUCTION
+        # ==========================================
+
+        cur.execute("""
+            SELECT
+                auction_id,
+                seller_id,
+                starting_price,
+                reserve_price,
+                starting_date,
+                ending_date,
+                status
+            FROM auctions
+            WHERE auction_id = %s
+        """, (
+            auction_id,
+        ))
+
+        auction = cur.fetchone()
+
+        # ==========================================
+        # AUCTION NOT FOUND
+        # ==========================================
+
+        if not auction:
+
+            return redirect(
+                url_for("browse_auction")
+            )
+
+        seller_id = auction[1]
+        starting_price = auction[2]
+        ending_date = auction[5]
+        auction_status = auction[6]
+
+        # ==========================================
+        # SELLER CANNOT BID ON OWN AUCTION
+        # ==========================================
+
+        if int(seller_id) == int(bidder_id):
+
+            return redirect(
+                url_for(
+                    "bidder_auction_details",
+                    auction_id=auction_id
+                )
+            )
+
+        # ==========================================
+        # AUCTION MUST BE LIVE
+        # ==========================================
+
+        if auction_status != "Live":
+
+            return redirect(
+                url_for(
+                    "bidder_auction_details",
+                    auction_id=auction_id
+                )
+            )
+
+        # ==========================================
+        # CHECK ENDING DATE
+        # ==========================================
+
+        if ending_date <= datetime.now():
+
+            cur.execute("""
+                UPDATE auctions
+                SET status = 'Ended'
+                WHERE auction_id = %s
+                AND status = 'Live'
+            """, (
+                auction_id,
+            ))
+
+            mysql.connection.commit()
+
+            return redirect(
+                url_for(
+                    "bidder_auction_details",
+                    auction_id=auction_id
+                )
+            )
+
+        # ==========================================
+        # GET CURRENT HIGHEST BID
+        # ==========================================
+
+        cur.execute("""
+            SELECT
+                MAX(bid_amount)
+            FROM bids
+            WHERE auction_id = %s
+        """, (
+            auction_id,
+        ))
+
+        highest_bid = cur.fetchone()[0]
+
+        # ==========================================
+        # DETERMINE MINIMUM BID
+        # ==========================================
+
+        if highest_bid is None:
+
+            minimum_bid = float(
+                starting_price
+            )
+
+        else:
+
+            minimum_bid = float(
+                highest_bid
+            ) + 1
+
+        # ==========================================
+        # BID MUST BE HIGHER
+        # ==========================================
+
+        if bid_amount < minimum_bid:
+
+            return redirect(
+                url_for(
+                    "bidder_auction_details",
+                    auction_id=auction_id
+                )
+            )
+
+        # ==========================================
+        # INSERT BID
+        # ==========================================
+
+        cur.execute("""
+            INSERT INTO bids
+            (
+                auction_id,
+                bidder_id,
+                bid_amount,
+                bid_status,
+                created_at
+            )
+            VALUES
+            (
+                %s,
+                %s,
+                %s,
+                %s,
+                NOW()
+            )
+        """, (
+            auction_id,
+            bidder_id,
+            bid_amount,
+            "Pending"
+        ))
+
+        # ==========================================
+        # SAVE BID
+        # ==========================================
+
+        mysql.connection.commit()
+
+    except Exception:
+
+        mysql.connection.rollback()
+
+        raise
+
+    finally:
+
+        cur.close()
+
+    # ==========================================
+    # RETURN TO AUCTION DETAILS
+    # ==========================================
+
+    return redirect(
+        url_for(
+            "bidder_auction_details",
+            auction_id=auction_id
+        )
+    )
 # =========================================================
 # BIDDER MY BIDS
 # =========================================================
@@ -1312,20 +1775,252 @@ def bidder_auction_details(auction_id):
 @app.route("/bidder_mybids")
 def bidder_mybids():
 
+    # ==========================================
+    # CHECK LOGIN
+    # ==========================================
+
     if "user_id" not in session:
         return redirect(
             url_for("login")
         )
+
+    # ==========================================
+    # CHECK BIDDER ROLE
+    # ==========================================
 
     if session.get("role") != "Bidder":
         return redirect(
             url_for("login")
         )
 
-    return render_template(
-        "bidder/bidder_mybids.html"
-    )
+    bidder_id = session["user_id"]
 
+    # ==========================================
+    # DATABASE
+    # ==========================================
+
+    cur = mysql.connection.cursor()
+
+    # ==========================================
+    # GET ALL BIDS OF LOGGED-IN BIDDER
+    # ==========================================
+
+    cur.execute("""
+        SELECT
+            b.bid_id,
+            b.auction_id,
+            b.bidder_id,
+            b.bid_amount,
+            b.bid_status,
+            b.created_at,
+
+            a.seller_id,
+            a.title,
+            a.description,
+            a.category,
+            a.image_path,
+            a.starting_price,
+            a.reserve_price,
+            a.starting_date,
+            a.ending_date,
+            a.status,
+            a.created_at
+
+        FROM bids b
+
+        INNER JOIN auctions a
+            ON b.auction_id = a.auction_id
+
+        WHERE b.bidder_id = %s
+
+        ORDER BY b.created_at DESC, b.bid_id DESC
+    """, (bidder_id,))
+
+    bid_rows = cur.fetchall()
+
+    # ==========================================
+    # BID DATA
+    # ==========================================
+
+    bid_data = []
+
+    for row in bid_rows:
+
+        # ======================================
+        # BID INFORMATION
+        # ======================================
+
+        bid_id = row[0]
+        auction_id = row[1]
+        bid_bidder_id = row[2]
+        bid_amount = row[3]
+        bid_status = row[4]
+        bid_created_at = row[5]
+
+        # ======================================
+        # AUCTION INFORMATION
+        # ======================================
+
+        seller_id = row[6]
+        title = row[7]
+        description = row[8]
+        category = row[9]
+        image_path = row[10]
+        starting_price = row[11]
+        reserve_price = row[12]
+        starting_date = row[13]
+        ending_date = row[14]
+        auction_status = row[15]
+        auction_created_at = row[16]
+
+        # ==========================================
+        # GET HIGHEST BID
+        # ==========================================
+
+        cur.execute("""
+            SELECT
+                bid_id,
+                bidder_id,
+                bid_amount,
+                bid_status,
+                created_at
+            FROM bids
+            WHERE auction_id = %s
+            ORDER BY
+                bid_amount DESC,
+                created_at ASC,
+                bid_id ASC
+            LIMIT 1
+        """, (auction_id,))
+
+        highest_bid_row = cur.fetchone()
+
+        # ==========================================
+        # CURRENT BID
+        # ==========================================
+
+        if highest_bid_row:
+
+            highest_bid_id = highest_bid_row[0]
+            highest_bidder_id = highest_bid_row[1]
+            current_bid = highest_bid_row[2]
+
+        else:
+
+            highest_bid_id = None
+            highest_bidder_id = None
+            current_bid = starting_price
+
+        # ==========================================
+        # CHECK CURRENT HIGHEST BIDDER
+        # ==========================================
+
+        is_highest_bidder = (
+
+            highest_bidder_id is not None
+
+            and
+
+            int(highest_bidder_id) == int(bidder_id)
+
+        )
+
+        # ==========================================
+        # TIME LEFT
+        # ==========================================
+
+        time_left = get_time_left(
+            ending_date
+        )
+
+        # ==========================================
+        # AUCTION DICTIONARY
+        # ==========================================
+
+        auction = {
+
+            "auction_id": auction_id,
+
+            "seller_id": seller_id,
+
+            "title": title,
+
+            "description": description,
+
+            "category": category,
+
+            "image_path": image_path,
+
+            "starting_price": starting_price,
+
+            "reserve_price": reserve_price,
+
+            "starting_date": starting_date,
+
+            "ending_date": ending_date,
+
+            "status": auction_status,
+
+            "created_at": auction_created_at,
+
+            "current_bid": current_bid
+
+        }
+
+        # ==========================================
+        # BID DICTIONARY
+        # ==========================================
+
+        bid = {
+
+            "bid_id": bid_id,
+
+            "auction_id": auction_id,
+
+            "bidder_id": bid_bidder_id,
+
+            "bid_amount": bid_amount,
+
+            "bid_status": bid_status,
+
+            "created_at": bid_created_at
+
+        }
+
+        # ==========================================
+        # ADD BID DATA
+        # ==========================================
+
+        bid_data.append({
+
+            "bid": bid,
+
+            "auction": auction,
+
+            "bid_amount": bid_amount,
+
+            "current_bid": current_bid,
+
+            "is_highest_bidder": is_highest_bidder,
+
+            "time_left": time_left
+
+        })
+
+    # ==========================================
+    # CLOSE DATABASE
+    # ==========================================
+
+    cur.close()
+
+    # ==========================================
+    # DISPLAY PAGE
+    # ==========================================
+
+    return render_template(
+        "bidder/bidder_mybids.html",
+        my_bids=bid_data
+    )
 
 # =========================================================
 # BIDDER WATCHLIST
@@ -1397,6 +2092,10 @@ def bidder_notifications():
 # BIDDER PROFILE
 # =========================================================
 
+# =========================================================
+# BIDDER PROFILE
+# =========================================================
+
 @app.route("/bidder_profile", methods=["GET", "POST"])
 def bidder_profile():
 
@@ -1451,20 +2150,83 @@ def bidder_profile():
         ).strip()
 
 
-        cur.execute("""
-            UPDATE user_registration
-            SET
-                name = %s,
-                mobile = %s,
-                address = %s
-            WHERE id = %s
-            AND role = 'Bidder'
-        """, (
-            name,
-            mobile,
-            address,
-            user_id
-        ))
+        # --------------------------------------
+        # PROFILE IMAGE UPLOAD
+        # --------------------------------------
+
+        profile_pic = None
+
+        image = request.files.get("profile_pic")
+
+        if image and image.filename:
+
+            original_filename = secure_filename(image.filename)
+
+            if original_filename:
+
+                extension = os.path.splitext(
+                    original_filename
+                )[1].lower()
+
+                filename = (
+                    f"profile_{user_id}_{uuid.uuid4().hex}{extension}"
+                )
+
+                upload_folder = os.path.join(
+                    app.root_path,
+                    "static",
+                    "image"
+                )
+
+                os.makedirs(upload_folder, exist_ok=True)
+
+                image.save(
+                    os.path.join(upload_folder, filename)
+                )
+
+                # Path stored in MySQL
+                profile_pic = "image/" + filename
+
+
+        # --------------------------------------
+        # UPDATE DATABASE
+        # --------------------------------------
+
+        if profile_pic:
+
+            cur.execute("""
+                UPDATE user_registration
+                SET
+                    name = %s,
+                    mobile = %s,
+                    address = %s,
+                    profile_pic = %s
+                WHERE id = %s
+                AND role = 'Bidder'
+            """, (
+                name,
+                mobile,
+                address,
+                profile_pic,
+                user_id
+            ))
+
+        else:
+
+            cur.execute("""
+                UPDATE user_registration
+                SET
+                    name = %s,
+                    mobile = %s,
+                    address = %s
+                WHERE id = %s
+                AND role = 'Bidder'
+            """, (
+                name,
+                mobile,
+                address,
+                user_id
+            ))
 
 
         mysql.connection.commit()
@@ -1490,7 +2252,8 @@ def bidder_profile():
             email,
             address,
             created_at,
-            status
+            status,
+            profile_pic
         FROM user_registration
         WHERE id = %s
         AND role = 'Bidder'
@@ -1533,7 +2296,9 @@ def bidder_profile():
 
         "created_at": user[6],
 
-        "status": user[7]
+        "status": user[7],
+
+        "profile_pic": user[8]
 
     }
 
@@ -1546,7 +2311,6 @@ def bidder_profile():
         "bidder/bidder_prf.html",
         bidder=bidder
     )
-
 
 # =========================================================
 # BIDDER LOGOUT
@@ -1618,7 +2382,21 @@ def seller_my_auctions():
     # GET SELLER AUCTIONS
     # ==========================================
 
+    # ==========================================
+    # UPDATE EXPIRED AUCTIONS
+    # ==========================================
+
     cur = mysql.connection.cursor()
+
+    cur.execute("""
+        UPDATE auctions
+        SET status = 'Ended'
+        WHERE seller_id = %s
+        AND status = 'Live'
+        AND ending_date <= NOW()
+    """, (seller_id,))
+
+    mysql.connection.commit()
 
     cur.execute("""
         SELECT
@@ -1881,53 +2659,67 @@ def seller_add_auctions():
         "%Y-%m-%d %H:%M:%S"
     )
 
-
-    # ==========================================
-    # IMAGE UPLOAD
-    # ==========================================
-
-    image_path = None
+    # =========================================
+    # image - REQUIRED
+    # =========================================
 
     image = request.files.get("image")
 
-    if image and image.filename:
-
-        original_filename = secure_filename(
-            image.filename
+    if not image or not image.filename:
+        return render_template(
+            "seller/seller_add_auctions.html",
+            error="Please upload the image."
         )
 
-        if original_filename:
+    original_filename = secure_filename(
+        image.filename
+    )
 
-            extension = os.path.splitext(
-                original_filename
-            )[1].lower()
+    if not original_filename:
+        return render_template(
+            "seller/seller_add_auctions.html",
+            error="Please upload a valid image."
+        )
 
-            filename = (
-                uuid.uuid4().hex +
-                extension
-            )
+    extension = os.path.splitext(
+        original_filename
+    )[1].lower()
 
-            upload_folder = os.path.join(
-                app.root_path,
-                "static",
-                "image"
-            )
+    allowed_extensions = {
+        ".jpg",
+        ".jpeg",
+        ".png",
+        ".gif",
+        ".webp"
+    }
 
-            os.makedirs(
-                upload_folder,
-                exist_ok=True
-            )
+    if extension not in allowed_extensions:
+        return render_template(
+            "seller/seller_add_auctions.html",
+              error="Please upload a valid image (JPG, JPEG, PNG, GIF or WEBP)."
+        )
 
-            image.save(
-                os.path.join(
-                    upload_folder,
-                    filename
-                )
-            )
+    filename = uuid.uuid4().hex + extension
 
-            # Path stored in MySQL
-            image_path = "image/" + filename
+    upload_folder = os.path.join(
+        app.root_path,
+        "static",
+        "image"
+    )
 
+    os.makedirs(
+        upload_folder,
+        exist_ok=True
+    )
+
+    image.save(
+        os.path.join(
+            upload_folder,
+            filename
+        )
+    )
+
+    image_path = "image/" + filename
 
     # ==========================================
     # DATABASE INSERT
@@ -1997,14 +2789,106 @@ def seller_add_auctions():
 # =========================================================
 # SELLER OTHER PAGES
 # =========================================================
+# =========================================================
+# SELLER BIDS
+# =========================================================
+# =========================================================
+# SELLER BIDS
+# =========================================================
 
 @app.route("/seller_bids")
 def seller_bids():
+
+    # ==========================================
+    # CHECK LOGIN
+    # ==========================================
+
+    if "user_id" not in session:
+        return redirect(
+            url_for("login")
+        )
+
+    # ==========================================
+    # CHECK SELLER ROLE
+    # ==========================================
+
+    if session.get("role") != "Seller":
+        return redirect(
+            url_for("login")
+        )
+
+    seller_id = session["user_id"]
+
+    # ==========================================
+    # DATABASE
+    # ==========================================
+
+    cur = mysql.connection.cursor()
+
+    # ==========================================
+    # GET SELLER'S AUCTIONS WITH CURRENT BID
+    # ==========================================
+
+    cur.execute("""
+        SELECT
+            a.auction_id,
+            a.title,
+            a.image_path,
+            a.status,
+
+            COALESCE(
+                MAX(b.bid_amount),
+                0
+            ) AS current_bid
+
+        FROM auctions a
+
+        LEFT JOIN bids b
+            ON a.auction_id = b.auction_id
+
+        WHERE a.seller_id = %s
+
+        GROUP BY
+            a.auction_id,
+            a.title,
+            a.image_path,
+            a.status
+
+        ORDER BY a.auction_id DESC
+    """, (seller_id,))
+
+    rows = cur.fetchall()
+
+    # ==========================================
+    # CONVERT TUPLES TO DICTIONARIES
+    # ==========================================
+
+    auctions = []
+
+    for row in rows:
+
+        auctions.append({
+            "auction_id": row[0],
+            "title": row[1],
+            "image_path": row[2],
+            "status": row[3],
+            "current_bid": row[4]
+        })
+
+    # ==========================================
+    # CLOSE DATABASE
+    # ==========================================
+
+    cur.close()
+
+    # ==========================================
+    # DISPLAY SELLER BIDS
+    # ==========================================
+
     return render_template(
-        "seller/seller_bids.html"
+        "seller/seller_bids.html",
+        auctions=auctions
     )
-
-
 @app.route("/seller_reviews")
 def seller_reviews():
     return render_template(
@@ -2026,65 +2910,100 @@ def seller_earnings():
 @app.route("/seller_profile", methods=["GET", "POST"])
 def seller_profile():
 
+    # CHECK LOGIN
     if "user_id" not in session:
-        return redirect(
-            url_for("login")
-        )
+        return redirect(url_for("login"))
 
+    # CHECK ROLE
     if session.get("role") != "Seller":
-        return redirect(
-            url_for("login")
-        )
+        return redirect(url_for("login"))
 
     user_id = session["user_id"]
-
     cur = mysql.connection.cursor()
 
-
-    # ==========================================
+    # =====================================================
     # UPDATE PROFILE
-    # ==========================================
-
+    # =====================================================
     if request.method == "POST":
 
-        name = request.form.get(
-            "name",
-            ""
-        ).strip()
+        name = request.form.get("name", "").strip()
+        mobile = request.form.get("mobile", "").strip()
+        address = request.form.get("address", "").strip()
 
-        mobile = request.form.get(
-            "mobile",
-            ""
-        ).strip()
+        profile_pic = None
 
-        address = request.form.get(
-            "address",
-            ""
-        ).strip()
+        # GET IMAGE FROM FORM
+        image = request.files.get("profile_pic")
 
+        if image and image.filename != "":
 
-        cur.execute("""
-            UPDATE user_registration
-            SET
-                name = %s,
-                mobile = %s,
-                address = %s
-            WHERE id = %s
-            AND role = 'Seller'
-        """, (
-            name,
-            mobile,
-            address,
-            user_id
-        ))
+            filename = secure_filename(image.filename)
+
+            extension = os.path.splitext(filename)[1].lower()
+
+            unique_name = (
+                f"seller_{user_id}_{uuid.uuid4().hex}{extension}"
+            )
+
+            upload_path = os.path.join(
+                app.root_path,
+                "static",
+                "image"
+            )
+
+            os.makedirs(upload_path, exist_ok=True)
+
+            image.save(os.path.join(upload_path, unique_name))
+
+            # VALUE STORED IN DATABASE
+            profile_pic = f"image/{unique_name}"
+
+        # UPDATE WITH IMAGE
+        if profile_pic:
+
+            cur.execute("""
+                UPDATE user_registration
+                SET
+                    name = %s,
+                    mobile = %s,
+                    address = %s,
+                    profile_pic = %s
+                WHERE id = %s
+                AND role = 'Seller'
+            """, (
+                name,
+                mobile,
+                address,
+                profile_pic,
+                user_id
+            ))
+
+        # UPDATE WITHOUT IMAGE
+        else:
+
+            cur.execute("""
+                UPDATE user_registration
+                SET
+                    name = %s,
+                    mobile = %s,
+                    address = %s
+                WHERE id = %s
+                AND role = 'Seller'
+            """, (
+                name,
+                mobile,
+                address,
+                user_id
+            ))
 
         mysql.connection.commit()
+        cur.close()
 
+        return redirect(url_for("seller_profile"))
 
-    # ==========================================
-    # GET SELLER DATA
-    # ==========================================
-
+    # =====================================================
+    # GET PROFILE
+    # =====================================================
     cur.execute("""
         SELECT
             id,
@@ -2094,52 +3013,32 @@ def seller_profile():
             email,
             address,
             created_at,
-            status
+            status,
+            profile_pic
         FROM user_registration
         WHERE id = %s
         AND role = 'Seller'
     """, (user_id,))
 
     user = cur.fetchone()
-
     cur.close()
 
-
-    if not user:
-
-        session.clear()
-
-        return redirect(
-            url_for("login")
-        )
-
-
     seller = {
-
         "id": user[0],
-
         "role": user[1],
-
         "name": user[2],
-
         "mobile": user[3],
-
         "email": user[4],
-
         "address": user[5],
-
         "created_at": user[6],
-
-        "status": user[7]
-
+        "status": user[7],
+        "profile_pic": user[8]
     }
-
 
     return render_template(
         "seller/seller_profile.html",
         seller=seller
     )
-
 
 # =========================================================
 # SELLER NOTIFICATIONS
@@ -2212,12 +3111,29 @@ def seller_view_details():
 
     seller_id = session["user_id"]
 
-
     # ==========================================
     # GET AUCTION FROM DATABASE
     # ==========================================
 
     cur = mysql.connection.cursor()
+
+    # ==========================================
+    # UPDATE EXPIRED AUCTION
+    # ==========================================
+
+    cur.execute("""
+        UPDATE auctions
+        SET status = 'Ended'
+        WHERE auction_id = %s
+        AND seller_id = %s
+        AND status = 'Live'
+        AND ending_date <= NOW()
+    """, (
+        auction_id,
+        seller_id
+    ))
+
+    mysql.connection.commit()
 
     cur.execute("""
         SELECT
@@ -2495,11 +3411,146 @@ def seller_delete_auction(auction_id):
 # SELLER VIEW BIDS
 # =========================================================
 
-@app.route("/seller_view_bids")
-def seller_view_bids():
+
+@app.route("/seller_view_bids/<int:auction_id>")
+def seller_view_bids(auction_id):
+
+    # ==========================================
+    # CHECK LOGIN
+    # ==========================================
+
+    if "user_id" not in session:
+        return redirect(
+            url_for("login")
+        )
+
+    # ==========================================
+    # CHECK SELLER ROLE
+    # ==========================================
+
+    if session.get("role") != "Seller":
+        return redirect(
+            url_for("login")
+        )
+
+    seller_id = session["user_id"]
+
+    # ==========================================
+    # DATABASE
+    # ==========================================
+
+    cur = mysql.connection.cursor()
+
+    # ==========================================
+    # GET SELLER'S AUCTION
+    # ==========================================
+
+    cur.execute("""
+        SELECT
+            auction_id,
+            title,
+            image_path,
+            status
+        FROM auctions
+        WHERE auction_id = %s
+        AND seller_id = %s
+    """, (
+        auction_id,
+        seller_id
+    ))
+
+    auction_row = cur.fetchone()
+
+    # ==========================================
+    # AUCTION NOT FOUND
+    # ==========================================
+
+    if auction_row is None:
+
+        cur.close()
+
+        return "Auction not found", 404
+
+    # ==========================================
+    # CONVERT AUCTION TO DICTIONARY
+    # ==========================================
+
+    auction = {
+        "auction_id": auction_row[0],
+        "title": auction_row[1],
+        "image_path": auction_row[2],
+        "status": auction_row[3]
+    }
+
+    # ==========================================
+    # GET BIDS
+    # ==========================================
+
+    cur.execute("""
+        SELECT
+            b.bid_id,
+            b.bid_amount,
+            b.bid_status,
+            b.created_at,
+
+            u.name,
+            u.email
+
+        FROM bids b
+
+        INNER JOIN user_registration u
+            ON b.bidder_id = u.id
+
+        WHERE b.auction_id = %s
+
+        ORDER BY
+            b.bid_amount DESC,
+            b.created_at ASC,
+            b.bid_id ASC
+    """, (
+        auction_id,
+    ))
+
+    bid_rows = cur.fetchall()
+
+    # ==========================================
+    # CONVERT BIDS TO DICTIONARIES
+    # ==========================================
+
+    bids = []
+
+    for row in bid_rows:
+
+        bids.append({
+
+            "bid_id": row[0],
+
+            "bid_amount": row[1],
+
+            "bid_status": row[2],
+
+            "created_at": row[3],
+
+            "name": row[4],
+
+            "email": row[5]
+
+        })
+
+    # ==========================================
+    # CLOSE DATABASE
+    # ==========================================
+
+    cur.close()
+
+    # ==========================================
+    # DISPLAY PAGE
+    # ==========================================
 
     return render_template(
-        "seller/seller_view_bids.html"
+        "seller/seller_view_bids.html",
+        auction=auction,
+        bids=bids
     )
 
 

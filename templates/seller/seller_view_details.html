@@ -90,19 +90,20 @@
             </div>
 
 
-            <!-- PRICE -->
+                            <!-- PRICE -->
 
-            <div class="field">
+                <div class="field">
 
-                <label>Price</label>
+                    <label> Reserved Price</label>
 
-                <input
-                    type="text"
-                    value="₹{{ '{:,.2f}'.format(auction.starting_price) }}"
-                    readonly
-                >
+                    <input
+                        type="text"
+                        value="{% if auction.reserve_price is not none %}₹{{ '{:,.2f}'.format(auction.reserve_price) }}{% else %}Not Set{% endif %}"
+                        readonly
+                    >
 
-            </div>
+                </div>
+
 
 
             <!-- COUNTDOWN -->

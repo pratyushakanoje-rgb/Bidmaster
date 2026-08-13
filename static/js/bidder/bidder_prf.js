@@ -96,4 +96,17 @@ document.addEventListener("keydown", function (event) {
 
     }
 
+const profileInput = document.getElementById('profilePicInput');
+const profilePreview = document.getElementById('profilePreview');
+
+if (profileInput) {
+    profileInput.addEventListener('change', function () {
+        const file = this.files[0];
+
+        if (file) {
+            profilePreview.src = URL.createObjectURL(file);
+        }
+    });
+}
+
 });

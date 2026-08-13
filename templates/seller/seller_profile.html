@@ -21,9 +21,7 @@
 
 </head>
 
-
 <body>
-
 
 <!-- =========================================================
      MAIN CONTENT
@@ -31,14 +29,11 @@
 
 <div class="main-content">
 
-
     <!-- =====================================================
          SIDEBAR
     ====================================================== -->
 
     {% include "seller/seller_sidebar.html" %}
-
-
 
     <!-- =====================================================
          PAGE TITLE
@@ -54,32 +49,40 @@
 
     </div>
 
-
-
     <!-- =====================================================
          PROFILE HEADER
     ====================================================== -->
 
     <div class="profile-header">
 
-
         <!-- PROFILE LEFT -->
 
         <div class="profile-left">
-
 
             <!-- PROFILE AVATAR -->
 
             <div class="avatar">
 
-                <div class="profile-icon">
+                <img src="{{ url_for('static', filename=seller.profile_pic if seller.profile_pic else 'image/user.png') }}"
+                     alt=""
+                     id="sellerProfilePreview"
+                     class="seller-profile-img">
 
-                    <i class="fas fa-user"></i>
+                <button type="button"
+                        class="avatar-camera"
+                        title="Change Profile Photo"
+                        onclick="document.getElementById('sellerProfileInput').click()">
 
-                </div>
+                    <i class="fas fa-camera"></i>
 
+                </button>
+<!-- PROFILE PHOTO WARNING -->
+
+              <div class="profile-warning">
+               <font color="#696969"> Warning: After Uploading profile pic save the changes in edit profile</font>
             </div>
 
+            </div>
 
 
             <!-- SELLER BASIC INFORMATION -->
@@ -98,11 +101,9 @@
 
                 </h2>
 
-
                 <p>
                     {{ seller.email }}
                 </p>
-
 
                 <p>
 
@@ -113,11 +114,7 @@
                 </p>
 
             </div>
-
-
         </div>
-
-
 
         <!-- EDIT PROFILE BUTTON -->
 
@@ -132,10 +129,7 @@
 
         </button>
 
-
     </div>
-
-
 
     <!-- =====================================================
          CONTENT GRID
@@ -143,13 +137,11 @@
 
     <div class="content-grid">
 
-
         <!-- =================================================
              PERSONAL INFORMATION
         ================================================== -->
 
         <div class="card info-card">
-
 
             <h3>
 
@@ -158,8 +150,6 @@
                 Personal Information
 
             </h3>
-
-
 
             <!-- FULL NAME -->
 
@@ -175,8 +165,6 @@
 
             </div>
 
-
-
             <!-- EMAIL -->
 
             <div class="info-row">
@@ -190,8 +178,6 @@
                 </p>
 
             </div>
-
-
 
             <!-- PHONE NUMBER -->
 
@@ -207,8 +193,6 @@
 
             </div>
 
-
-
             <!-- ADDRESS -->
 
             <div class="info-row">
@@ -222,12 +206,6 @@
                 </p>
 
             </div>
-
-
-
-          
-
-
 
             <!-- JOINING DATE -->
 
@@ -243,8 +221,6 @@
 
             </div>
 
-
-
             <!-- SELLER ID -->
 
             <div class="info-row">
@@ -259,10 +235,21 @@
 
             </div>
 
+            <!-- DELETE ACCOUNT BUTTON -->
+            <div class="delete-section">
+
+                <button type="button"
+                        class="delete-btn"
+                        onclick="confirmDelete()">
+
+                    <i class="fas fa-trash"></i>
+                    Delete Account
+
+                </button>
+
+            </div>
 
         </div>
-
-
 
         <!-- =================================================
              RIGHT SECTION
@@ -270,13 +257,11 @@
 
         <div class="right-section">
 
-
             <!-- =================================================
                  BUSINESS OVERVIEW
             ================================================== -->
 
             <div class="card stats-card">
-
 
                 <h3>
 
@@ -286,10 +271,7 @@
 
                 </h3>
 
-
-
                 <div class="stats-grid">
-
 
                     <!-- AUCTIONS LISTED -->
 
@@ -307,8 +289,6 @@
 
                     </div>
 
-
-
                     <!-- ACTIVE AUCTIONS -->
 
                     <div class="stat-box">
@@ -324,8 +304,6 @@
                         </p>
 
                     </div>
-
-
 
                     <!-- ITEMS SOLD -->
 
@@ -343,8 +321,6 @@
 
                     </div>
 
-
-
                     <!-- SELLER RATING -->
 
                     <div class="stat-box">
@@ -361,12 +337,9 @@
 
                     </div>
 
-
                 </div>
 
             </div>
-
-
 
             <!-- =================================================
                  ACCOUNT STATUS
@@ -374,14 +347,11 @@
 
             <div class="card verified-card">
 
-
                 {% if seller.status == "Verified" %}
-
 
                     <!-- VERIFIED SELLER -->
 
                     <i class="fas fa-shield-alt"></i>
-
 
                     <div>
 
@@ -389,13 +359,11 @@
                             Verified Seller
                         </h3>
 
-
                         <p>
                             Your account is verified.
                             Thank you for being a trusted
                             part of BidMaster.
                         </p>
-
 
                         <span>
                             Status: {{ seller.status }}
@@ -403,14 +371,11 @@
 
                     </div>
 
-
                 {% elif seller.status == "Pending" %}
-
 
                     <!-- PENDING SELLER -->
 
                     <i class="fas fa-clock"></i>
-
 
                     <div>
 
@@ -418,12 +383,10 @@
                             Verification Pending
                         </h3>
 
-
                         <p>
                             Your seller account is currently
                             waiting for admin approval.
                         </p>
-
 
                         <span>
                             Status: {{ seller.status }}
@@ -431,14 +394,11 @@
 
                     </div>
 
-
                 {% elif seller.status == "Rejected" %}
-
 
                     <!-- REJECTED SELLER -->
 
                     <i class="fas fa-circle-xmark"></i>
-
 
                     <div>
 
@@ -446,12 +406,10 @@
                             Account Rejected
                         </h3>
 
-
                         <p>
                             Your seller account has been
                             rejected by the admin.
                         </p>
-
 
                         <span>
                             Status: {{ seller.status }}
@@ -459,22 +417,15 @@
 
                     </div>
 
-
                 {% endif %}
-
 
             </div>
 
-
         </div>
-
 
     </div>
 
-
 </div>
-
-
 
 <!-- =========================================================
      EDIT PROFILE MODAL
@@ -483,12 +434,19 @@
 <div id="editModal"
      class="edit-modal">
 
-
     <form
         class="edit-card"
         method="POST"
+        enctype="multipart/form-data"
         action="{{ url_for('seller_profile') }}">
 
+        <!-- PROFILE PHOTO INPUT -->
+
+        <input type="file"
+               id="sellerProfileInput"
+               name="profile_pic"
+               accept="image/*"
+               style="display:none;">
 
         <!-- =================================================
              MODAL TITLE
@@ -501,8 +459,6 @@
             Edit Profile
 
         </h2>
-
-
 
         <!-- =================================================
              FULL NAME
@@ -522,25 +478,9 @@
 
         </div>
 
-
-
         <!-- =================================================
              EMAIL
         ================================================== -->
-
-        <div class="form-group">
-
-            <label>
-                Email Address
-            </label>
-
-            <input
-                type="email"
-                value="{{ seller.email }}"
-                readonly>
-
-        </div>
-
 
 
         <!-- =================================================
@@ -561,8 +501,6 @@
 
         </div>
 
-
-
         <!-- =================================================
              ADDRESS
         ================================================== -->
@@ -582,14 +520,11 @@
 
         </div>
 
-
-
         <!-- =================================================
              FORM ACTIONS
         ================================================== -->
 
         <div class="form-actions">
-
 
             <!-- SAVE BUTTON -->
 
@@ -600,8 +535,6 @@
                 Save Changes
 
             </button>
-
-
 
             <!-- CANCEL BUTTON -->
 
@@ -614,25 +547,17 @@
 
             </a>
 
-
         </div>
-
 
     </form>
 
-
 </div>
-
-
-
-
 
 <!-- =========================================================
      JAVASCRIPT
 ========================================================= -->
 
 <script>
-
 
 /* =========================================================
    OPEN EDIT PROFILE MODAL
@@ -647,8 +572,6 @@ function openEditModal() {
 
 }
 
-
-
 /* =========================================================
    CLOSE EDIT PROFILE MODAL
 ========================================================= */
@@ -661,8 +584,6 @@ function closeEditModal() {
         .remove("active");
 
 }
-
-
 
 /* =========================================================
    CLOSE MODAL WHEN CLICKING OUTSIDE
@@ -680,9 +601,40 @@ document
 
     });
 
+/* =========================================================
+   PROFILE IMAGE PREVIEW
+========================================================= */
+
+document.addEventListener('DOMContentLoaded', function () {
+
+    const input = document.getElementById('sellerProfileInput');
+    const preview = document.getElementById('sellerProfilePreview');
+
+    if (input && preview) {
+
+        input.addEventListener('change', function () {
+
+            const file = this.files[0];
+
+            if (file) {
+
+                const reader = new FileReader();
+
+                reader.onload = function (e) {
+                    preview.src = e.target.result;
+                };
+
+                reader.readAsDataURL(file);
+
+            }
+
+        });
+
+    }
+
+});
 
 </script>
-
 
 </body>
 

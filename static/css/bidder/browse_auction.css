@@ -4,7 +4,7 @@
 
 .stats{
     display:grid;
-    grid-template-columns:repeat(4,1fr);
+    grid-template-columns:repeat(3,1fr);
     gap:22px;
     margin-bottom:35px;
 }
@@ -152,6 +152,7 @@
     overflow:hidden;
     text-align:center;
     transition:.35s;
+    padding:20px;
 }
 
 .auction-card:hover{
@@ -327,6 +328,7 @@ grid-template-columns:1fr;
 
 .auction-card button{
 width:85%;
+    height:auto;
 }
 
 }
@@ -375,4 +377,37 @@ width:85%;
 
 .profile img {
     transition: .3s;
+}
+/*for filter panel to be neat*/
+
+.filter-section label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.filter-section label input {
+    margin: 0;
+}
+
+.view-details-btn{
+
+    padding:10px 18px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#4361ee;
+
+    color:white;
+
+    font-size:15px;
+
+    cursor:pointer;
+
+    align-items: center;
+
+    transition:.3s;
 }
