@@ -46,9 +46,13 @@
 
             <div class="top-icons">
 
-                <a href="{{ url_for('bidder_notifications') }}" class="top-icon">
-                    <i class="fa-regular fa-bell"></i>
-                </a>
+                <a href="{{ url_for('bidder_notifications') }}" class="top-icon notification-icon">
+                <i class="fa-regular fa-bell"></i>
+
+                {% if unread_notifications > 0 %}
+                    <span class="notification-dot"></span>
+                {% endif %}
+                 </a>
 
                 <a href="{{ url_for('bidder_profile') }}" class="profile-link">
 

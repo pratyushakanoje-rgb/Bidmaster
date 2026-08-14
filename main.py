@@ -2847,6 +2847,116 @@ def bidder_watchlist():
     return render_template(
         "bidder/bidder_watchlist.html"
     )
+
+@app.route("/check_watchlist_auctions", methods=["POST"])
+def check_watchlist_auctions():
+
+    # ==========================================
+    # CHECK LOGIN
+    # ==========================================
+
+    if "user_id" not in session:
+        return {
+            "success": False,
+            "message": "Not logged in"
+        }, 401
+
+    # ==========================================
+    # CHECK BIDDER ROLE
+    # ==========================================
+
+    if session.get("role") != "Bidder":
+        return {
+            "success": False,
+            "message": "Unauthorized"
+        }, 403
+
+    # ==========================================
+    # GET AUCTION IDS FROM REQUEST
+    # ==========================================
+
+    data = request.get_json(silent=True) or {}
+
+    auction_ids = data.get("auction_ids", [])
+
+    if not isinstance(auction_ids, list):
+        return {
+            "success": False,
+            "message": "Invalid auction IDs"
+        }, 400
+
+    # ==========================================
+    # CLEAN AUCTION IDS
+    # ==========================================
+
+    clean_ids = []
+
+    for auction_id in auction_ids:
+
+        try:
+            clean_ids.append(int(auction_id))
+        except (ValueError, TypeError):
+            continue
+
+    # ==========================================
+    # NOTHING TO CHECK
+    # ==========================================
+
+    if not clean_ids:
+        return {
+            "success": True,
+            "active_ids": []
+        }
+
+    # ==========================================
+    # CREATE SQL PLACEHOLDERS
+    # ==========================================
+
+    placeholders = ",".join(
+        ["%s"] * len(clean_ids)
+    )
+
+    # ==========================================
+    # CHECK ACTIVE AUCTIONS
+    # ==========================================
+
+    cursor = mysql.connection.cursor()
+
+    query = f"""
+        SELECT auction_id
+        FROM auctions
+        WHERE auction_id IN ({placeholders})
+        AND ending_date > NOW()
+        AND status = 'Live'
+    """
+
+    cursor.execute(
+        query,
+        tuple(clean_ids)
+    )
+
+    rows = cursor.fetchall()
+
+    cursor.close()
+
+    # ==========================================
+    # GET ACTIVE IDS
+    # ==========================================
+
+    active_ids = [
+        str(row[0])
+        for row in rows
+    ]
+
+    # ==========================================
+    # RETURN ACTIVE AUCTIONS
+    # ==========================================
+
+    return {
+        "success": True,
+        "active_ids": active_ids
+    }
+
 # =========================================================
 # BIDDER FEEDBACK PAGE
 # =========================================================

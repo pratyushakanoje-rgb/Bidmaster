@@ -17,231 +17,200 @@
 
 <body>
 
-    <h1>View Bids</h1>
+    <div class="page-container">
 
+        <!-- ==========================================
+             PAGE HEADING
+        =========================================== -->
 
-    <!-- ==========================================
-         AUCTION INFORMATION
-    =========================================== -->
+        <h1 class="page-title">
+            View Bids
+        </h1>
 
-    <div class="auction-information">
 
-        <h2>
-            {{ auction.title }}
-        </h2>
+        <!-- ==========================================
+             AUCTION INFORMATION
+        =========================================== -->
 
-        <p>
-            <strong>Status:</strong>
+        <div class="auction-information">
 
-            <span class="auction-status">
-                {{ auction.status }}
-            </span>
-        </p>
+            <h2>
+                {{ auction.title }}
+            </h2>
 
-    </div>
+            <p>
+                <strong>Status:</strong>
 
+                <span class="auction-status">
+                    {{ auction.status }}
+                </span>
+            </p>
 
-    <!-- ==========================================
-         BIDS
-    =========================================== -->
+        </div>
 
-    {% if bids %}
 
-    <div class="table-container">
+        <!-- ==========================================
+             BIDS
+        =========================================== -->
 
-        <table>
+        {% if bids %}
 
-            <thead>
+        <div class="table-container">
 
-                <tr>
+            <table>
 
-                    <th>Bidder</th>
+                <thead>
 
-                    <th>Email</th>
+                    <tr>
 
-                    <th>Bid Amount</th>
+                        <th>Bidder</th>
 
-                    <th>Status</th>
+                        <th>Email</th>
 
-                    <th>Date</th>
+                        <th>Bid Amount</th>
 
-                    <th class="action-header">
+                        <th>Status</th>
 
-                    </th>
+                        <th>Date</th>
 
-                </tr>
+                        <th class="action-header"></th>
 
-            </thead>
+                    </tr>
 
+                </thead>
 
-            <tbody>
 
-                {% for bid in bids %}
+                <tbody>
 
-                <tr>
+                    {% for bid in bids %}
 
-                    <!-- =================================
-                         BIDDER
-                    ================================== -->
+                    <tr>
 
-                    <td>
-                        {{ bid.name }}
-                    </td>
+                        <td>
+                            {{ bid.name }}
+                        </td>
 
+                        <td>
+                            {{ bid.email }}
+                        </td>
 
-                    <!-- =================================
-                         EMAIL
-                    ================================== -->
+                        <td class="bid-amount">
+                            ₹{{ "%.2f"|format(
+                                (bid.bid_amount or 0)|float
+                            ) }}
+                        </td>
 
-                    <td>
-                        {{ bid.email }}
-                    </td>
+                        <td>
 
+                            {% if bid.bid_status == 'Won' %}
 
-                    <!-- =================================
-                         BID AMOUNT
-                    ================================== -->
+                                <span class="status accepted">
+                                    ✓ Won
+                                </span>
 
-                    <td class="bid-amount">
+                            {% elif bid.bid_status == 'Lost' %}
 
-                        ₹{{ "%.2f"|format(
-                            (bid.bid_amount or 0)|float
-                        ) }}
-
-                    </td>
-
-
-                    <!-- =================================
-                         STATUS
-                         IMPORTANT:
-                         NO BUTTON HERE
-                    ================================== -->
-
-                    <td>
-
-                        {% if bid.bid_status == 'Won' %}
-
-                            <span class="status accepted">
-                                ✓ Won
-                            </span>
-
-                        {% elif bid.bid_status == 'Lost' %}
-
-                            <span class="status rejected">
-                                ✕ Lost
-                            </span>
-
-                        {% else %}
-
-                            <span class="status pending">
-                                Pending
-                            </span>
-
-                        {% endif %}
-
-                    </td>
-
-
-                    <!-- =================================
-                         DATE
-                    ================================== -->
-
-                    <td>
-                        {{ bid.created_at }}
-                    </td>
-
-
-                    <!-- =================================
-                         ACTION
-                         ONLY ACCEPT BUTTON HERE
-                    ================================== -->
-
-                    <td class="action-cell">
-
-                        {% if bid.bid_status == 'Won' %}
-
-                            <span class="accepted-text">
-                                ✓ Accepted
-                            </span>
-
-                        {% elif bid.bid_status == 'Lost' %}
-
-                            <span class="rejected-text">
-                                Rejected
-                            </span>
-
-                        {% else %}
-
-                            {% if auction.status == 'Live' %}
-
-                                <form method="POST"
-                                      action="{{ url_for('accept_bid', bid_id=bid.bid_id) }}"
-                                      onsubmit="return confirm('Are you sure you want to accept this bid?');">
-
-                                    <button type="submit"
-                                            class="accept-btn">
-
-                                        Accept Bid
-
-                                    </button>
-
-                                </form>
+                                <span class="status rejected">
+                                    ✕ Lost
+                                </span>
 
                             {% else %}
 
-                                <span class="closed-text">
-                                    Auction Ended
+                                <span class="status pending">
+                                    Pending
                                 </span>
 
                             {% endif %}
 
-                        {% endif %}
+                        </td>
 
-                    </td>
+                        <td>
+                            {{ bid.created_at }}
+                        </td>
 
-                </tr>
+                        <td class="action-cell">
 
-                {% endfor %}
+                            {% if bid.bid_status == 'Won' %}
 
-            </tbody>
+                                <span class="accepted-text">
+                                    ✓ Accepted
+                                </span>
 
-        </table>
+                            {% elif bid.bid_status == 'Lost' %}
+
+                                <span class="rejected-text">
+                                    Rejected
+                                </span>
+
+                            {% else %}
+
+                                {% if auction.status == 'Live' %}
+
+                                    <form method="POST"
+                                          action="{{ url_for('accept_bid', bid_id=bid.bid_id) }}"
+                                          onsubmit="return confirm('Are you sure you want to accept this bid?');">
+
+                                        <button type="submit"
+                                                class="accept-btn">
+
+                                            Accept Bid
+
+                                        </button>
+
+                                    </form>
+
+                                {% else %}
+
+                                    <span class="closed-text">
+                                        Auction Ended
+                                    </span>
+
+                                {% endif %}
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        {% else %}
+
+        <div class="no-bids">
+
+            <p>
+                No bids have been placed on this auction yet.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- ==========================================
+             BACK BUTTON
+        =========================================== -->
+
+        <div class="back-container">
+
+            <a class="back-btn"
+               href="{{ url_for('seller_bids') }}">
+
+                Back to My Bids
+
+            </a>
+
+        </div>
 
     </div>
-
-
-    {% else %}
-
-    <!-- ==========================================
-         NO BIDS
-    =========================================== -->
-
-    <div class="no-bids">
-
-        <p>
-            No bids have been placed on this auction yet.
-        </p>
-
-    </div>
-
-    {% endif %}
-
-
-    <br>
-
-
-    <!-- ==========================================
-         BACK BUTTON
-    =========================================== -->
-
-    <a class="back-btn"
-       href="{{ url_for('seller_bids') }}">
-
-        Back to My Bids
-
-    </a>
-
 
 </body>
-
 </html>

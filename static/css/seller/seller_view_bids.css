@@ -1,11 +1,22 @@
 /* =========================================
-   PAGE
+   GLOBAL RESET
 ========================================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
 
 html,
 body {
-    height: 100%;
+    width: 100%;
+    max-width: 100%;
+    min-height: 100%;
     margin: 0;
+    padding: 0;
+
+    overflow-x: hidden;
 }
 
 body {
@@ -26,14 +37,17 @@ body {
 ========================================= */
 
 .container {
+    width: 100%;
+    max-width: 100%;
+
     min-height: 100vh;
 
-    box-sizing: border-box;
-
-    padding: 10px 40px 30px;
+    padding: 20px 70px 40px;
 
     display: flex;
     flex-direction: column;
+
+    overflow-x: hidden;
 }
 
 
@@ -42,6 +56,8 @@ body {
 ========================================= */
 
 .top-bar {
+    width: 100%;
+
     display: flex;
 
     justify-content: space-between;
@@ -56,7 +72,7 @@ body {
 ========================================= */
 
 h1 {
-    margin: 5px 0 20px;
+    margin: 5px 0 25px;
 
     font-size: 28px;
 
@@ -71,13 +87,16 @@ h1 {
 ========================================= */
 
 .auction-information {
+    width: 96%;
+    max-width: 1200px;
+
+    margin: 0 auto 30px;
+
     background: #171c2b;
 
-    padding: 20px;
+    padding: 25px;
 
     border-radius: 12px;
-
-    margin-bottom: 25px;
 
     color: #f1f5f9;
 
@@ -87,6 +106,8 @@ h1 {
 
     box-shadow:
         0 8px 25px rgba(0, 0, 0, 0.25);
+
+    overflow: hidden;
 }
 
 
@@ -95,11 +116,17 @@ h1 {
 ========================================= */
 
 .auction-information h2 {
-    margin: 0 0 10px;
+    margin: 0 0 12px;
 
     font-size: 24px;
 
     color: #ffffff;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
 }
 
 
@@ -130,9 +157,14 @@ h1 {
 ========================================= */
 
 .bids-section {
+    width: 100%;
+    max-width: 100%;
+
     flex: 1;
 
     min-height: 0;
+
+    overflow: hidden;
 }
 
 
@@ -141,13 +173,22 @@ h1 {
 ========================================= */
 
 .table-container {
-    width: 100%;
+    width: 96%;
+    max-width: 1200px;
+
+    margin: 0 auto;
 
     overflow-x: auto;
+    overflow-y: hidden;
 
     border-radius: 12px;
 
     background: #171c2b;
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.25);
+
+    -webkit-overflow-scrolling: touch;
 }
 
 
@@ -155,21 +196,21 @@ h1 {
    BIDS TABLE
 ========================================= */
 
-table {
+.table-container table {
     width: 100%;
+    max-width: 100%;
 
-    border-collapse: separate;
+    border-collapse: collapse;
 
     border-spacing: 0;
+
+    table-layout: fixed;
 
     background: #171c2b;
 
     border-radius: 12px;
 
     overflow: hidden;
-
-    box-shadow:
-        0 8px 25px rgba(0, 0, 0, 0.25);
 }
 
 
@@ -187,7 +228,7 @@ thead {
 
 
 th {
-    padding: 16px;
+    padding: 15px 16px;
 
     text-align: left;
 
@@ -198,6 +239,53 @@ th {
     color: #ffffff;
 
     border: none;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+
+/* =========================================
+   TABLE COLUMN WIDTHS
+========================================= */
+
+/* Bidder */
+.table-container th:nth-child(1),
+.table-container td:nth-child(1) {
+    width: 15%;
+}
+
+/* Email */
+.table-container th:nth-child(2),
+.table-container td:nth-child(2) {
+    width: 20%;
+}
+
+/* Bid Amount */
+.table-container th:nth-child(3),
+.table-container td:nth-child(3) {
+    width: 17%;
+}
+
+/* Status */
+.table-container th:nth-child(4),
+.table-container td:nth-child(4) {
+    width: 15%;
+}
+
+/* Date */
+.table-container th:nth-child(5),
+.table-container td:nth-child(5) {
+    width: 20%;
+}
+
+/* Action */
+.table-container th:nth-child(6),
+.table-container td:nth-child(6) {
+    width: 13%;
 }
 
 
@@ -208,7 +296,9 @@ th {
 tbody tr {
     background: #171c2b;
 
-    transition: 0.3s;
+    transition:
+        background 0.3s ease,
+        box-shadow 0.3s ease;
 }
 
 
@@ -218,8 +308,6 @@ tbody tr {
 
 tbody tr:hover {
     background: #1c2233;
-
-    transform: translateY(-2px);
 
     box-shadow:
         0 0 15px rgba(124, 77, 255, 0.25);
@@ -231,13 +319,21 @@ tbody tr:hover {
 ========================================= */
 
 td {
-    padding: 16px;
+    padding: 15px 16px;
 
     border-top: 1px solid #252c3d;
 
     color: #e2e8f0;
 
     font-size: 15px;
+
+    max-width: 0;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
 }
 
 
@@ -295,10 +391,163 @@ td:nth-child(5) {
 
 
 /* =========================================
+   ACTION COLUMN
+========================================= */
+
+.action-cell {
+    text-align: center;
+
+    white-space: nowrap;
+
+    overflow: visible;
+}
+
+
+/* =========================================
+   ACCEPT BUTTON
+========================================= */
+
+.accept-btn {
+    border: none;
+
+    outline: none;
+
+    padding: 9px 16px;
+
+    border-radius: 8px;
+
+    background: linear-gradient(
+        135deg,
+        #4f8cff,
+        #7b3ff2
+    );
+
+    color: white;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+
+    white-space: nowrap;
+}
+
+
+.accept-btn:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 6px 18px rgba(91, 76, 255, 0.35);
+}
+
+
+.accept-btn:active {
+    transform: translateY(0);
+}
+
+
+/* =========================================
+   STATUS BADGE
+========================================= */
+
+.status {
+    display: inline-block;
+
+    padding: 6px 12px;
+
+    border-radius: 20px;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   PENDING
+========================================= */
+
+.status.pending {
+    background: rgba(255, 193, 7, 0.12);
+
+    color: #ffc107;
+}
+
+
+/* =========================================
+   ACCEPTED
+========================================= */
+
+.status.accepted {
+    background: rgba(40, 200, 120, 0.12);
+
+    color: #39d98a;
+}
+
+
+/* =========================================
+   REJECTED
+========================================= */
+
+.status.rejected {
+    background: rgba(255, 70, 90, 0.12);
+
+    color: #ff6375;
+}
+
+
+/* =========================================
+   ACCEPTED TEXT
+========================================= */
+
+.accepted-text {
+    color: #39d98a;
+
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   REJECTED TEXT
+========================================= */
+
+.rejected-text {
+    color: #ff6375;
+
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   BID AMOUNT CLASS
+========================================= */
+
+.bid-amount {
+    color: #a779ff;
+
+    font-weight: 700;
+}
+
+
+/* =========================================
    NO BIDS MESSAGE
 ========================================= */
 
 .no-bids {
+    width: 96%;
+    max-width: 1200px;
+
+    margin: 0 auto;
+
     background: #171c2b;
 
     padding: 30px;
@@ -325,6 +574,8 @@ td:nth-child(5) {
 
     margin-top: 25px;
 
+    margin-left: 2%;
+
     background: linear-gradient(
         90deg,
         #4f7ff7,
@@ -349,6 +600,8 @@ td:nth-child(5) {
 
     box-shadow:
         0 5px 15px rgba(79, 127, 247, 0.2);
+
+    align-self: flex-start;
 }
 
 
@@ -374,11 +627,13 @@ td:nth-child(5) {
     height: 8px;
 }
 
+
 .table-container::-webkit-scrollbar-track {
     background: #0b1020;
 
     border-radius: 10px;
 }
+
 
 .table-container::-webkit-scrollbar-thumb {
     background: linear-gradient(
@@ -390,19 +645,88 @@ td:nth-child(5) {
     border-radius: 10px;
 }
 
+
 .table-container::-webkit-scrollbar-thumb:hover {
     background: #8b6cff;
 }
 
 
 /* =========================================
-   RESPONSIVE
+   LARGE SCREEN
+========================================= */
+
+@media (min-width: 1400px) {
+
+    .container {
+        padding-left: 70px;
+        padding-right: 70px;
+    }
+
+}
+
+
+/* =========================================
+   MEDIUM SCREEN
+========================================= */
+
+@media (max-width: 1200px) {
+
+    .container {
+        padding-left: 45px;
+        padding-right: 45px;
+    }
+
+    .auction-information,
+    .table-container,
+    .no-bids {
+        width: 96%;
+    }
+
+}
+
+
+/* =========================================
+   TABLET / SMALL LAPTOP
+========================================= */
+
+@media (max-width: 900px) {
+
+    .container {
+        padding: 15px 30px 30px;
+    }
+
+    .auction-information,
+    .table-container,
+    .no-bids {
+        width: 100%;
+    }
+
+    .table-container {
+        overflow-x: auto;
+    }
+
+    .table-container table {
+        min-width: 800px;
+    }
+
+    th,
+    td {
+        padding: 13px;
+
+        font-size: 14px;
+    }
+
+}
+
+
+/* =========================================
+   TABLET
 ========================================= */
 
 @media (max-width: 768px) {
 
     .container {
-        padding: 10px 20px 25px;
+        padding: 12px 20px 25px;
     }
 
     h1 {
@@ -410,11 +734,21 @@ td:nth-child(5) {
     }
 
     .auction-information {
-        padding: 16px;
+        padding: 18px;
     }
 
     .auction-information h2 {
         font-size: 20px;
+    }
+
+    .table-container {
+        width: 100%;
+
+        overflow-x: auto;
+    }
+
+    .table-container table {
+        min-width: 800px;
     }
 
     th,
@@ -424,11 +758,15 @@ td:nth-child(5) {
         font-size: 14px;
     }
 
+    .back-btn {
+        margin-left: 0;
+    }
+
 }
 
 
 /* =========================================
-   SMALL SCREENS
+   MOBILE
 ========================================= */
 
 @media (max-width: 500px) {
@@ -441,8 +779,22 @@ td:nth-child(5) {
         font-size: 22px;
     }
 
+    .auction-information {
+        padding: 15px;
+    }
+
     .auction-information h2 {
         font-size: 18px;
+    }
+
+    .table-container {
+        width: 100%;
+
+        overflow-x: auto;
+    }
+
+    .table-container table {
+        min-width: 750px;
     }
 
     th,
@@ -452,134 +804,91 @@ td:nth-child(5) {
         font-size: 13px;
     }
 
+    .back-btn {
+        margin-top: 20px;
+
+
+        padding: 9px 15px;
+
+        font-size: 14px;
+    }
+
+}
+/* =========================================
+   ALIGN HEADING + BACK BUTTON WITH FORM
+========================================= */
+
+/* View Bids heading */
+.container > h1 {
+    margin-left: 0;
+    padding-left: 0;
+}
+
+
+/* Back to My Bids button */
+.container > .back-btn {
+    margin-left: 0;
+    align-self: flex-start;
+}
+/* =========================================
+   PAGE HEADING ALIGNMENT
+========================================= */
+
+.page-title {
+    margin-left: 20px;
+}
+
+
+/* =========================================
+   BACK BUTTON ALIGNMENT
+========================================= */
+
+.back-btn {
+    margin-left: 20px;
+    margin-top: 25px;
 }
 /* =========================================================
-   ACTION COLUMN
+   FINAL PAGE ALIGNMENT
+   DO NOT CHANGE TABLE SIZE
 ========================================================= */
 
-.action-cell {
-    text-align: center;
-    white-space: nowrap;
-}
-
-
-/* =========================================================
-   ACCEPT BUTTON
-========================================================= */
-
-.accept-btn {
-    border: none;
-    outline: none;
-
-    padding: 10px 18px;
-
-    border-radius: 8px;
-
-    background: linear-gradient(
-        135deg,
-        #4f8cff,
-        #7b3ff2
-    );
-
-    color: white;
-
-    font-size: 14px;
-    font-weight: 600;
-
-    cursor: pointer;
-
-    transition: all 0.25s ease;
-}
-
-
-.accept-btn:hover {
-    transform: translateY(-2px);
-
-    box-shadow:
-        0 6px 18px rgba(91, 76, 255, 0.35);
-}
-
-
-.accept-btn:active {
-    transform: translateY(0);
-}
-
-
-/* =========================================================
-   STATUS
-========================================================= */
-
-.status {
-    display: inline-block;
-
-    padding: 6px 12px;
-
-    border-radius: 20px;
-
-    font-size: 13px;
-
-    font-weight: 600;
-}
-
-
-/* PENDING */
-
-.status.pending {
-    background: rgba(255, 193, 7, 0.12);
-    color: #ffc107;
-}
-
-
-/* ACCEPTED */
-
-.status.accepted {
-    background: rgba(40, 200, 120, 0.12);
-    color: #39d98a;
-}
-
-
-/* REJECTED */
-
-.status.rejected {
-    background: rgba(255, 70, 90, 0.12);
-    color: #ff6375;
+.page-container {
+    width: calc(100% - 500px);
+    max-width: 1900px;
+    margin: 20px auto;
+    padding: 10px 0 40px;
 }
 
 
 /* =========================================================
-   ACCEPTED TEXT
+   VIEW BIDS HEADING
 ========================================================= */
 
-.accepted-text {
-    color: #39d98a;
+.page-title {
+    margin: 5px 0 20px 0 !important;
+
+    padding: 0 !important;
+
+    width: 100%;
+
+    font-size: 28px;
 
     font-weight: 700;
 
-    white-space: nowrap;
+    color: #f1f5f9;
+
+    text-align: left;
 }
 
 
 /* =========================================================
-   REJECTED TEXT
+   AUCTION INFORMATION
 ========================================================= */
 
-.rejected-text {
-    color: #ff6375;
-
-    font-weight: 600;
-
-    white-space: nowrap;
-}
-
-
-/* =========================================================
-   BID AMOUNT
-========================================================= */
-
-.bid-amount {
-    color: #a779ff;
-
-    font-weight: 700;
+.page-container .auction-information {
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
 }
 
 
@@ -587,21 +896,83 @@ td:nth-child(5) {
    TABLE
 ========================================================= */
 
-.table-container {
+.page-container .table-container {
     width: 100%;
-    overflow-x: auto;
+    margin-left: 0;
+    margin-right: 0;
 }
 
 
-table {
+/* =========================================================
+   BACK BUTTON CONTAINER
+========================================================= */
+
+.back-container {
     width: 100%;
-    border-collapse: collapse;
+
+    display: flex;
+
+    justify-content: flex-start;
+
+    margin-top: 25px;
 }
 
 
-/* Keep action column from becoming too narrow */
+/* =========================================================
+   BACK BUTTON
+========================================================= */
 
-th:last-child,
-td:last-child {
-    min-width: 150px;
+.back-container .back-btn {
+    margin: 0 !important;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+
+/* =========================================================
+   LAPTOP SCREEN
+========================================================= */
+
+@media (max-width: 1500px) {
+
+    .page-container {
+        width: calc(100% - 60px);
+    }
+
+}
+
+
+/* =========================================================
+   SMALLER LAPTOP / TABLET
+========================================================= */
+
+@media (max-width: 1000px) {
+
+    .page-container {
+        width: calc(100% - 40px);
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .page-container {
+        width: calc(100% - 24px);
+
+        padding-top: 10px;
+    }
+
+    .page-title {
+        font-size: 24px;
+    }
+
 }

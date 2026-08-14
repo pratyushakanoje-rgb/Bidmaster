@@ -81,9 +81,8 @@
             border-radius: 8px;
             cursor: pointer;
             background: #c34141;
-            color:white;
+            color: white;
         }
-
 
         .empty-watchlist {
             text-align: center;
@@ -123,10 +122,7 @@
         </div>
 
 
-        <div id="watchlist-grid">
-
-
-        </div>
+        <div id="watchlist-grid"></div>
 
 
     </main>
@@ -149,29 +145,57 @@ document.addEventListener(
         let watchlist = [];
 
 
-        try {
+        /* ==========================================
+           GET WATCHLIST FROM LOCAL STORAGE
+        ========================================== */
 
-            watchlist =
-                JSON.parse(
+        function getWatchlist() {
+
+            try {
+
+                return JSON.parse(
                     localStorage.getItem(
                         "watchlist"
                     )
                 ) || [];
 
-        }
+            }
 
-        catch (error) {
+            catch (error) {
 
-            watchlist = [];
+                console.error(
+                    "Error reading watchlist:",
+                    error
+                );
+
+                return [];
+
+            }
 
         }
 
 
         /* ==========================================
-           EMPTY WATCHLIST
+           SAVE WATCHLIST
         ========================================== */
 
-        if (watchlist.length === 0) {
+        function saveWatchlist() {
+
+            localStorage.setItem(
+                "watchlist",
+                JSON.stringify(
+                    watchlist
+                )
+            );
+
+        }
+
+
+        /* ==========================================
+           SHOW EMPTY WATCHLIST
+        ========================================== */
+
+        function showEmptyWatchlist() {
 
             grid.innerHTML = `
 
@@ -192,8 +216,6 @@ document.addEventListener(
 
             `;
 
-            return;
-
         }
 
 
@@ -201,101 +223,282 @@ document.addEventListener(
            DISPLAY WATCHLIST
         ========================================== */
 
-        watchlist.forEach(
-            function (item) {
+        function displayWatchlist() {
 
-                const card =
-                    document.createElement("div");
-
-                card.className =
-                    "watchlist-card";
+            grid.innerHTML = "";
 
 
-                card.innerHTML = `
+            if (watchlist.length === 0) {
 
-                     <img
-                        src="/auction_image/${item.id}"
-                        alt="${item.title}"
-                    >
+                showEmptyWatchlist();
 
-                    <h2>
-                        ${item.title}
-                    </h2>
-
-                    <div class="category">
-                        ${item.category}
-                    </div>
-
-                    <div class="price">
-                        ₹${Number(item.price).toLocaleString("en-IN")}
-                    </div>
-
-                    <button
-                        class="remove-watchlist"
-                        data-id="${item.id}"
-                    >
-
-                        <i  class="fa-solid fa-trash" ></i>
-
-                        Remove
-
-                    </button>
-
-                `;
-
-
-                grid.appendChild(card);
+                return;
 
             }
-        );
 
 
-        /* ==========================================
-           REMOVE FROM WATCHLIST
-        ========================================== */
+            watchlist.forEach(
+                function (item) {
 
-        document.querySelectorAll(
-            ".remove-watchlist"
-        ).forEach(
-            function (button) {
-
-                button.addEventListener(
-                    "click",
-                    function () {
-
-                        const id =
-                            String(
-                                this.dataset.id
-                            );
-
-
-                        watchlist =
-                            watchlist.filter(
-                                function (item) {
-
-                                    return String(item.id) !== id;
-
-                                }
-                            );
-
-
-                        localStorage.setItem(
-                            "watchlist",
-                            JSON.stringify(
-                                watchlist
-                            )
+                    const card =
+                        document.createElement(
+                            "div"
                         );
 
 
-                        location.reload();
+                    card.className =
+                        "watchlist-card";
+
+
+                    card.innerHTML = `
+
+                        <img
+                            src="/auction_image/${item.id}"
+                            alt="${item.title}"
+                        >
+
+                        <h2>
+                            ${item.title}
+                        </h2>
+
+                        <div class="category">
+                            ${item.category}
+                        </div>
+
+                        <div class="price">
+                            ₹${Number(
+                                item.price
+                            ).toLocaleString("en-IN")}
+                        </div>
+
+                        <button
+                            class="remove-watchlist"
+                            data-id="${item.id}"
+                        >
+
+                            <i class="fa-solid fa-trash"></i>
+
+                            Remove
+
+                        </button>
+
+                    `;
+
+
+                    grid.appendChild(card);
+
+                }
+            );
+
+
+            /* ==========================================
+               REMOVE BUTTONS
+            ========================================== */
+
+            document.querySelectorAll(
+                ".remove-watchlist"
+            ).forEach(
+                function (button) {
+
+                    button.addEventListener(
+                        "click",
+                        function () {
+
+                            const id =
+                                String(
+                                    this.dataset.id
+                                );
+
+
+                            watchlist =
+                                watchlist.filter(
+                                    function (item) {
+
+                                        return String(
+                                            item.id
+                                        ) !== id;
+
+                                    }
+                                );
+
+
+                            saveWatchlist();
+
+                            displayWatchlist();
+
+                        }
+                    );
+
+                }
+            );
+
+        }
+
+
+        /* ==========================================
+           CHECK AUCTIONS WITH DATABASE
+        ========================================== */
+
+        async function checkExpiredAuctions() {
+
+            watchlist =
+                getWatchlist();
+
+
+            /* ------------------------------------------
+               NOTHING IN WATCHLIST
+            ------------------------------------------ */
+
+            if (watchlist.length === 0) {
+
+                displayWatchlist();
+
+                return;
+
+            }
+
+
+            const auctionIds =
+                watchlist.map(
+                    function (item) {
+
+                        return item.id;
 
                     }
                 );
 
+
+            try {
+
+                const response =
+                    await fetch(
+                        "{{ url_for('check_watchlist_auctions') }}",
+                        {
+
+                            method: "POST",
+
+                            headers: {
+                                "Content-Type":
+                                    "application/json"
+                            },
+
+                            body: JSON.stringify({
+                                auction_ids:
+                                    auctionIds
+                            })
+
+                        }
+                    );
+
+
+                /* ------------------------------------------
+                   SERVER ERROR
+                ------------------------------------------ */
+
+                if (!response.ok) {
+
+                    console.error(
+                        "Unable to check auction status."
+                    );
+
+                    displayWatchlist();
+
+                    return;
+
+                }
+
+
+                const result =
+                    await response.json();
+
+
+                /* ------------------------------------------
+                   SUCCESS
+                ------------------------------------------ */
+
+                if (result.success) {
+
+                    const activeIds =
+                        result.active_ids.map(
+                            function (id) {
+
+                                return String(id);
+
+                            }
+                        );
+
+
+                    /*
+                       KEEP ONLY ACTIVE AUCTIONS
+                    */
+
+                    watchlist =
+                        watchlist.filter(
+                            function (item) {
+
+                                return activeIds.includes(
+                                    String(item.id)
+                                );
+
+                            }
+                        );
+
+
+                    /*
+                       SAVE UPDATED WATCHLIST
+                    */
+
+                    saveWatchlist();
+
+                }
+
+
             }
+
+            catch (error) {
+
+                console.error(
+                    "Watchlist status error:",
+                    error
+                );
+
+            }
+
+
+            /* ------------------------------------------
+               DISPLAY UPDATED WATCHLIST
+            ------------------------------------------ */
+
+            displayWatchlist();
+
+        }
+
+
+        /* ==========================================
+           INITIAL LOAD
+        ========================================== */
+
+        checkExpiredAuctions();
+
+
+        /* ==========================================
+           AUTOMATIC CHECK
+
+           Check every 10 seconds while the page
+           remains open.
+        ========================================== */
+
+        setInterval(
+            function () {
+
+                checkExpiredAuctions();
+
+            },
+            10000
         );
 
     }
+
 );
 
 </script>
